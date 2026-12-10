@@ -36,6 +36,15 @@ h1{margin:0;font-size:clamp(34px,5.5vw,58px);line-height:1.5;letter-spacing:-.05
 .status{display:inline-flex;align-items:center;gap:10px;color:#666;font-size:10px;letter-spacing:.12em}
 .status:before{content:"";width:6px;height:6px;border-radius:50%;background:#888;box-shadow:0 0 0 0 rgba(100,100,100,.22);animation:statusPulse 2.4s infinite}
 .status-code{color:#aaa;font-size:10px;letter-spacing:.1em}
+.launch-panel{max-width:790px;margin:0 auto 14px;border:1px solid #dedede;padding:24px 26px;position:relative;overflow:hidden}
+.launch-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.launch-date{font-size:clamp(22px,4vw,32px);font-weight:550;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.launch-tag{font-size:9px;letter-spacing:.13em;color:#777;border:1px solid #e2e2e2;padding:6px 9px}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.count-unit{background:var(--soft);padding:12px 10px;text-align:center}
+.count-value{display:block;font-size:clamp(23px,4vw,32px);font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.count-label{display:block;margin-top:4px;color:#999;font-size:9px;letter-spacing:.12em}
+.launch-note{margin:14px 0 0;color:#999;font-size:10px;letter-spacing:.04em}
 .extras{max-width:790px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .panel{border:1px solid var(--line);padding:22px 24px;min-width:0;transition:transform .28s,border-color .28s,box-shadow .28s}
 .panel:hover{transform:translateY(-3px);border-color:#cfcfcf;box-shadow:0 10px 28px rgba(0,0,0,.035)}
@@ -75,7 +84,7 @@ footer{min-height:66px;border-top:1px solid var(--line);display:flex;align-items
 @keyframes softpulse{from{opacity:.45;transform:scaleX(.72)}to{opacity:1;transform:scaleX(1)}}
 @keyframes statusPulse{0%,100%{box-shadow:0 0 0 0 rgba(100,100,100,.2)}50%{box-shadow:0 0 0 5px rgba(100,100,100,0)}}
 @keyframes terminalIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){.page{width:calc(100% - 40px)}header{height:70px}.logo{font-size:27px}.header-label{font-size:9px}main{padding:48px 0 62px}.notice-card{padding:32px 25px;margin-bottom:28px}.card-top{margin-bottom:38px}.kicker,.index{font-size:9px}h1{font-size:clamp(31px,8vw,43px)}.description{font-size:13px;margin-top:22px}.card-bottom{margin-top:38px;padding-top:16px}.status,.status-code{font-size:9px}.extras{grid-template-columns:1fr;gap:10px}.panel{padding:19px 20px}.discovery-panel,.terminal-panel{grid-column:auto}.discovery-content{align-items:flex-start;flex-direction:column}.action-button{width:100%}footer{font-size:9px;min-height:58px}}
+@media(max-width:600px){.page{width:calc(100% - 40px)}header{height:70px}.logo{font-size:27px}.header-label{font-size:9px}main{padding:48px 0 62px}.notice-card{padding:32px 25px;margin-bottom:28px}.card-top{margin-bottom:38px}.kicker,.index{font-size:9px}h1{font-size:clamp(31px,8vw,43px)}.description{font-size:13px;margin-top:22px}.card-bottom{margin-top:38px;padding-top:16px}.status,.status-code{font-size:9px}.launch-panel{padding:20px}.countdown{gap:5px}.count-unit{padding:10px 4px}.count-value{font-size:24px}.count-label{font-size:8px}.extras{grid-template-columns:1fr;gap:10px}.panel{padding:19px 20px}.discovery-panel,.terminal-panel{grid-column:auto}.discovery-content{align-items:flex-start;flex-direction:column}.action-button{width:100%}footer{font-size:9px;min-height:58px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){.notice-card{animation:appear .55s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
 </style>
@@ -90,6 +99,16 @@ footer{min-height:66px;border-top:1px solid var(--line);display:flex;align-items
 <h1 id="notice-title">新しい folio. を<br>準備しています。</h1>
 <p class="description">いつも folio. をご覧いただき、ありがとうございます。<br>現在、公式サイトのリニューアルを進めています。公開まで、今しばらくお待ちください。</p>
 <div class="card-bottom"><span class="status">RENEWAL IN PROGRESS</span><span class="status-code">FOLIO — 2026</span></div>
+</section>
+<section class="launch-panel reveal" aria-label="Renewal release date">
+<div class="launch-top"><div><p class="eyebrow">THE NEXT CHAPTER</p><div class="launch-date">2027.04.01</div></div><span class="launch-tag">RELEASE PLANNED</span></div>
+<div class="countdown" aria-label="公開予定日までのカウントダウン">
+<div class="count-unit"><span class="count-value" id="count-days">---</span><span class="count-label">DAYS</span></div>
+<div class="count-unit"><span class="count-value" id="count-hours">--</span><span class="count-label">HOURS</span></div>
+<div class="count-unit"><span class="count-value" id="count-minutes">--</span><span class="count-label">MINUTES</span></div>
+<div class="count-unit"><span class="count-value" id="count-seconds">--</span><span class="count-label">SECONDS</span></div>
+</div>
+<p class="launch-note" id="launch-note">folio. WEBSITE RENEWAL — 2027年4月1日公開予定</p>
 </section>
 <section class="extras" aria-label="folio. renewal experience">
 <div class="panel reveal"><div class="panel-head"><p class="eyebrow">FOLIO. CLOCK</p><span class="panel-number">02 / TIME</span></div><div class="clock" id="clock">--:--:--</div><div class="date" id="date">日付を読み込み中</div></div>
@@ -113,6 +132,19 @@ Type "help" to see available commands.</div><form class="terminal-form" id="term
 const clock=document.getElementById('clock'),date=document.getElementById('date');
 const updateClock=()=>{const now=new Date();clock.textContent=new Intl.DateTimeFormat('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);date.textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(now);};
 updateClock();setInterval(updateClock,1000);
+const launchAt=new Date('2027-04-01T00:00:00+09:00').getTime();
+const countIds={days:document.getElementById('count-days'),hours:document.getElementById('count-hours'),minutes:document.getElementById('count-minutes'),seconds:document.getElementById('count-seconds')};
+const launchNote=document.getElementById('launch-note');
+const updateCountdown=()=>{
+const remaining=launchAt-Date.now();
+if(remaining<=0){Object.values(countIds).forEach(el=>el.textContent='00');launchNote.textContent='公開予定日を迎えました。最新のお知らせをご確認ください。';return;}
+const totalSeconds=Math.floor(remaining/1000);
+countIds.days.textContent=String(Math.floor(totalSeconds/86400)).padStart(3,'0');
+countIds.hours.textContent=String(Math.floor(totalSeconds%86400/3600)).padStart(2,'0');
+countIds.minutes.textContent=String(Math.floor(totalSeconds%3600/60)).padStart(2,'0');
+countIds.seconds.textContent=String(totalSeconds%60).padStart(2,'0');
+};
+updateCountdown();setInterval(updateCountdown,1000);
 const messages=['創造することは、未来をつくること。','小さな一歩が、新しい景色につながる。','完成を急がず、質を大切に。','アイデアに、かたちを。','変化を楽しみ、前へ進む。','シンプルさの中に、本質を。','今日の積み重ねが、明日をつくる。'];
 const day=Math.floor(new Date().setHours(0,0,0,0)/86400000);
 document.getElementById('daily-message').textContent=messages[((day%messages.length)+messages.length)%messages.length];
