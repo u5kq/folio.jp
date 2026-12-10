@@ -2,79 +2,49 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3f4ef">
-<meta name="description" content="folio. 公式サイトは大幅リニューアル準備のため、一時公開を休止しています。">
-<title>Website Renewal | folio.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="folio. 公式サイトはリニューアル準備のため、一時公開を休止しています。">
+<title>folio.</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
-:root{color-scheme:light;--paper:#f3f4ef;--ink:#20231d;--muted:#777d70;--line:#dfe2d8;--sage:#89977a;--deep:#4e5b46;--white:#fbfcf8}
+:root{color-scheme:light;--ink:#171717;--muted:#777;--line:#e9e9e9}
 *{box-sizing:border-box}
-html{min-height:100%;background:var(--paper)}
-body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-.site-shell{width:min(1440px,100%);min-height:100svh;margin:auto;padding:0 clamp(22px,6.1vw,92px);display:flex;flex-direction:column;position:relative}
-header{height:92px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:2}
-.wordmark{text-decoration:none;font-size:32px;line-height:1;font-weight:650;letter-spacing:-.095em}
-.wordmark span{color:var(--sage)}
-.header-note{font-size:10px;letter-spacing:.19em;color:var(--muted);font-weight:650}
-main{flex:1;display:flex;align-items:center;padding:clamp(64px,10vh,116px) 0 clamp(70px,10vh,120px)}
-.hero{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);align-items:center;gap:clamp(34px,7vw,112px)}
-.copy{position:relative;z-index:1}
-.eyebrow{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.2em}
-.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 5px #89977a1c}
-h1{margin:32px 0 26px;font-size:clamp(40px,6.2vw,78px);font-weight:560;letter-spacing:-.075em;line-height:1.2}
-h1 .en{display:block;color:var(--deep);font-family:Georgia,"Times New Roman",serif;font-weight:400;font-style:italic;letter-spacing:-.055em;font-size:.91em}
-.lead{margin:0;max-width:590px;font-size:clamp(14px,1.35vw,16px);line-height:2.25;letter-spacing:.015em;color:#555b50}
-.lead strong{font-weight:650;color:var(--ink)}
-.notice-meta{margin-top:42px;padding-top:19px;border-top:1px solid var(--line);display:flex;gap:28px;flex-wrap:wrap}
-.meta-item{display:flex;flex-direction:column;gap:7px}
-.meta-label{font-size:9px;letter-spacing:.16em;color:#929789;font-weight:700}
-.meta-value{font-size:11px;letter-spacing:.04em;color:#596050}
-.art{min-height:440px;position:relative;display:grid;place-items:center;isolation:isolate}
-.art:before{content:"";position:absolute;width:min(34vw,420px);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#e5e9df,#eef0e9 70%);z-index:-2}
-.art:after{content:"";position:absolute;width:min(27vw,330px);aspect-ratio:1;border:1px solid #cbd2c2;border-radius:50%;z-index:-1}
-.orbit{position:absolute;border:1px solid #c6cebb;border-radius:50%;width:min(38vw,470px);height:min(16vw,190px);transform:rotate(-33deg)}
-.orbit.two{width:min(38vw,470px);height:min(16vw,190px);transform:rotate(55deg);border-color:#d2d8ca}
-.core{width:clamp(138px,17vw,210px);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#a8b398,#718166);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fbfcf8;box-shadow:0 24px 65px #64745a35,inset 0 1px 0 #ffffff70}
-.core b{font-size:clamp(64px,8vw,100px);font-weight:500;letter-spacing:-.12em;line-height:.9}
-.core small{margin-top:13px;font-family:Georgia,serif;font-style:italic;font-size:12px;letter-spacing:.08em;opacity:.9}
-.float-label{position:absolute;padding:12px 15px;background:#fbfcf8e8;border:1px solid #e0e4d9;border-radius:7px;box-shadow:0 10px 30px #343b2b0b;font-size:9px;letter-spacing:.14em;color:#626b59;backdrop-filter:blur(8px)}
-.label-a{top:18%;left:1%}.label-b{right:0;top:31%}.label-c{bottom:16%;left:8%}
-.art-caption{position:absolute;right:0;bottom:3%;font-family:Georgia,serif;font-style:italic;font-size:12px;color:#8b9481;letter-spacing:.08em}
-.bottom-band{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0 27px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.08em}
-.bottom-band .right{display:flex;align-items:center;gap:9px}
-.bottom-band .right:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sage)}
-@media(max-width:800px){.site-shell{padding-inline:28px}header{height:76px}.hero{grid-template-columns:1fr;gap:30px;padding-top:10px}.art{min-height:300px;grid-row:1}.art:before{width:min(62vw,300px)}.art:after{width:min(48vw,235px)}.orbit{width:min(68vw,340px);height:min(28vw,140px)}.orbit.two{width:min(68vw,340px);height:min(28vw,140px)}.core{width:clamp(125px,27vw,170px)}.label-a{top:8%;left:5%}.label-b{right:3%;top:23%}.label-c{bottom:9%;left:9%}.art-caption{bottom:0}.copy{max-width:680px}h1{margin-top:25px}.notice-meta{margin-top:30px}}
-@media(max-width:480px){.site-shell{padding-inline:21px}header{height:68px}.wordmark{font-size:29px}.header-note{font-size:8px;letter-spacing:.12em}.art{min-height:260px}.eyebrow{font-size:9px}h1{font-size:42px;margin:23px 0 19px}.lead{font-size:13px;line-height:2.1}.notice-meta{gap:18px;margin-top:27px}.meta-value{font-size:10px}.bottom-band{font-size:9px;align-items:flex-start;flex-direction:column;gap:9px;padding:18px 0 22px}}
-@media(prefers-reduced-motion:no-preference){.core{animation:float 7s ease-in-out infinite}.orbit{animation:turn 26s linear infinite}.orbit.two{animation:turn 32s linear infinite reverse}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes turn{to{rotate:360deg}}}
+html,body{margin:0;min-height:100%;background:#fff}
+body{min-height:100svh;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
+.page{width:min(100% - 48px,1120px);min-height:100svh;margin:0 auto;display:flex;flex-direction:column}
+header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-size:29px;font-weight:650;letter-spacing:-.09em;text-decoration:none;color:var(--ink)}
+.header-label{font-size:10px;letter-spacing:.14em;color:#888}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:100px 0}
+.message{width:100%;max-width:680px;margin:0 auto}
+.kicker{margin:0 0 30px;color:#888;font-size:10px;letter-spacing:.18em;font-weight:600}
+h1{margin:0;font-size:clamp(34px,5.5vw,58px);line-height:1.5;letter-spacing:-.055em;font-weight:550}
+.description{max-width:560px;margin:30px 0 0;color:#666;font-size:14px;line-height:2.1;letter-spacing:.015em}
+.status{margin-top:58px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;color:#777;font-size:10px;letter-spacing:.12em}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#999}
+footer{min-height:66px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;color:#999;font-size:10px;letter-spacing:.04em}
+@media(max-width:600px){.page{width:calc(100% - 40px)}header{height:70px}.logo{font-size:27px}.header-label{font-size:9px}main{padding:76px 0}.kicker{margin-bottom:24px}h1{font-size:clamp(32px,8vw,44px)}.description{font-size:13px;margin-top:24px}.status{margin-top:42px}footer{font-size:9px;min-height:58px}}
 </style>
 </head>
 <body>
-<div class="site-shell">
-<header><a class="wordmark" href="index.html" aria-label="folio.">folio<span>.</span></a><span class="header-note">OFFICIAL WEBSITE / NOTICE</span></header>
+<div class="page">
+<header>
+<a class="logo" href="index.html" aria-label="folio.">folio.</a>
+<span class="header-label">OFFICIAL WEBSITE</span>
+</header>
 <main>
-<section class="hero" aria-labelledby="notice-title">
-<div class="copy">
-<div class="eyebrow">A NEW CHAPTER IS IN THE MAKING</div>
-<h1 id="notice-title">ただいま、<br>新しい folio. を<br><span class="en">準備しています。</span></h1>
-<p class="lead">いつも folio. をご覧いただき、ありがとうございます。<br>現在、公式サイトの<strong>大幅リニューアル</strong>を実施しております。新しい体験と情報をお届けするため、公開準備期間中は本サイトの公開を一時休止しています。</p>
-<div class="notice-meta">
-<div class="meta-item"><span class="meta-label">CURRENT STATUS</span><span class="meta-value">RENEWAL IN PROGRESS</span></div>
-<div class="meta-item"><span class="meta-label">NEXT CHAPTER</span><span class="meta-value">COMING SOON</span></div>
-</div>
-</div>
-<div class="art" aria-label="folioの新しい始まりを表す抽象的なグラフィック">
-<div class="orbit"></div><div class="orbit two"></div>
-<div class="core"><b>f.</b><small>ideas into products</small></div>
-<span class="float-label label-a">01 — REIMAGINE</span>
-<span class="float-label label-b">02 — REBUILD</span>
-<span class="float-label label-c">03 — RESTART</span>
-<span class="art-caption">A fresh perspective.</span>
-</div>
+<section class="message" aria-labelledby="notice-title">
+<p class="kicker">WEBSITE RENEWAL</p>
+<h1 id="notice-title">新しい folio. を<br>準備しています。</h1>
+<p class="description">いつも folio. をご覧いただき、ありがとうございます。<br>現在、公式サイトのリニューアルを進めています。公開まで、今しばらくお待ちください。</p>
+<div class="status">RENEWAL IN PROGRESS</div>
 </section>
 </main>
-<footer class="bottom-band"><span>© 2026 folio. All rights reserved.</span><span class="right">Thank you for your patience.</span></footer>
+<footer>
+<span>© 2026 folio.</span>
+<span>Thank you.</span>
+</footer>
 </div>
 </body>
 </html>
