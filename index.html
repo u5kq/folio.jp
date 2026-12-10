@@ -14,14 +14,19 @@ html{scroll-behavior:smooth}
 body{margin:0;min-height:100%;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
 button,input{font:inherit}
 .page{width:min(100% - 48px,1120px);min-height:100svh;margin:0 auto;display:flex;flex-direction:column}
+.scroll-track{position:fixed;z-index:20;top:0;left:0;width:100%;height:2px;background:transparent;pointer-events:none}
+.scroll-track span{display:block;width:0;height:100%;background:#171717;transition:width .08s linear}
 header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.logo{font-size:29px;font-weight:650;letter-spacing:-.09em;text-decoration:none;color:var(--ink)}
+.logo{font-size:29px;font-weight:650;letter-spacing:-.09em;text-decoration:none;color:var(--ink);transition:opacity .2s,letter-spacing .25s}
+.logo:hover{opacity:.65;letter-spacing:-.055em}
 .header-label{font-size:10px;letter-spacing:.14em;color:#888}
 main{flex:1;padding:76px 0 88px}
-.notice-card{position:relative;width:100%;max-width:790px;margin:0 auto 54px;border:1px solid #dedede;padding:clamp(34px,6vw,72px);background:#fff}
-.notice-card:before,.notice-card:after{content:"";position:absolute;width:18px;height:18px;pointer-events:none}
+.notice-card{position:relative;width:100%;max-width:790px;margin:0 auto 54px;border:1px solid #dedede;padding:clamp(34px,6vw,72px);background:#fff;transition:border-color .3s,box-shadow .3s,transform .3s}
+.notice-card:hover{border-color:#bdbdbd;box-shadow:0 14px 38px rgba(0,0,0,.035);transform:translateY(-2px)}
+.notice-card:before,.notice-card:after{content:"";position:absolute;width:18px;height:18px;pointer-events:none;transition:width .3s,height .3s}
 .notice-card:before{top:-1px;left:-1px;border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
 .notice-card:after{right:-1px;bottom:-1px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.notice-card:hover:before,.notice-card:hover:after{width:28px;height:28px}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(36px,6vw,62px)}
 .kicker{margin:0;color:#777;font-size:10px;letter-spacing:.18em;font-weight:650}
 .index{color:#999;font-size:10px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
@@ -29,10 +34,11 @@ h1{margin:0;font-size:clamp(34px,5.5vw,58px);line-height:1.5;letter-spacing:-.05
 .description{max-width:560px;margin:26px 0 0;color:#666;font-size:14px;line-height:2.1;letter-spacing:.015em}
 .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(38px,6vw,62px);padding-top:20px;border-top:1px solid var(--line)}
 .status{display:inline-flex;align-items:center;gap:10px;color:#666;font-size:10px;letter-spacing:.12em}
-.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#888}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#888;box-shadow:0 0 0 0 rgba(100,100,100,.22);animation:statusPulse 2.4s infinite}
 .status-code{color:#aaa;font-size:10px;letter-spacing:.1em}
 .extras{max-width:790px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.panel{border:1px solid var(--line);padding:22px 24px;min-width:0}
+.panel{border:1px solid var(--line);padding:22px 24px;min-width:0;transition:transform .28s,border-color .28s,box-shadow .28s}
+.panel:hover{transform:translateY(-3px);border-color:#cfcfcf;box-shadow:0 10px 28px rgba(0,0,0,.035)}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
 .eyebrow{margin:0;color:#888;font-size:9px;font-weight:650;letter-spacing:.16em}
 .panel-number{color:#aaa;font-size:9px;letter-spacing:.12em}
@@ -45,12 +51,18 @@ h1{margin:0;font-size:clamp(34px,5.5vw,58px);line-height:1.5;letter-spacing:-.05
 .progress-row span:last-child{color:#999;font-size:9px;letter-spacing:.1em}
 .progress-line{height:2px;background:#eee;margin-top:8px;overflow:hidden}
 .progress-line i{display:block;width:100%;height:100%;background:#777;transform-origin:left;animation:softpulse 2.8s ease-in-out infinite alternate}
+.discovery-panel{grid-column:1/-1}
+.discovery-content{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.discovery-copy{max-width:490px}
+.discovery-title{font-size:17px;line-height:1.8;min-height:3.6em;letter-spacing:.01em;transition:opacity .2s,transform .2s}
+.discovery-caption{margin-top:8px;color:#999;font-size:10px;letter-spacing:.08em}
+.action-button,.terminal-toggle{border:1px solid #dcdcdc;background:#fff;color:#222;padding:10px 14px;font-size:10px;letter-spacing:.06em;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.action-button:hover,.terminal-toggle:hover{background:#171717;border-color:#171717;color:#fff;transform:translateY(-1px)}
+.action-button:focus-visible,.terminal-toggle:focus-visible,.terminal-input:focus-visible{outline:2px solid #777;outline-offset:3px}
 .terminal-panel{grid-column:1/-1}
 .terminal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.terminal-toggle{border:1px solid #dcdcdc;background:#fff;color:#222;padding:9px 13px;font-size:10px;letter-spacing:.06em;cursor:pointer;transition:background .2s,border-color .2s}
-.terminal-toggle:hover{background:var(--soft);border-color:#aaa}
 .terminal-body{display:none;margin-top:18px;padding:17px;background:#171717;color:#eee;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.9}
-.terminal-body.is-open{display:block}
+.terminal-body.is-open{display:block;animation:terminalIn .25s ease-out both}
 .terminal-output{min-height:44px;color:#c9c9c9;white-space:pre-wrap;overflow-wrap:anywhere}
 .terminal-form{display:flex;gap:9px;align-items:center;margin-top:12px}
 .terminal-prompt{color:#aaa}
@@ -58,18 +70,20 @@ h1{margin:0;font-size:clamp(34px,5.5vw,58px);line-height:1.5;letter-spacing:-.05
 .terminal-input:focus{border-color:#fff}
 .terminal-hint{margin-top:9px;color:#888;font-size:10px}
 footer{min-height:66px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;color:#999;font-size:10px;letter-spacing:.04em}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
 @keyframes softpulse{from{opacity:.45;transform:scaleX(.72)}to{opacity:1;transform:scaleX(1)}}
-@media(max-width:600px){.page{width:calc(100% - 40px)}header{height:70px}.logo{font-size:27px}.header-label{font-size:9px}main{padding:48px 0 62px}.notice-card{padding:32px 25px;margin-bottom:28px}.card-top{margin-bottom:38px}.kicker,.index{font-size:9px}h1{font-size:clamp(31px,8vw,43px)}.description{font-size:13px;margin-top:22px}.card-bottom{margin-top:38px;padding-top:16px}.status,.status-code{font-size:9px}.extras{grid-template-columns:1fr;gap:10px}.panel{padding:19px 20px}.terminal-panel{grid-column:auto}footer{font-size:9px;min-height:58px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
-@media(prefers-reduced-motion:no-preference){.notice-card,.panel{animation:appear .55s ease-out both}.panel:nth-child(2){animation-delay:.08s}.panel:nth-child(3){animation-delay:.16s}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+@keyframes statusPulse{0%,100%{box-shadow:0 0 0 0 rgba(100,100,100,.2)}50%{box-shadow:0 0 0 5px rgba(100,100,100,0)}}
+@keyframes terminalIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.page{width:calc(100% - 40px)}header{height:70px}.logo{font-size:27px}.header-label{font-size:9px}main{padding:48px 0 62px}.notice-card{padding:32px 25px;margin-bottom:28px}.card-top{margin-bottom:38px}.kicker,.index{font-size:9px}h1{font-size:clamp(31px,8vw,43px)}.description{font-size:13px;margin-top:22px}.card-bottom{margin-top:38px;padding-top:16px}.status,.status-code{font-size:9px}.extras{grid-template-columns:1fr;gap:10px}.panel{padding:19px 20px}.discovery-panel,.terminal-panel{grid-column:auto}.discovery-content{align-items:flex-start;flex-direction:column}.action-button{width:100%}footer{font-size:9px;min-height:58px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.notice-card{animation:appear .55s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
 </style>
 </head>
 <body>
+<div class="scroll-track" aria-hidden="true"><span id="scroll-progress"></span></div>
 <div class="page">
-<header>
-<a class="logo" href="index.html" aria-label="folio.">folio.</a>
-<span class="header-label">OFFICIAL WEBSITE</span>
-</header>
+<header><a class="logo" href="index.html" aria-label="folio.">folio.</a><span class="header-label">OFFICIAL WEBSITE</span></header>
 <main>
 <section class="notice-card" aria-labelledby="notice-title">
 <div class="card-top"><p class="kicker">WEBSITE RENEWAL</p><span class="index">01 / NOTICE</span></div>
@@ -78,31 +92,17 @@ footer{min-height:66px;border-top:1px solid var(--line);display:flex;align-items
 <div class="card-bottom"><span class="status">RENEWAL IN PROGRESS</span><span class="status-code">FOLIO — 2026</span></div>
 </section>
 <section class="extras" aria-label="folio. renewal experience">
-<div class="panel">
-<div class="panel-head"><p class="eyebrow">FOLIO. CLOCK</p><span class="panel-number">02 / TIME</span></div>
-<div class="clock" id="clock">--:--:--</div><div class="date" id="date">日付を読み込み中</div>
-</div>
-<div class="panel">
-<div class="panel-head"><p class="eyebrow">TODAY'S MESSAGE</p><span class="panel-number">03 / WORDS</span></div>
-<div class="message" id="daily-message">創造することは、未来をつくること。</div>
-<div class="message-note">A SMALL THOUGHT FOR TODAY.</div>
-</div>
-<div class="panel">
-<div class="panel-head"><p class="eyebrow">RENEWAL PROGRESS</p><span class="panel-number">04 / STATUS</span></div>
-<div class="progress-list">
+<div class="panel reveal"><div class="panel-head"><p class="eyebrow">FOLIO. CLOCK</p><span class="panel-number">02 / TIME</span></div><div class="clock" id="clock">--:--:--</div><div class="date" id="date">日付を読み込み中</div></div>
+<div class="panel reveal"><div class="panel-head"><p class="eyebrow">TODAY'S MESSAGE</p><span class="panel-number">03 / WORDS</span></div><div class="message" id="daily-message">創造することは、未来をつくること。</div><div class="message-note">A SMALL THOUGHT FOR TODAY.</div></div>
+<div class="panel reveal"><div class="panel-head"><p class="eyebrow">RENEWAL PROGRESS</p><span class="panel-number">04 / STATUS</span></div><div class="progress-list">
 <div><div class="progress-row"><span>DESIGN &amp; PLANNING</span><span>IN PROGRESS</span></div><div class="progress-line"><i></i></div></div>
 <div><div class="progress-row"><span>DEVELOPMENT</span><span>IN PROGRESS</span></div><div class="progress-line"><i></i></div></div>
 <div><div class="progress-row"><span>FINAL REVIEW</span><span>UPCOMING</span></div><div class="progress-line"><i style="width:25%;animation:none;opacity:.25"></i></div></div>
-</div>
-</div>
-<div class="panel terminal-panel">
-<div class="terminal-head"><div><p class="eyebrow">FOLIO. TERMINAL</p><div class="date">A little secret for the curious.</div></div><button class="terminal-toggle" id="terminal-toggle" type="button" aria-expanded="false" aria-controls="terminal-body">OPEN TERMINAL ↗</button></div>
-<div class="terminal-body" id="terminal-body">
-<div class="terminal-output" id="terminal-output">folio. terminal [version 1.0]
-Type "help" to see available commands.</div>
-<form class="terminal-form" id="terminal-form"><span class="terminal-prompt">folio &gt;</span><input class="terminal-input" id="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="help"><button class="terminal-toggle" type="submit">RUN</button></form>
-<div class="terminal-hint">AVAILABLE: help / about / status / message / clear</div>
-</div>
+</div></div>
+<div class="panel discovery-panel reveal"><div class="panel-head"><p class="eyebrow">A NOTE FROM FOLIO.</p><span class="panel-number">05 / DISCOVERY</span></div><div class="discovery-content"><div class="discovery-copy"><div class="discovery-title" id="discovery-title" aria-live="polite">余白は、何もない場所ではなく、伝えたいことを際立たせるためのデザイン。</div><div class="discovery-caption" id="discovery-caption">DESIGN NOTE — 001</div></div><button class="action-button" id="next-note" type="button">NEXT NOTE ↗</button></div></div>
+<div class="panel terminal-panel reveal"><div class="terminal-head"><div><p class="eyebrow">FOLIO. TERMINAL</p><div class="date">A little secret for the curious.</div></div><button class="terminal-toggle" id="terminal-toggle" type="button" aria-expanded="false" aria-controls="terminal-body">OPEN TERMINAL ↗</button></div>
+<div class="terminal-body" id="terminal-body"><div class="terminal-output" id="terminal-output">folio. terminal [version 1.0]
+Type "help" to see available commands.</div><form class="terminal-form" id="terminal-form"><span class="terminal-prompt">folio &gt;</span><input class="terminal-input" id="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="help"><button class="terminal-toggle" type="submit">RUN</button></form><div class="terminal-hint">AVAILABLE: help / about / status / message / clear</div></div>
 </div>
 </section>
 </main>
@@ -110,40 +110,42 @@ Type "help" to see available commands.</div>
 </div>
 <script>
 (function(){
-const clock=document.getElementById('clock');
-const date=document.getElementById('date');
-const updateClock=()=>{
-const now=new Date();
-clock.textContent=new Intl.DateTimeFormat('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
-date.textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(now);
-};
+const clock=document.getElementById('clock'),date=document.getElementById('date');
+const updateClock=()=>{const now=new Date();clock.textContent=new Intl.DateTimeFormat('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);date.textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(now);};
 updateClock();setInterval(updateClock,1000);
 const messages=['創造することは、未来をつくること。','小さな一歩が、新しい景色につながる。','完成を急がず、質を大切に。','アイデアに、かたちを。','変化を楽しみ、前へ進む。','シンプルさの中に、本質を。','今日の積み重ねが、明日をつくる。'];
 const day=Math.floor(new Date().setHours(0,0,0,0)/86400000);
 document.getElementById('daily-message').textContent=messages[((day%messages.length)+messages.length)%messages.length];
-const toggle=document.getElementById('terminal-toggle');
-const body=document.getElementById('terminal-body');
-const input=document.getElementById('terminal-input');
-const output=document.getElementById('terminal-output');
-toggle.addEventListener('click',()=>{
-const open=!body.classList.contains('is-open');
-body.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));
-toggle.textContent=open?'CLOSE TERMINAL ↙':'OPEN TERMINAL ↗';
-if(open)input.focus();
+const notes=[
+['余白は、何もない場所ではなく、伝えたいことを際立たせるためのデザイン。','DESIGN NOTE — 001'],
+['機能は多くても、使う人が迷わないこと。それが、心地よい体験の出発点。','DESIGN NOTE — 002'],
+['小さな動きにも理由を。操作の手応えが、デジタルに温度を生む。','DESIGN NOTE — 003'],
+['見た目の美しさだけでなく、毎日ちゃんと使えることを大切に。','DESIGN NOTE — 004'],
+['ひとつのアイデアを、丁寧にかたちにする。folio.のものづくり。','DESIGN NOTE — 005']
+];
+let noteIndex=0;
+document.getElementById('next-note').addEventListener('click',()=>{
+noteIndex=(noteIndex+1)%notes.length;
+const title=document.getElementById('discovery-title'),caption=document.getElementById('discovery-caption');
+title.style.opacity='0';title.style.transform='translateY(5px)';
+setTimeout(()=>{title.textContent=notes[noteIndex][0];caption.textContent=notes[noteIndex][1];title.style.opacity='1';title.style.transform='translateY(0)';},160);
 });
+const progress=document.getElementById('scroll-progress');
+const updateScroll=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%';};
+window.addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+const revealItems=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12});
+revealItems.forEach(item=>observer.observe(item));
+}else{revealItems.forEach(item=>item.classList.add('is-visible'));}
+const toggle=document.getElementById('terminal-toggle'),body=document.getElementById('terminal-body'),input=document.getElementById('terminal-input'),output=document.getElementById('terminal-output');
+toggle.addEventListener('click',()=>{const open=!body.classList.contains('is-open');body.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'CLOSE TERMINAL ↙':'OPEN TERMINAL ↗';if(open)input.focus();});
 document.getElementById('terminal-form').addEventListener('submit',e=>{
-e.preventDefault();
-const command=input.value.trim().toLowerCase();
-const responses={
-help:'Available commands:\nhelp   — show this help\nabout  — about folio.\nstatus — current website status\nmessage — today’s message\nclear  — clear terminal',
-about:'folio. is a product studio project exploring useful, thoughtful digital experiences.\nMake it simple. Make it meaningful.',
-status:'OFFICIAL WEBSITE: RENEWAL IN PROGRESS\nThis page is a temporary renewal experience.',
-message:document.getElementById('daily-message').textContent,
-clear:''
-};
-output.textContent=Object.prototype.hasOwnProperty.call(responses,command)?responses[command]:'Command not found. Type "help" to see available commands.';
-input.value='';
+e.preventDefault();const command=input.value.trim().toLowerCase();
+const responses={help:'Available commands:\nhelp   — show this help\nabout  — about folio.\nstatus — current website status\nmessage — today’s message\nclear  — clear terminal',about:'folio. is a product studio project exploring useful, thoughtful digital experiences.\nMake it simple. Make it meaningful.',status:'OFFICIAL WEBSITE: RENEWAL IN PROGRESS\nThis page is a temporary renewal experience.',message:document.getElementById('daily-message').textContent,clear:''};
+output.textContent=Object.prototype.hasOwnProperty.call(responses,command)?responses[command]:'Command not found. Type "help" to see available commands.';input.value='';
 });
+document.addEventListener('keydown',e=>{if(e.key==='?'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();if(!body.classList.contains('is-open'))toggle.click();}});
 })();
 </script>
 </body>
