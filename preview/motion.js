@@ -180,7 +180,7 @@
     projectRows.forEach(row=>{
       const matchesText=row.textContent.toLocaleLowerCase().includes(query);
       const status=row.dataset.status;
-      const matchesStatus=activeProjectFilter==='all'||status===activeProjectFilter||(activeProjectFilter==='concept'&&status==='project');
+      const matchesStatus=activeProjectFilter==='all'||status===activeProjectFilter||false;
       row.hidden=!(matchesText&&matchesStatus);
       if(!row.hidden)visible++;
     });
@@ -193,5 +193,74 @@
     filterProjects();
   }));
   filterProjects();
+
+  // folio. GUIDE — local, FAQ-grounded helper. No AI or remote service is implied.
+  const guide=document.createElement('aside');
+  guide.className='folio-guide';
+  guide.innerHTML=`
+    <button class="guide-launcher" type="button" aria-expanded="false" aria-controls="guide-panel" aria-label="folio. GUIDEを開く">
+      <span class="guide-launcher-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="guide-launcher-label">GUIDE</span><span class="guide-launcher-dot" aria-hidden="true"></span>
+    </button>
+    <section class="guide-panel" id="guide-panel" aria-label="folio. GUIDE" hidden>
+      <header class="guide-header">
+        <span class="guide-avatar" aria-hidden="true"><i></i><b></b></span>
+        <span class="guide-heading"><strong>folio. GUIDE</strong><small>サイト案内アシスタント <em>● ONLINE</em></small></span>
+        <button class="guide-close" type="button" aria-label="閉じる">×</button>
+      </header>
+      <div class="guide-welcome"><span class="guide-time">WELCOME / 01</span><strong>こんにちは！</strong><p>folio.について知りたいことはありますか？気軽に聞いてください。</p></div>
+      <div class="guide-messages" role="log" aria-live="polite" aria-label="チャットメッセージ">
+        <div class="guide-message guide-bot">たとえば、プロジェクトやサービスのこと、お問い合わせ方法などをご案内できます。</div>
+      </div>
+      <div class="guide-suggestions" aria-label="よくある質問">
+        <button type="button" data-guide-prompt="folio.って何？">folio.について</button>
+        <button type="button" data-guide-prompt="プロジェクトを見たい">プロジェクト</button>
+        <button type="button" data-guide-prompt="FORMA.について">FORMA.</button>
+        <button type="button" data-guide-prompt="問い合わせしたい">お問い合わせ</button>
+      </div>
+      <form class="guide-form">
+        <label class="guide-sr" for="guide-input">メッセージ</label>
+        <input id="guide-input" type="text" maxlength="240" autocomplete="off" placeholder="メッセージを入力...">
+        <button type="submit" aria-label="送信">↑</button>
+      </form>
+      <p class="guide-disclaimer">自動案内です。回答は掲載情報に基づきます。</p>
+    </section>`;
+  body.append(guide);
+  const guidePanel=guide.querySelector('.guide-panel');
+  const guideLauncher=guide.querySelector('.guide-launcher');
+  const guideInput=guide.querySelector('#guide-input');
+  const guideMessages=guide.querySelector('.guide-messages');
+  const guideOpen=()=>{guidePanel.hidden=false;guideLauncher.setAttribute('aria-expanded','true');guideInput.focus();};
+  const guideClose=()=>{guidePanel.hidden=true;guideLauncher.setAttribute('aria-expanded','false');guideLauncher.focus();};
+  guideLauncher.addEventListener('click',()=>guidePanel.hidden?guideOpen():guideClose());
+  guide.querySelector('.guide-close').addEventListener('click',guideClose);
+  const guideData=[
+    {keys:['folio','スタジオ','何','なに','会社','運営'],answer:'folio.は、アイデアを企画・設計し、デジタルプロダクトとして形にしていくプロダクトスタジオです。「アイデアを、使われる価値へ。」を大切にしています。',link:'about.html',label:'folio.について'},
+    {keys:['プロジェクト','サービス','一覧','プロダクト','何がある'],answer:'公開中のサービス、開発中の取り組み、構想段階のプロジェクトを一覧で紹介しています。ステータスも確認できます。',link:'projects.html',label:'プロジェクトを見る'},
+    {keys:['forma','教材','学習','問題'],answer:'FORMA.はfolio.が展開する学習・教材制作サービスです。教材の検索・制作・問題生成を目指しています。',link:'https://u5kq.github.io/forma/',label:'FORMA.を開く'},
+    {keys:['exam','受験','高校','入試'],answer:'folio.examは、受験に向けた情報整理・学習支援プロジェクトです。',link:'https://u5kq.github.io/exam/',label:'folio.examを開く'},
+    {keys:['calendar','カレンダー','予定'],answer:'folio.calendarは、日々の予定を整理するカレンダーです。',link:'https://u5kq.github.io/folio-calendar/',label:'folio.calendarを開く'},
+    {keys:['ai','人工知能'],answer:'folio.AIは将来構想です。現在、一般向けサービスとしては提供していません。',link:'projects.html',label:'プロジェクト一覧'},
+    {keys:['問い合わせ','問合せ','連絡','メール','contact'],answer:'お問い合わせページにフォームがあります。ただし、送信先メールアドレスは現在設定準備中です。送信機能が利用可能になるまでは、メール送信はできません。',link:'contact.html',label:'お問い合わせページ'},
+    {keys:['個人情報','プライバシー','privacy','情報'],answer:'情報の取り扱いについてはプライバシーページをご確認ください。フォームはサイトのサーバーに入力内容を保存しません。',link:'privacy.html',label:'プライバシー'},
+    {keys:['faq','質問','わからない','ヘルプ','help'],answer:'よくある質問をまとめています。こちらから確認できます。',link:'faq.html',label:'FAQを見る'},
+    {keys:['ニュース','更新','お知らせ','news'],answer:'サイトやプロジェクトに関するお知らせはこちらに掲載しています。',link:'news.html',label:'お知らせを見る'}
+  ];
+  const addGuideMessage=(text,isUser=false,link=null,label='')=>{
+    const wrap=document.createElement('div');wrap.className='guide-message '+(isUser?'guide-user':'guide-bot');
+    const p=document.createElement('p');p.textContent=text;wrap.append(p);
+    if(link){const a=document.createElement('a');a.href=link;a.textContent=label+' ↗';if(/^https?:/i.test(link)){a.target='_blank';a.rel='noopener noreferrer';}wrap.append(a);}
+    guideMessages.append(wrap);guideMessages.scrollTop=guideMessages.scrollHeight;
+  };
+  const answerGuide=(raw)=>{
+    const q=raw.trim().toLocaleLowerCase();if(!q)return;
+    addGuideMessage(raw,true);
+    const hit=guideData.find(item=>item.keys.some(key=>q.includes(key)));
+    if(hit)addGuideMessage(hit.answer,false,hit.link,hit.label);
+    else addGuideMessage('ごめんなさい、その内容はまだ案内できません。プロジェクト・FORMA.・folio.exam・カレンダー・お問い合わせなどのキーワードで聞いてみてください。FAQも参考になります。',false,'faq.html','FAQを見る');
+  };
+  guide.querySelector('.guide-form').addEventListener('submit',e=>{e.preventDefault();answerGuide(guideInput.value);guideInput.value='';});
+  guide.querySelectorAll('[data-guide-prompt]').forEach(button=>button.addEventListener('click',()=>answerGuide(button.dataset.guidePrompt)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!guidePanel.hidden)guideClose();});
 
 })();
