@@ -41,9 +41,20 @@
 <div class="login-card-foot">新規登録・パスワード再設定は、認証機能の実装後に提供予定です。<br><a href="contact.html">お問い合わせ</a></div>
 </section>
 </main>
-<footer class="footer wrap">
-<div class="footrow"><a class="footlogo" href="index.html">folio.</a><nav class="footnav" aria-label="フッターナビゲーション"><a href="projects.html">PROJECTS</a><a href="about.html">ABOUT</a><a href="news.html">UPDATES</a><a href="login.html">FOLIO ID</a><a href="contact.html">CONTACT ↗</a><a href="faq.html">FAQ</a><a href="policies.html">POLICIES</a><a href="privacy.html">PRIVACY</a></nav></div>
-<div class="copyright"><span>© 2026 folio. All rights reserved.</span><span>Ideas into meaningful experiences.</span></div>
+<footer class="site-footer">
+<div class="site-footer-inner">
+<div class="site-footer-brand">
+<a href="index.html" class="site-footer-logo">folio.</a>
+<p>アイデアを、使われる価値へ。</p>
+<span>MAKE IDEAS MATTER.</span>
+</div>
+<div class="site-footer-links">
+<div class="site-footer-group"><span>EXPLORE</span><a href="index.html">TOP</a><a href="projects.html">PROJECTS</a><a href="about.html">ABOUT</a><a href="news.html">UPDATES</a></div>
+<div class="site-footer-group"><span>CONNECT</span><a href="login.html">FOLIO ID</a><a href="contact.html">CONTACT ↗</a></div>
+<div class="site-footer-group"><span>INFORMATION</span><a href="faq.html">FAQ</a><a href="policies.html">POLICIES</a><a href="privacy.html">PRIVACY</a></div>
+</div>
+</div>
+<div class="site-footer-bottom"><span>© 2026 folio. All rights reserved.</span><a href="index.html#top">BACK TO TOP <b>↑</b></a><span>Ideas into meaningful experiences.</span></div>
 </footer>
 <script>
 (()=>{const form=document.getElementById("login-form");const status=document.getElementById("login-status");const password=document.getElementById("login-password");const toggle=document.getElementById("toggle-password");toggle.addEventListener("click",()=>{const show=password.type==="password";password.type=show?"text":"password";toggle.textContent=show?"隠す":"表示";toggle.setAttribute("aria-label",show?"パスワードを隠す":"パスワードを表示");});form.addEventListener("submit",event=>{event.preventDefault();if(!form.reportValidity())return;status.textContent="現在、認証システムは未接続です。入力内容は送信・保存されていません。";});})();
