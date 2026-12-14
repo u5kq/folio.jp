@@ -4,6 +4,14 @@
   const body=document.body;
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse=window.matchMedia('(pointer: coarse)').matches;
+  // Keyboard and assistive-technology users can jump directly to the page content.
+  const mainContent=document.querySelector('main');
+  if(mainContent&&!mainContent.id)mainContent.id='main-content';
+  const skipLink=document.createElement('a');
+  skipLink.className='skip-link';
+  skipLink.href='#'+(mainContent?mainContent.id:'main-content');
+  skipLink.textContent='本文へスキップ';
+  body.prepend(skipLink);
   const header=document.querySelector('.head,.masthead');
   let ticking=false;
   let lastY=window.scrollY;
@@ -103,9 +111,11 @@
   const current=location.pathname.split('/').pop()||'index.html';
   document.querySelectorAll('.nav a[href],.footer-nav a[href],.footnav a[href]').forEach(link=>{
     const href=link.getAttribute('href');
-    if(!href||href.startsWith('#')||/^https?:/i.test(href)) return;
+    if(!href||/^https?:/i.test(href)) return;
+    const isHome=current==='index.html'&&href==='#top';
+    if(href.startsWith('#')&&!isHome)return;
     const file=href.split('#')[0].split('/').pop();
-    if(file===current){
+    if(file===current||isHome){
       link.setAttribute('aria-current','page');
       link.classList.add('is-current');
     }
