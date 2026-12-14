@@ -103,6 +103,14 @@ a.project-card:hover{transform:translateY(-3px);border-color:#bdbdbd;box-shadow:
 .project-description{margin:0;color:#777;font-size:11px;line-height:1.8}
 .project-link{margin-top:auto;padding-top:13px;color:#555;font-size:10px;letter-spacing:.06em}
 .projects-footnote{margin:16px 0 0;color:#999;font-size:10px;line-height:1.8}
+.project-details{max-width:1000px;margin:72px auto 0;padding-top:34px;border-top:1px solid var(--line)}
+.project-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.project-detail{scroll-margin-top:24px;border:1px solid var(--line);padding:22px;background:#fff}
+.project-detail h3{margin:14px 0 8px;font-size:21px;letter-spacing:-.04em}
+.project-detail p{margin:0;color:#777;font-size:12px;line-height:1.9}
+.back-to-projects{color:#666;text-decoration:none}
+.back-to-projects:hover{text-decoration:underline}
+@media(max-width:600px){.project-detail-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.projects-grid{grid-template-columns:1fr}.project-card{min-height:145px}.projects-heading{align-items:flex-start;flex-direction:column}}
 
@@ -150,18 +158,36 @@ Type "help" to see available commands.</div><form class="terminal-form" id="term
 <div class="projects-grid">
 <a class="project-card" href="https://u5kq.github.io/exam/" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">EDUCATION</span><span class="project-state">OFFICIAL SITE</span></div><h3 class="project-name">folio.exam</h3><p class="project-description">受験準備と学習管理を支援するプラットフォーム。</p></div><span class="project-link">VISIT WEBSITE ↗</span></a>
 <a class="project-card" href="https://u5kq.github.io/folio-calendar/" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">PRODUCTIVITY</span><span class="project-state">OFFICIAL SITE</span></div><h3 class="project-name">folio.calendar</h3><p class="project-description">予定や日々のスケジュールを管理するカレンダー。</p></div><span class="project-link">VISIT WEBSITE ↗</span></a>
-<a class="project-card" href="https://github.com/u5kq/forma" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">LEARNING</span><span class="project-state">REPOSITORY</span></div><h3 class="project-name">FORMA.</h3><p class="project-description">教材の検索・制作・問題生成・テスト作成を支援。</p></div><span class="project-link">VIEW REPOSITORY ↗</span></a>
-<a class="project-card" href="https://github.com/u5kq/folio-studio" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">CREATIVE</span><span class="project-state">REPOSITORY</span></div><h3 class="project-name">folio.STUDIO</h3><p class="project-description">映像やビジュアルなどのクリエイティブ制作。</p></div><span class="project-link">VIEW REPOSITORY ↗</span></a>
-<a class="project-card" href="https://github.com/u5kq/f-music-labo" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">MUSIC</span><span class="project-state">REPOSITORY</span></div><h3 class="project-name">F.music labo</h3><p class="project-description">音楽の学習や理解をサポートするプロジェクト。</p></div><span class="project-link">VIEW REPOSITORY ↗</span></a>
+<a class="project-card" href="#project-forma" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">LEARNING</span><span class="project-state">PROJECT PAGE</span></div><h3 class="project-name">FORMA.</h3><p class="project-description">教材の検索・制作・問題生成・テスト作成を支援。</p></div><span class="project-link">VIEW PROJECT ↗</span></a>
+<a class="project-card" href="#project-studio" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">CREATIVE</span><span class="project-state">PROJECT PAGE</span></div><h3 class="project-name">folio.STUDIO</h3><p class="project-description">映像やビジュアルなどのクリエイティブ制作。</p></div><span class="project-link">VIEW PROJECT ↗</span></a>
+<a class="project-card" href="#project-music" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">MUSIC</span><span class="project-state">PROJECT PAGE</span></div><h3 class="project-name">F.music labo</h3><p class="project-description">音楽の学習や理解をサポートするプロジェクト。</p></div><span class="project-link">VIEW PROJECT ↗</span></a>
 <div class="project-card is-planned"><div><div class="project-meta"><span class="project-category">TECHNOLOGY</span><span class="project-state">IN PLANNING</span></div><h3 class="project-name">folio.AI</h3><p class="project-description">独自AIの研究・開発に向けたプロジェクト。</p></div><span class="project-link">COMING SOON</span></div>
-<a class="project-card" href="https://github.com/u5kq/social_quiz" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">EDUCATION</span><span class="project-state">REPOSITORY</span></div><h3 class="project-name">Social Quiz</h3><p class="project-description">画像を活用した5教科の高校入試対策クイズ。</p></div><span class="project-link">VIEW REPOSITORY ↗</span></a>
-<a class="project-card" href="https://github.com/u5kq/subject_quiz" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">EDUCATION</span><span class="project-state">REPOSITORY</span></div><h3 class="project-name">9科テスト対策</h3><p class="project-description">中学校の9教科の定期テスト対策を支援。</p></div><span class="project-link">VIEW REPOSITORY ↗</span></a>
-<a class="project-card" href="https://github.com/u5kq/clock" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">UTILITY</span><span class="project-state">REPOSITORY</span></div><h3 class="project-name">DAYLINE</h3><p class="project-description">時間を確認・管理する時計プロジェクト。</p></div><span class="project-link">VIEW REPOSITORY ↗</span></a>
-<a class="project-card" href="https://github.com/u5kq/seat_labo" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">MANAGEMENT</span><span class="project-state">REPOSITORY</span></div><h3 class="project-name">SEAT LABO</h3><p class="project-description">座席や教室の管理を支援するツール。</p></div><span class="project-link">VIEW REPOSITORY ↗</span></a>
-<a class="project-card" href="https://github.com/u5kq/QR-pay" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">UTILITY</span><span class="project-state">REPOSITORY</span></div><h3 class="project-name">QR PAY</h3><p class="project-description">QRコードを活用した決済画面のUIデモ。</p></div><span class="project-link">VIEW REPOSITORY ↗</span></a>
-<a class="project-card" href="https://github.com/u5kq/home-receptio" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">MANAGEMENT</span><span class="project-state">REPOSITORY</span></div><h3 class="project-name">HOME RECEPTION</h3><p class="project-description">来訪者の受付・管理を支援するシステム。</p></div><span class="project-link">VIEW REPOSITORY ↗</span></a>
+<a class="project-card" href="#project-social-quiz" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">EDUCATION</span><span class="project-state">PROJECT PAGE</span></div><h3 class="project-name">Social Quiz</h3><p class="project-description">画像を活用した5教科の高校入試対策クイズ。</p></div><span class="project-link">VIEW PROJECT ↗</span></a>
+<a class="project-card" href="#project-subject-quiz" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">EDUCATION</span><span class="project-state">PROJECT PAGE</span></div><h3 class="project-name">9科テスト対策</h3><p class="project-description">中学校の9教科の定期テスト対策を支援。</p></div><span class="project-link">VIEW PROJECT ↗</span></a>
+<a class="project-card" href="#project-dayline" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">UTILITY</span><span class="project-state">PROJECT PAGE</span></div><h3 class="project-name">DAYLINE</h3><p class="project-description">時間を確認・管理する時計プロジェクト。</p></div><span class="project-link">VIEW PROJECT ↗</span></a>
+<a class="project-card" href="#project-seat-labo" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">MANAGEMENT</span><span class="project-state">PROJECT PAGE</span></div><h3 class="project-name">SEAT LABO</h3><p class="project-description">座席や教室の管理を支援するツール。</p></div><span class="project-link">VIEW PROJECT ↗</span></a>
+<a class="project-card" href="#project-qr-pay" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">UTILITY</span><span class="project-state">PROJECT PAGE</span></div><h3 class="project-name">QR PAY</h3><p class="project-description">QRコードを活用した決済画面のUIデモ。</p></div><span class="project-link">VIEW PROJECT ↗</span></a>
+<a class="project-card" href="#project-home-reception" target="_blank" rel="noopener noreferrer"><div><div class="project-meta"><span class="project-category">MANAGEMENT</span><span class="project-state">PROJECT PAGE</span></div><h3 class="project-name">HOME RECEPTION</h3><p class="project-description">来訪者の受付・管理を支援するシステム。</p></div><span class="project-link">VIEW PROJECT ↗</span></a>
 </div>
-<p class="projects-footnote">※「OFFICIAL SITE」は公開サイト、「REPOSITORY」は開発用GitHubリポジトリへのリンクです。掲載内容・公開状況は開発に応じて更新します。</p>
+<p class="projects-footnote">※公開済みのサービスは各公式サイトへ、開発中・構想中のプロジェクトはfolio.公式サイト内の紹介ページへ移動します。</p>
+</section>
+
+<section class="project-details reveal" id="project-details" aria-labelledby="project-details-title">
+<div class="projects-heading"><div><p class="eyebrow">INSIDE THE ECOSYSTEM</p><h2 class="projects-title" id="project-details-title">About Projects.</h2></div><span class="index">07 / DETAILS</span></div>
+<p class="projects-intro">各プロジェクトの目的と現在の位置づけをご紹介します。開発状況に応じて内容を更新します。</p>
+<div class="project-detail-grid">
+<article class="project-detail" id="project-forma"><span class="project-category">LEARNING · IN DEVELOPMENT</span><h3>FORMA.</h3><p>「学びを、形にする。」をコンセプトに、教材の検索・制作・問題生成・テスト作成をまとめて支援する学習プラットフォーム。</p></article>
+<article class="project-detail" id="project-studio"><span class="project-category">CREATIVE · IN DEVELOPMENT</span><h3>folio.STUDIO</h3><p>映像・ビジュアル・デジタル表現など、クリエイティブ制作のための環境を目指すプロジェクト。</p></article>
+<article class="project-detail" id="project-music"><span class="project-category">MUSIC · IN DEVELOPMENT</span><h3>F.music labo</h3><p>音楽を学び、理解し、楽しむための機能やコンテンツを研究・開発するプロジェクト。</p></article>
+<article class="project-detail" id="project-social-quiz"><span class="project-category">EDUCATION · IN DEVELOPMENT</span><h3>Social Quiz</h3><p>画像を取り入れた問題演習を通じて、高校入試5教科の学習を支援するクイズサービス。</p></article>
+<article class="project-detail" id="project-subject-quiz"><span class="project-category">EDUCATION · IN DEVELOPMENT</span><h3>9科テスト対策</h3><p>主要5教科に加えて実技教科も含め、中学校の定期テスト対策を支援する学習ツール。</p></article>
+<article class="project-detail" id="project-dayline"><span class="project-category">UTILITY · IN DEVELOPMENT</span><h3>DAYLINE</h3><p>時刻や日付を見やすく表示し、日々の時間管理をサポートする時計プロジェクト。</p></article>
+<article class="project-detail" id="project-seat-labo"><span class="project-category">MANAGEMENT · IN DEVELOPMENT</span><h3>SEAT LABO</h3><p>座席配置や教室運営に関わる管理作業を、わかりやすく効率化するためのツール。</p></article>
+<article class="project-detail" id="project-qr-pay"><span class="project-category">UTILITY · IN DEVELOPMENT</span><h3>QR PAY</h3><p>QRコードを活用した支払い体験を想定した、画面設計・操作フローのプロジェクト。</p></article>
+<article class="project-detail" id="project-home-reception"><span class="project-category">MANAGEMENT · IN DEVELOPMENT</span><h3>HOME RECEPTION</h3><p>来訪者の受付や対応状況を整理し、受付業務を支援するシステム。</p></article>
+<article class="project-detail" id="project-folio-ai"><span class="project-category">TECHNOLOGY · IN PLANNING</span><h3>folio.AI</h3><p>独自AIの研究・開発を目指す構想プロジェクト。今後、目的や仕様を具体化していきます。</p></article>
+</div>
+<p class="projects-footnote"><a href="#projects" class="back-to-projects">↑ PROJECTS に戻る</a></p>
 </section>
 
 </main>
