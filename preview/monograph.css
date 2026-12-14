@@ -155,3 +155,9 @@ body{background:var(--paper)}
  .nav .nav-link:nth-child(4){display:none}
  .nav .nav-cta{padding:10px 9px}
 }
+
+/* Mobile header: keep the primary action visible on compact screens */
+@media(max-width:760px){
+ .head .nav .nav-link:nth-child(4){display:none}
+ .head .nav .nav-cta{display:inline-flex!important}
+}
