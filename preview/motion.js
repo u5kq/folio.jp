@@ -270,6 +270,37 @@
   guide.querySelectorAll('[data-guide-prompt]').forEach(button=>button.addEventListener('click',()=>answerGuide(button.dataset.guidePrompt)));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!guidePanel.hidden)guideClose();});
 
+  // Keep the guide conversation and open/closed state while moving between preview pages.
+  const guideStateKey='folio.preview.guide.v1';
+  const saveGuideState=()=>{
+    try{
+      const history=[...guideMessages.querySelectorAll('.guide-message')].slice(-30).map(node=>{
+        const p=node.querySelector('p');
+        const a=node.querySelector('a');
+        return {text:p?p.textContent:'',user:node.classList.contains('guide-user'),link:a?a.getAttribute('href'):null,label:a?a.textContent.replace(/\\s*↗\\s*$/,''):''};
+      });
+      sessionStorage.setItem(guideStateKey,JSON.stringify({history,open:!guidePanel.hidden,input:guideInput.value}));
+    }catch(_error){}
+  };
+  const restoreGuideState=()=>{
+    try{
+      const raw=sessionStorage.getItem(guideStateKey);
+      if(!raw)return;
+      const state=JSON.parse(raw);
+      if(!state||!Array.isArray(state.history))return;
+      guideMessages.replaceChildren();
+      state.history.slice(-30).forEach(item=>{
+        if(item&&typeof item.text==='string')addGuideMessage(item.text,!!item.user,typeof item.link==='string'?item.link:null,typeof item.label==='string'?item.label:'');
+      });
+      if(typeof state.input==='string')guideInput.value=state.input;
+      if(state.open){guidePanel.hidden=false;guideLauncher.setAttribute('aria-expanded','true');}
+    }catch(_error){}
+  };
+  restoreGuideState();
+  window.addEventListener('pagehide',saveGuideState);
+  window.addEventListener('beforeunload',saveGuideState);
+
+
   // Deliberate same-site page transitions. External links and in-page anchors stay native.
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[href]');
