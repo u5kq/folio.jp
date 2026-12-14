@@ -814,7 +814,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .nav-cta,.nav .nav-cta{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:44px;padding:10px 16px;background:var(--deep);border:1px solid var(--deep);color:#fff;font-size:10px;font-weight:750;letter-spacing:.08em;text-decoration:none;transition:background .2s,border-color .2s}
 .nav-cta:hover,.nav .nav-cta:hover{background:var(--coral);border-color:var(--coral);color:#fff}
 .menu{display:none;min-height:44px;padding:10px 13px;background:var(--deep);border:1px solid var(--deep);color:#fff;font-size:11px;letter-spacing:.08em}
-.site-search-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 11px;border:1px solid var(--line);background:transparent;color:var(--deep);font:700 10px/1 inherit;letter-spacing:.08em;cursor:pointer;white-space:nowrap}
+.site-search-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 11px;border:1px solid var(--line);background:transparent;color:var(--deep);font-family:inherit;font-size:10px;font-weight:700;line-height:1;letter-spacing:.08em;cursor:pointer;white-space:nowrap}
 .site-search-trigger:hover{background:var(--surface-2);border-color:#b8c6c4}
 .site-search-trigger kbd{padding:3px 5px;background:#e9ece8;border:1px solid #d9dedb;border-radius:2px;font:10px/1.2 ui-monospace,monospace;color:#5b676c}
 .hero{padding:clamp(48px,7vw,84px) 0 42px}
