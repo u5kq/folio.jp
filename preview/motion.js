@@ -81,13 +81,14 @@
   });
 
   // Close the mobile navigation after choosing an in-page or local destination.
-  const nav=document.querySelector('#nav');
+  const nav=document.querySelector('#nav, #global-nav');
   const menu=document.querySelector('#menu');
   if(nav&&menu){
     nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
       nav.classList.remove('open');
       menu.setAttribute('aria-expanded','false');
       menu.textContent='MENU +';
+      menu.setAttribute('aria-label','メニューを開く');
     }));
   }
 
