@@ -121,3 +121,37 @@ body{background:var(--paper)}
  .campaign-intro-bottom{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.campaign-core{animation:none}}
+
+/* Global navigation & microcopy — editorial studio / campaign direction */
+.masthead,.head{height:92px;padding-inline:0;gap:26px}
+.brand,.logo{display:flex;align-items:baseline;gap:11px;white-space:nowrap}
+.brand span,.logo-caption{display:inline-block;margin:0;font-size:8px;letter-spacing:.2em;font-weight:600;color:#85877e}
+.nav{gap:clamp(15px,2.2vw,30px)}
+.nav .nav-link{position:relative;display:flex;flex-direction:column;gap:4px;padding:10px 0;color:#4e514a;font-size:10px;letter-spacing:.15em;font-weight:600}
+.nav .nav-link small{font-size:8px;letter-spacing:.08em;color:#96988f;font-weight:400}
+.nav .nav-link:after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:1px;background:var(--accent);transition:right .35s cubic-bezier(.2,.8,.2,1)}
+.nav .nav-link:hover{color:var(--accent)}
+.nav .nav-link:hover:after{right:0}
+.nav .nav-cta,.nav .contact{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-width:142px;padding:15px 17px;background:var(--ink);border:1px solid var(--ink);color:#f8f6ef;font-size:9px;letter-spacing:.16em;font-weight:600;transition:background .3s,border-color .3s,transform .3s}
+.nav .nav-cta b{font-size:16px;font-weight:400;color:#e49a7c}
+.nav .nav-cta:hover,.nav .contact:hover{background:var(--accent);border-color:var(--accent);color:white;transform:translateY(-2px)}
+.feature-link,.pilllink{min-height:48px}
+.feature-link{padding:15px 22px;font-size:9px;letter-spacing:.16em}
+.pilllink{border:1px solid var(--ink);padding:14px 18px;gap:24px;transition:background .3s,color .3s,border-color .3s}
+.pilllink:hover{background:var(--ink);color:#f8f6ef;border-color:var(--ink)}
+.text-link{font-size:9px;letter-spacing:.16em;border-bottom:1px solid #b9bcb1;padding:12px 0}
+.footer-nav a,.footnav a{font-size:9px;letter-spacing:.14em;transition:color .2s}
+.footer-nav a:hover,.footnav a:hover{color:var(--accent)}
+@media(max-width:760px){
+ .masthead,.head{height:72px}
+ .brand,.logo{font-size:30px}
+ .brand span,.logo-caption{font-size:6px;letter-spacing:.12em}
+ .nav{gap:9px}
+ .nav .nav-link{gap:3px;padding:8px 0;font-size:8px;letter-spacing:.08em}
+ .nav .nav-link small{font-size:7px}
+ .nav .nav-cta{min-width:0;padding:11px 10px;gap:8px;font-size:8px}
+}
+@media(max-width:430px){
+ .nav .nav-link:nth-child(4){display:none}
+ .nav .nav-cta{padding:10px 9px}
+}
