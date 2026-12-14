@@ -84,6 +84,13 @@
   const nav=document.querySelector('#nav, #global-nav');
   const menu=document.querySelector('#menu');
   if(nav&&menu){
+    menu.addEventListener('click',()=>{
+      const opening=!nav.classList.contains('open');
+      nav.classList.toggle('open',opening);
+      menu.setAttribute('aria-expanded',String(opening));
+      menu.setAttribute('aria-label',opening?'メニューを閉じる':'メニューを開く');
+      menu.textContent=opening?'CLOSE ×':'MENU +';
+    });
     nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
       nav.classList.remove('open');
       menu.setAttribute('aria-expanded','false');
