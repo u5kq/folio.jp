@@ -125,12 +125,112 @@ a.project-row:hover{padding-left:12px;color:#777a70}
 }
 @media(max-width:390px){.side-cards{grid-template-columns:1fr}.mini-card{min-height:190px}.hero h1{font-size:64px}.project-title{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+
+/* MONOGRAPH EDITION — editorial system */
+:root{--paper:#efeee9;--ink:#171815;--muted:#777970;--line:#d3d2ca;--accent:#b44d39}
+body{background:var(--paper)}
+.wrap{width:min(100% - 88px,1360px)}
+.masthead{height:88px;position:relative;z-index:20;background:var(--paper)}
+.brand{font-size:34px;letter-spacing:-.12em}
+.brand small{display:none}
+.nav{gap:30px}
+.nav a,.menu{font-size:9px;letter-spacing:.16em}
+.nav .nav-cta{padding:13px 18px;border-color:var(--ink);transition:background .25s,color .25s}
+.nav .nav-cta:hover{background:var(--ink);color:var(--paper)}
+.hero{min-height:690px;padding:104px 6.2% 62px;background:#191a17;color:#f1f0eb;border:0;isolation:isolate}
+.hero:after{right:7%;top:95px;width:450px;height:450px;border-color:#454740;color:#34362f;font-size:260px}
+.hero:before{right:11.2%;top:140px;width:360px;height:360px;border-color:#454740}
+.hero-meta{color:#a7a89f;font-size:9px;letter-spacing:.22em}
+.hero-meta:before{background:var(--accent);height:2px;width:34px}
+.hero h1{font-size:clamp(96px,14.2vw,196px);line-height:.76;letter-spacing:-.115em;margin-top:62px;max-width:1000px}
+.hero h1 em{color:#c7c8bd}
+.hero-bottom{margin-top:92px}
+.hero-copy{font-size:13px;line-height:2.25;color:#d1d1c9}
+.hero-index{color:#a7a89f;letter-spacing:.2em}
+.intro{grid-template-columns:.72fr 2.28fr;gap:8%;padding:112px 2px 120px}
+.kicker{font-size:9px;letter-spacing:.2em}
+.intro h2{font-size:clamp(30px,4vw,54px);line-height:1.65;letter-spacing:-.055em}
+.intro h2 span{color:#96988e}
+.section{padding:110px 0 120px}
+.section-head{margin-bottom:52px}
+.section-head h2{font-size:clamp(44px,6vw,76px);letter-spacing:-.085em}
+.section-index{letter-spacing:.2em}
+.work-grid{grid-template-columns:1.12fr .88fr;gap:14px}
+.work-card{min-height:560px;padding:30px;background:#e5e4dd;border-color:#d0cfc7}
+.work-card.primary{background:#252722;border-color:#252722}
+.work-card:hover,.mini-card:hover{transform:translateY(-6px);border-color:#a4a69a}
+.card-art{inset:65px 7% 105px}
+.card-art .ring{width:min(37vw,350px);border-color:rgba(255,255,255,.23)}
+.card-art .ring:before,.card-art .ring:after{border-color:rgba(255,255,255,.17)}
+.card-art .disc{width:29%;background:linear-gradient(145deg,#d7d8ce,#6f7568);box-shadow:0 28px 90px rgba(0,0,0,.25)}
+.card-name{font-size:clamp(48px,7vw,88px);letter-spacing:-.09em}
+.card-description{font-size:12px;line-height:2}
+.mini-card{min-height:273px;padding:27px;background:#e9e8e1}
+.mini-card:nth-child(2){background:#deded6}
+.mini-card .mini-symbol{right:34px;top:38px;width:120px;height:120px;border-color:#b9bbb0}
+.mini-card .mini-symbol:before{width:60px;height:60px;border-color:#a7aa9d}
+.mini-card .mini-symbol:after{background:#b9bbb0}
+.mini-card .card-name{font-size:clamp(34px,4.5vw,55px)}
+.project-list{border-top:1px solid #bfc0b7}
+.project-row{grid-template-columns:72px minmax(190px,1.1fr) 1fr 32px;padding:26px 6px;border-color:#d3d2ca}
+.project-num,.project-type{font-size:9px;letter-spacing:.16em}
+.project-title{font-size:19px;letter-spacing:-.04em}
+.project-arrow{font-size:21px;transition:transform .25s}
+a.project-row:hover .project-arrow{transform:translate(4px,-4px)}
+.status{border-radius:0;border-color:#bfc0b7;letter-spacing:.12em}
+.about{grid-template-columns:.72fr 2.28fr;gap:8%;padding:112px 2px 120px}
+.about-lead{font-size:clamp(40px,5.6vw,72px);letter-spacing:-.08em;line-height:1.08}
+.about-copy p:not(.about-lead){font-size:13px;line-height:2.25}
+.principles{gap:22px;margin-top:55px}
+.principle{padding:22px 0;border-color:#c7c7bf}
+.principle strong{font-size:12px;letter-spacing:-.02em}
+.principle span{font-size:11px;line-height:2}
+.journal{padding:100px 0 110px}
+.journal-row{grid-template-columns:170px 1fr 32px;padding:30px 0}
+.journal-title{font-size:22px;letter-spacing:-.045em}
+.journal-desc{font-size:12px;line-height:2}
+.footer{padding:75px 0 28px}
+.footer-main{padding-bottom:82px}
+.footer-brand{font-size:clamp(90px,14vw,180px);letter-spacing:-.13em}
+.footer-tag{font-size:18px}
+.footer-links{gap:30px}
+.footer-links a{font-size:9px;letter-spacing:.16em}
+.footer-bottom{border-color:#c8c8c0;letter-spacing:.13em}
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);padding:18px 0;color:#74766d;font-size:9px;letter-spacing:.22em;white-space:nowrap}
+.ticker-track{display:flex;width:max-content;gap:36px;animation:folioTicker 32s linear infinite}
+.ticker-track span:after{content:"✳";margin-left:36px;color:var(--accent)}
+@keyframes folioTicker{to{transform:translateX(-50%)}}
+@media(max-width:760px){
+ .wrap{width:min(100% - 36px,1360px)}
+ .masthead{height:72px}.brand{font-size:30px}
+ .nav{top:72px;left:-18px;right:-18px;padding:26px 22px;background:var(--paper)}
+ .hero{min-height:610px;padding:90px 25px 48px}
+ .hero:after{width:235px;height:235px;right:-65px;top:105px;font-size:140px}
+ .hero:before{width:175px;height:175px;right:-35px;top:135px}
+ .hero h1{font-size:clamp(72px,15vw,116px);margin-top:54px;line-height:.8}
+ .hero-bottom{margin-top:75px}
+ .intro,.about{grid-template-columns:1fr;gap:24px;padding:76px 0 82px}
+ .intro h2{font-size:29px}
+ .section{padding:78px 0 84px}.section-head{margin-bottom:32px}.section-head h2{font-size:44px}
+ .work-grid{grid-template-columns:1fr;gap:13px}.work-card{min-height:460px;padding:23px}
+ .card-art{inset:65px 8% 100px}.card-art .ring{width:260px}
+ .side-cards{gap:13px}.mini-card{min-height:240px;padding:18px}
+ .mini-card .mini-symbol{width:75px;height:75px;right:14px;top:42px}.mini-card .mini-symbol:before{width:37px;height:37px}.mini-card .mini-symbol:after{height:90px}
+ .mini-card .card-name{font-size:29px}.mini-card .card-description{font-size:10px}
+ .project-row{grid-template-columns:34px 1fr 24px;gap:9px;padding:21px 0}.project-type{display:none}.project-title{font-size:15px}
+ .principles{grid-template-columns:1fr;gap:4px;margin-top:35px}
+ .journal{padding:76px 0 82px}.journal-row{grid-template-columns:1fr 24px;gap:10px}.journal-date{grid-column:1/-1}
+ .footer-main{padding-bottom:52px}.footer-brand{font-size:100px}
+}
+@media(max-width:390px){.hero{padding-left:19px;padding-right:19px}.hero h1{font-size:65px}.side-cards{grid-template-columns:1fr}.mini-card{min-height:195px}.project-title{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="masthead">
-<a class="brand" href="#top" aria-label="folio. home">folio.<small>PRODUCT STUDIO</small></a>
+<a class="brand" href="#top" aria-label="folio. home">folio.</a>
 <nav class="nav" id="nav" aria-label="Main navigation"><a href="#projects">PROJECTS</a><a href="#about">ABOUT</a><a href="#journal">JOURNAL</a><a class="nav-cta" href="#projects">EXPLORE WORKS ↗</a></nav>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="メニューを開く">MENU +</button>
 </header>
@@ -140,6 +240,7 @@ a.project-row:hover{padding-left:12px;color:#777a70}
 <h1>Make ideas<br><em>matter.</em></h1>
 <div class="hero-bottom"><p class="hero-copy">アイデアを、使われる価値へ。<br>folio.は、日常の小さな不便や気づきから、デジタルプロダクトと新しい体験を考え、かたちにしていくプロダクトスタジオです。</p><span class="hero-index">SCROLL TO EXPLORE　↓</span></div>
 </section>
+<div class="ticker" aria-label="folio. philosophy"><div class="ticker-track"><span>IDEAS INTO VALUE</span><span>DESIGN WITH INTENTION</span><span>BUILT TO BE USED</span><span>IDEAS INTO VALUE</span><span>DESIGN WITH INTENTION</span><span>BUILT TO BE USED</span></div></div>
 <section class="intro reveal">
 <div class="kicker">OUR PHILOSOPHY<br>01 / THINKING</div>
 <h2>つくることが、目的ではない。<br><span>誰かの毎日に届き、使われ、役に立つ。</span><br>その先まで考える。</h2>
