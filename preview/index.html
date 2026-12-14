@@ -232,10 +232,6 @@ main{display:block}
 <footer class="footer"><div class="footer-top"><div><div class="footer-logo">folio.</div><p class="footer-tagline">アイデアを、使われる価値へ。<br>Ideas into meaningful experiences.</p></div><nav class="footer-nav" aria-label="Footer navigation"><a href="#top">PAGE TOP ↑</a><a href="projects.html">PROJECTS</a><a href="about.html">ABOUT</a><a href="news.html">UPDATES</a><a href="contact.html">CONTACT ↗</a><a href="faq.html">FAQ</a><a href="policies.html">POLICIES</a><a href="privacy.html">PRIVACY</a></nav></div><div class="footer-bottom"><span>© 2026 folio. All rights reserved.</span><span><a href="policies.html">POLICIES</a>　·　<a href="privacy.html">PRIVACY</a></span></div></footer>
 </div>
 <script>
-const menu=document.getElementById('menu');
-const nav=document.getElementById('nav');
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE −':'MENU +';menu.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +';menu.setAttribute('aria-label','メニューを開く');}));
 const items=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.08});items.forEach(item=>observer.observe(item));}else{items.forEach(item=>item.classList.add('visible'));}
 </script>
