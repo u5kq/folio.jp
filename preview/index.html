@@ -170,13 +170,21 @@ main{display:block}
 .about-visual{background:#e7ece8}
 .about-monogram{color:#aabbb0}
 </style>
-<link rel="stylesheet" href="monograph.css"></head>
+<link rel="stylesheet" href="monograph.css">
+<link rel="stylesheet" href="folio-system.css"></head>
 <body>
 <div class="wrap">
-<header class="masthead">
-<a class="brand" href="#top" aria-label="folio. home">folio.<span>IDEAS INTO VALUE</span></a>
-<nav class="nav" id="nav" aria-label="Main navigation"><a class="nav-link" href="#top"><span>TOP</span><small>トップ</small></a><a class="nav-link" href="#projects"><span>PROJECTS</span><small>プロダクト</small></a><a class="nav-link" href="#about"><span>ABOUT</span><small>folio.について</small></a><a class="nav-link" href="#updates"><span>UPDATES</span><small>お知らせ</small></a><a class="nav-login" href="login.html"><span>FOLIO ID</span><b>↗</b></a><a class="nav-cta" href="contact.html"><span>CONTACT</span><b>↗</b></a></nav>
-<button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="メニューを開く">MENU +</button>
+<header class="head wrap">
+<a class="logo" href="index.html#top" aria-label="folio. トップ">folio.<span>IDEAS INTO VALUE</span></a>
+<nav class="nav" id="global-nav" aria-label="メインナビゲーション">
+<a class="nav-link" href="index.html#top"><span>TOP</span><small>トップ</small></a>
+<a class="nav-link" href="projects.html"><span>PROJECTS</span><small>プロダクト</small></a>
+<a class="nav-link" href="about.html"><span>ABOUT</span><small>folio.について</small></a>
+<a class="nav-link" href="news.html"><span>NEWS</span><small>お知らせ</small></a>
+<a class="nav-login" href="login.html"><span>FOLIO ID</span><b aria-hidden="true">↗</b></a>
+<a class="nav-cta" href="contact.html"><span>CONTACT</span><b aria-hidden="true">↗</b></a>
+</nav>
+<button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く">MENU +</button>
 </header>
 <main id="top">
 <section class="hero">
@@ -246,19 +254,28 @@ main{display:block}
 <div class="updates-empty"><span class="updates-empty-mark">F.</span><div><span class="updates-empty-kicker">NEWSROOM / COMING SOON</span><h3>次のお知らせを準備しています。</h3><p>プロダクトの公開情報や大切な更新を、正確にお届けできる形に整えています。</p></div><a class="text-link" href="contact.html">CONTACT <span>↗</span></a></div>
 </section><section class="home-contact-cta"><div><span class="cta-kicker">HAVE AN IDEA?</span><h2>Let’s make it<br><em>matter.</em></h2><p>プロダクトやfolio.についてのお問い合わせはこちら。</p></div><div class="home-cta-actions"><a href="contact.html">CONTACT <b>↗</b></a><a href="login.html">FOLIO ID <b>↗</b></a></div></section></main>
 <footer class="site-footer">
+<div class="site-footer-topline"><span>FOLIO. / DIGITAL PRODUCT STUDIO</span><span>MAKE IDEAS MATTER.</span></div>
 <div class="site-footer-inner">
 <div class="site-footer-brand">
-<a href="index.html" class="site-footer-logo">folio.</a>
+<a href="index.html#top" class="site-footer-logo">folio.</a>
 <p>アイデアを、使われる価値へ。</p>
-<span>MAKE IDEAS MATTER.</span>
+<span>IDEAS INTO VALUE.</span>
 </div>
 <div class="site-footer-links">
-<div class="site-footer-group"><span>EXPLORE</span><a href="index.html">TOP</a><a href="projects.html">PROJECTS</a><a href="about.html">ABOUT</a><a href="news.html">UPDATES</a></div>
-<div class="site-footer-group"><span>CONNECT</span><a href="login.html">FOLIO ID</a><a href="contact.html">CONTACT ↗</a></div>
-<div class="site-footer-group"><span>INFORMATION</span><a href="faq.html">FAQ</a><a href="policies.html">POLICIES</a><a href="privacy.html">PRIVACY</a></div>
+<div class="site-footer-group"><span>EXPLORE / 見る</span>
+<a href="index.html#top"><span>TOP</span><small>トップページ</small><b>↗</b></a>
+<a href="projects.html"><span>PROJECTS</span><small>プロジェクト一覧</small><b>↗</b></a>
+<a href="about.html"><span>ABOUT</span><small>folio.について</small><b>↗</b></a>
+<a href="news.html"><span>NEWS</span><small>お知らせ・更新情報</small><b>↗</b></a></div>
+<div class="site-footer-group"><span>CONNECT / つながる</span>
+<a href="login.html"><span>FOLIO ID</span><small>アカウント構想</small><b>↗</b></a>
+<a href="contact.html"><span>CONTACT</span><small>お問い合わせ</small><b>↗</b></a></div>
+<div class="site-footer-group"><span>INFORMATION / 案内</span>
+<a href="faq.html"><span>FAQ</span><small>よくある質問</small><b>↗</b></a>
+<a href="policies.html"><span>POLICIES</span><small>利用・プライバシー方針</small><b>↗</b></a></div>
 </div>
 </div>
-<div class="site-footer-bottom"><span>© 2026 folio. All rights reserved.</span><a href="#top">BACK TO TOP <b>↑</b></a><span>Ideas into meaningful experiences.</span></div>
+<div class="site-footer-bottom"><span>© 2026 folio. / ALL RIGHTS RESERVED.</span><a href="index.html#top">BACK TO TOP <b>↑</b></a><span>BUILT WITH INTENTION.</span></div>
 </footer>
 </div>
 <script>
