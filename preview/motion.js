@@ -132,9 +132,10 @@
     {title:'folio.について',detail:'スタジオの考え方・活動方針',url:'about.html',keys:'about studio philosophy'},
     {title:'お知らせ',detail:'ニュース・更新情報',url:'news.html',keys:'news update'},
     {title:'お問い合わせ',detail:'ご質問・ご意見・ご提案',url:'contact.html',keys:'contact mail'},
+    {title:'プロジェクト紹介',detail:'各プロジェクトの背景・概要・ステータス',url:'projects.html',keys:'project detail work'},
     {title:'よくある質問',detail:'FAQ・サービスについて',url:'faq.html',keys:'faq help support'},
     {title:'利用案内',detail:'利用上の案内・免責事項',url:'policies.html',keys:'policy terms'},
-    {title:'プライバシー',detail:'情報の取り扱いについて',url:'privacy.html',keys:'privacy'}
+    {title:'利用・プライバシー方針',detail:'利用条件・情報の取り扱い・免責事項',url:'policies.html',keys:'privacy policy terms'}
   ];
   const layer=document.createElement('div');
   layer.className='site-search-layer';
