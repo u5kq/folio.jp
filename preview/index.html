@@ -225,6 +225,20 @@ a.project-row:hover .project-arrow{transform:translate(4px,-4px)}
 @media(max-width:390px){.hero{padding-left:19px;padding-right:19px}.hero h1{font-size:65px}.side-cards{grid-template-columns:1fr}.mini-card{min-height:195px}.project-title{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 
+
+/* Page migration / editorial directory */
+.page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.page-card{min-height:190px;padding:25px 27px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;transition:background .25s,color .25s}
+.page-card:hover{background:#deded6}
+.page-card-no{font-size:9px;letter-spacing:.17em;color:var(--muted)}
+.page-card-title{display:flex;justify-content:space-between;align-items:center;margin-top:25px;font-size:clamp(22px,3vw,34px);letter-spacing:-.06em}
+.page-card-title span{font-size:20px;transition:transform .2s}
+.page-card:hover .page-card-title span{transform:translate(4px,-4px)}
+.page-card-desc{margin-top:10px;font-size:11px;line-height:1.9;color:var(--muted)}
+.footer-links{max-width:600px}
+.footer-links a{line-height:2}
+@media(max-width:760px){.page-grid{grid-template-columns:1fr}.page-card{min-height:155px;padding:21px}.page-card-title{margin-top:17px;font-size:27px}}
+
 </style>
 </head>
 <body>
@@ -266,7 +280,7 @@ a.project-row:hover .project-arrow{transform:translate(4px,-4px)}
 </div>
 </section>
 <section class="section reveal">
-<div class="section-head"><div><div class="kicker">THE ECOSYSTEM</div><h2>More to explore.</h2></div><span class="section-index">03 / PROJECTS</span></div>
+<div class="section-head"><div><div class="kicker">THE ECOSYSTEM</div><h2>More to explore.</h2></div><a class="section-index" href="https://u5kq.github.io/folio.jp/projects.html">ALL PROJECTS ↗</a></div>
 <div class="project-list">
 <a class="project-row" href="https://u5kq.github.io/folio-studio/" target="_blank" rel="noopener noreferrer"><span class="project-num">04</span><span class="project-title">folio.STUDIO</span><span class="project-type">Video / Creative</span><span class="project-arrow">↗</span></a>
 <a class="project-row" href="https://u5kq.github.io/f-music-labo/" target="_blank" rel="noopener noreferrer"><span class="project-num">05</span><span class="project-title">F.music labo</span><span class="project-type">Music / Learning</span><span class="project-arrow">↗</span></a>
@@ -279,6 +293,17 @@ a.project-row:hover .project-arrow{transform:translate(4px,-4px)}
 <div class="project-row"><span class="project-num">12</span><span class="project-title">folio.AI <span class="status">IN CONCEPT</span></span><span class="project-type">AI / Research</span><span class="project-arrow">—</span></div>
 </div>
 </section>
+
+<section class="section reveal" id="inside">
+<div class="section-head"><div><div class="kicker">THE FOLIO. EXPERIENCE</div><h2>Inside folio.</h2></div><span class="section-index">04 / DISCOVER</span></div>
+<div class="page-grid">
+<a class="page-card" href="https://u5kq.github.io/folio.jp/projects.html"><span class="page-card-no">01 / DIRECTORY</span><span class="page-card-title">Projects<span>↗</span></span><span class="page-card-desc">folio.のプロダクトと取り組みを一覧で見る。</span></a>
+<a class="page-card" href="https://u5kq.github.io/folio.jp/news.html"><span class="page-card-no">02 / NEWSROOM</span><span class="page-card-title">News & updates<span>↗</span></span><span class="page-card-desc">プロジェクトの更新や新しい取り組みを紹介。</span></a>
+<a class="page-card" href="https://u5kq.github.io/folio.jp/brand.html"><span class="page-card-no">03 / BRAND</span><span class="page-card-title">Brand philosophy<span>↗</span></span><span class="page-card-desc">folio.が大切にする考え方とデザインの姿勢。</span></a>
+<a class="page-card" href="https://u5kq.github.io/folio.jp/contact.html"><span class="page-card-no">04 / CONTACT</span><span class="page-card-title">Contact<span>↗</span></span><span class="page-card-desc">お問い合わせ・ご連絡はこちらから。</span></a>
+</div>
+</section>
+
 <section class="about reveal" id="about">
 <div class="kicker">ABOUT FOLIO.<br>04 / STUDIO</div>
 <div class="about-copy">
@@ -293,13 +318,13 @@ a.project-row:hover .project-arrow{transform:translate(4px,-4px)}
 </div>
 </section>
 <section class="journal reveal" id="journal">
-<div class="section-head"><div><div class="kicker">NOTES & UPDATES</div><h2>Journal.</h2></div><span class="section-index">05 / JOURNAL</span></div>
-<div class="journal-row"><span class="journal-date">2026.12　/　PREVIEW</span><div><div class="journal-title">A new chapter for folio.</div><p class="journal-desc">公式ホームページ第一弾リニューアルのデザインプレビュー。folio.の考え方とプロダクトを、ひとつの場所から紹介する構成を検討しています。</p></div><span class="project-arrow">↗</span></div>
+<div class="section-head"><div><div class="kicker">NOTES & UPDATES</div><h2>Journal.</h2></div><a class="section-index" href="https://u5kq.github.io/folio.jp/news.html">ALL UPDATES ↗</a></div>
+<a class="journal-row" href="https://u5kq.github.io/folio.jp/news.html"><span class="journal-date">2026.12　/　PREVIEW</span><div><div class="journal-title">A new chapter for folio.</div><p class="journal-desc">公式ホームページ第一弾リニューアル。folio.の考え方とプロダクトを、ひとつの場所から紹介する構成へ。</p></div><span class="project-arrow">↗</span></a>
 </section>
 </main>
 <footer class="footer">
-<div class="footer-main"><div><div class="footer-brand">folio.</div><div class="footer-tag">Ideas into meaningful experiences.</div></div><nav class="footer-links" aria-label="Footer navigation"><a href="#top">BACK TO TOP ↑</a><a href="#projects">PROJECTS</a><a href="#about">ABOUT</a><a href="#journal">JOURNAL</a></nav></div>
-<div class="footer-bottom"><span>© 2026 folio. All rights reserved.</span><span>DESIGNED WITH PURPOSE.</span></div>
+<div class="footer-main"><div><div class="footer-brand">folio.</div><div class="footer-tag">Ideas into meaningful experiences.</div></div><nav class="footer-links" aria-label="Footer navigation"><a href="#top">BACK TO TOP ↑</a><a href="https://u5kq.github.io/folio.jp/projects.html">PROJECTS</a><a href="https://u5kq.github.io/folio.jp/brand.html">BRAND</a><a href="https://u5kq.github.io/folio.jp/news.html">NEWS</a><a href="https://u5kq.github.io/folio.jp/releases.html">RELEASES</a><a href="https://u5kq.github.io/folio.jp/contact.html">CONTACT</a><a href="https://u5kq.github.io/folio.jp/policy.html">POLICIES</a><a href="https://u5kq.github.io/folio.jp/sitemap.html">SITE MAP</a></nav></div>
+<div class="footer-bottom"><span>© 2026 folio. All rights reserved.</span><span><a href="https://u5kq.github.io/folio.jp/policy.html">PRIVACY &amp; POLICIES</a>　·　<a href="https://u5kq.github.io/folio.jp/sitemap.html">SITE MAP</a></span></div>
 </footer>
 </div>
 <script>
