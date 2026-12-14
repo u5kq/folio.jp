@@ -20,8 +20,6 @@ a{color:inherit;text-decoration:none}
 button{font:inherit}
 ::selection{background:#c9cbbf;color:var(--ink)}
 .wrap{width:min(100% - 72px,1240px);margin:auto}
-.preview-note{min-height:30px;display:flex;align-items:center;justify-content:center;gap:10px;background:#22231f;color:#f7f6f1;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
-.preview-note i{width:5px;height:5px;border-radius:50%;background:#c8cbb9;display:inline-block}
 .masthead{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .brand{font-size:30px;font-weight:700;letter-spacing:-.095em;line-height:1}
 .brand small{display:inline-block;margin-left:13px;font-size:9px;font-weight:500;letter-spacing:.16em;color:var(--muted)}
@@ -31,14 +29,14 @@ button{font:inherit}
 .nav .nav-cta{padding:11px 15px;border:1px solid #bfc0b8;color:var(--ink)}
 .menu{display:none;background:none;border:0;padding:10px 0;cursor:pointer}
 main{display:block}
-.hero{position:relative;min-height:610px;padding:112px 0 76px;border-bottom:1px solid var(--line);overflow:hidden}
-.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #d8d8d0;border-radius:50%;right:4%;top:72px;pointer-events:none}
-.hero:before{content:"";position:absolute;width:330px;height:330px;border:1px solid #d8d8d0;border-radius:50%;right:10%;top:147px;pointer-events:none}
+.hero{position:relative;min-height:660px;padding:126px 0 78px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero:after{content:"f.";position:absolute;right:5%;top:88px;width:390px;height:390px;display:grid;place-items:center;border:1px solid #d8d8d0;border-radius:50%;font-family:var(--serif);font-size:220px;font-style:italic;color:#d0d0c7;letter-spacing:-.12em;pointer-events:none}
+.hero:before{content:"";position:absolute;width:285px;height:285px;border:1px solid #d8d8d0;border-radius:50%;right:9.3%;top:140px;pointer-events:none}
 .hero-meta{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
 .hero-meta:before{content:"";width:26px;height:1px;background:#8b8d82}
-.hero h1{position:relative;z-index:1;margin:42px 0 0;font-size:clamp(76px,12.2vw,158px);line-height:.82;letter-spacing:-.095em;font-weight:500}
+.hero h1{position:relative;z-index:1;margin:50px 0 0;font-size:clamp(82px,13.4vw,174px);line-height:.78;letter-spacing:-.105em;font-weight:500;max-width:900px}
 .hero h1 em{font-family:var(--serif);font-weight:400;letter-spacing:-.085em}
-.hero-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;margin-top:66px;gap:24px}
+.hero-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;margin-top:78px;gap:24px}
 .hero-copy{max-width:430px;margin:0;font-size:14px;line-height:2.15;letter-spacing:.025em}
 .hero-index{font-size:9px;letter-spacing:.16em;color:var(--muted);white-space:nowrap}
 .intro{display:grid;grid-template-columns:1fr 2.2fr;gap:60px;padding:100px 0 110px;border-bottom:1px solid var(--line)}
@@ -109,8 +107,8 @@ a.project-row:hover{padding-left:12px;color:#777a70}
  .wrap{width:min(100% - 40px,1240px)}
  .masthead{height:70px}.brand{font-size:27px}.brand small{font-size:8px;margin-left:8px}
  .menu{display:block}.nav{display:none;position:absolute;z-index:10;top:100px;left:0;right:0;padding:25px 20px 28px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:22px}.nav.open{display:flex}
- .hero{min-height:550px;padding:100px 0 55px}.hero:after{width:290px;height:290px;right:-100px;top:105px}.hero:before{width:205px;height:205px;right:-57px;top:148px}
- .hero h1{font-size:clamp(66px,15vw,112px);margin-top:43px}.hero-bottom{margin-top:62px;align-items:flex-start;flex-direction:column}.hero-copy{font-size:12px}.hero-index{margin-top:10px}
+ .hero{min-height:560px;padding:100px 0 55px}.hero:after{width:220px;height:220px;right:-72px;top:92px;font-size:130px}.hero:before{width:155px;height:155px;right:-38px;top:124px}
+ .hero h1{font-size:clamp(66px,15vw,112px);margin-top:43px;max-width:620px}.hero-bottom{margin-top:62px;align-items:flex-start;flex-direction:column}.hero-copy{font-size:12px}.hero-index{margin-top:10px}
  .intro,.about{grid-template-columns:1fr;gap:25px;padding:70px 0 78px}.intro h2{font-size:27px}
  .section{padding:72px 0 78px}.section-head{margin-bottom:27px}.section-head h2{font-size:40px}
  .work-grid{grid-template-columns:1fr}.work-card{min-height:430px}.card-art{inset:70px 8% 100px}.card-art .ring{width:250px}
@@ -125,7 +123,6 @@ a.project-row:hover{padding-left:12px;color:#777a70}
 </style>
 </head>
 <body>
-<div class="preview-note"><i></i> Design preview · First renewal · Not the production homepage</div>
 <div class="wrap">
 <header class="masthead">
 <a class="brand" href="#top" aria-label="folio. home">folio.<small>PRODUCT STUDIO</small></a>
@@ -134,7 +131,7 @@ a.project-row:hover{padding-left:12px;color:#777a70}
 </header>
 <main id="top">
 <section class="hero">
-<div class="hero-meta">Independent digital product studio · 2026</div>
+<div class="hero-meta">IDEAS / PRODUCTS / EXPERIENCES</div>
 <h1>Make ideas<br><em>matter.</em></h1>
 <div class="hero-bottom"><p class="hero-copy">アイデアを、使われる価値へ。<br>folio.は、日常の小さな不便や気づきから、デジタルプロダクトと新しい体験を考え、かたちにしていくプロダクトスタジオです。</p><span class="hero-index">SCROLL TO EXPLORE　↓</span></div>
 </section>
