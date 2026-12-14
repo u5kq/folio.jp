@@ -173,7 +173,6 @@ main{display:block}
 <link rel="stylesheet" href="monograph.css">
 <link rel="stylesheet" href="folio-system.css"></head>
 <body>
-<div class="wrap">
 <header class="head wrap">
 <a class="logo" href="index.html#top" aria-label="folio. トップ">folio.<span>IDEAS INTO VALUE</span></a>
 <nav class="nav" id="global-nav" aria-label="メインナビゲーション">
@@ -186,7 +185,7 @@ main{display:block}
 </nav>
 <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く">MENU +</button>
 </header>
-<main id="top">
+<main id="top" class="wrap">
 <section class="hero">
 <div class="hero-top"><div class="eyebrow">WELCOME TO FOLIO.</div><div class="hero-count">IDEAS / DESIGN / DIGITAL PRODUCTS</div></div>
 <div class="feature-layout">
@@ -277,7 +276,6 @@ main{display:block}
 </div>
 <div class="site-footer-bottom"><span>© 2026 folio. / ALL RIGHTS RESERVED.</span><a href="index.html#top">BACK TO TOP <b>↑</b></a><span>BUILT WITH INTENTION.</span></div>
 </footer>
-</div>
 <script>
 const items=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.08});items.forEach(item=>observer.observe(item));}else{items.forEach(item=>item.classList.add('visible'));}
