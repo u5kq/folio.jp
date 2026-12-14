@@ -134,7 +134,7 @@
     {title:'お問い合わせ',detail:'ご質問・ご意見・ご提案',url:'contact.html',keys:'contact mail'},
     {title:'プロジェクト紹介',detail:'各プロジェクトの背景・概要・ステータス',url:'projects.html',keys:'project detail work'},
     {title:'よくある質問',detail:'FAQ・サービスについて',url:'faq.html',keys:'faq help support'},
-    {title:'利用案内',detail:'利用上の案内・免責事項',url:'policies.html',keys:'policy terms'},
+    {title:'利用・プライバシー方針',detail:'利用条件・情報の取り扱い・免責事項',url:'policies.html',keys:'policy terms privacy'},
     {title:'利用・プライバシー方針',detail:'利用条件・情報の取り扱い・免責事項',url:'policies.html',keys:'privacy policy terms'}
   ];
   const layer=document.createElement('div');
@@ -249,7 +249,7 @@
     {keys:['calendar','カレンダー','予定'],answer:'folio.calendarは、日々の予定を整理するカレンダーです。',link:'https://u5kq.github.io/folio-calendar/',label:'folio.calendarを開く'},
     {keys:['ai','人工知能'],answer:'folio.AIは将来構想です。現在、一般向けサービスとしては提供していません。',link:'projects.html',label:'プロジェクト一覧'},
     {keys:['問い合わせ','問合せ','連絡','メール','contact'],answer:'お問い合わせページにフォームがあります。ただし、送信先メールアドレスは現在設定準備中です。送信機能が利用可能になるまでは、メール送信はできません。',link:'contact.html',label:'お問い合わせページ'},
-    {keys:['個人情報','プライバシー','privacy','情報'],answer:'情報の取り扱いについてはプライバシーページをご確認ください。フォームはサイトのサーバーに入力内容を保存しません。',link:'privacy.html',label:'プライバシー'},
+    {keys:['個人情報','プライバシー','privacy','情報'],answer:'情報の取り扱いについては利用・プライバシー方針をご確認ください。プレビューのフォームはサイトのサーバーに入力内容を保存しません。',link:'policies.html',label:'利用・プライバシー方針'},
     {keys:['faq','質問','わからない','ヘルプ','help'],answer:'よくある質問をまとめています。こちらから確認できます。',link:'faq.html',label:'FAQを見る'},
     {keys:['ニュース','更新','お知らせ','news'],answer:'サイトやプロジェクトに関するお知らせはこちらに掲載しています。',link:'news.html',label:'お知らせを見る'}
   ];
