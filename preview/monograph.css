@@ -487,3 +487,32 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .contact-hero h1{font-size:clamp(43px,12vw,70px)}
 }
 @media(prefers-reduced-motion:reduce){.contact-submit{transition:none}}
+
+
+/* FINAL POLISH — consistent color roles and compact tablet navigation */
+:root{--paper:#f7f6f1;--surface:#fff;--ink:#111;--muted:#66645e;--line:#dedbd2;--signal:#f5d928;--accent:#766300}
+.status-live{background:#e8f0e9!important;color:#254b31!important;border-color:#9bb6a0!important}
+.status-development{background:#e8eff3!important;color:#294b61!important;border-color:#9bb5c5!important}
+.status-project{background:#f1eee4!important;color:#5d5030!important;border-color:#c9bd99!important}
+.status-concept{background:#fff5cf!important;color:#665000!important;border-color:#d8c36a!important}
+.article{padding:24px 0;border-bottom:1px solid var(--line)}
+.article .date{display:inline-block;padding:5px 8px;background:#f0eee6;color:#57534b;font-size:9px;font-weight:800;letter-spacing:.09em}
+.article h3{margin:13px 0 7px;font-size:clamp(17px,2vw,22px);line-height:1.45;letter-spacing:-.025em}
+.article p{max-width:70ch;margin:0;font-size:13px}
+.about .card,.about-page .card{box-shadow:3px 3px 0 #e9e6dc}
+@media(min-width:761px) and (max-width:900px){
+ .head.wrap{width:calc(100% - 36px)}
+ .head,.masthead{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .head .nav,.masthead .nav{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;width:100%;max-width:none;padding:18px 20px 22px;background:#f7f6f1;border-bottom:2px solid #111;box-shadow:0 12px 24px rgba(17,17,17,.1);flex-direction:column;align-items:stretch;gap:0;z-index:90}
+ .head .nav.open,.masthead .nav.open{display:flex}
+ .head .nav-link,.masthead .nav-link{padding:14px 2px;border-bottom:1px solid #dedbd2;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;font-size:11px}
+ .head .nav-link small,.masthead .nav-link small{font-size:9px;color:#706d66}
+ .head .nav .nav-cta,.masthead .nav .nav-cta{display:flex;width:100%;margin-top:14px;justify-content:space-between;padding:15px 17px;min-height:48px}
+ .head .menu,.masthead .menu{display:inline-flex;align-items:center;justify-content:center}
+ .head .logo,.masthead .brand{font-size:30px}
+}
+@media(max-width:760px){
+ .contact-layout{padding-top:35px}
+ .contact-note{padding:15px}
+ .article{padding:20px 0}
+}
