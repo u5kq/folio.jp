@@ -254,3 +254,87 @@ main.wrap:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-24
  .footnav{gap:15px 18px}
 }
 @media(prefers-reduced-motion:reduce){.hero,.section,.footer{animation:none}}
+
+
+/* FINAL ART DIRECTION — folio. follows the FORMA. visual language
+   Swiss editorial / warm paper / black ink / signal yellow / bold geometry */
+:root{
+ --paper:#f7f6f1;--white:#fff;--ink:#111;--muted:#77756f;--line:#dedbd2;
+ --accent:#f5d928;--sage:#f2f0e8;--deep:#111;--font:"Arial","Helvetica Neue","Noto Sans JP",sans-serif;
+ --campaign-ease:cubic-bezier(.2,.75,.25,1)
+}
+html,body{background:var(--paper);color:var(--ink);font-family:var(--font);letter-spacing:0}
+::selection{background:#f5d928;color:#111}
+.head,.masthead{background:rgba(255,255,255,.96);border-bottom:1px solid #111;backdrop-filter:blur(16px)}
+.brand,.logo{font-weight:950;letter-spacing:-.12em;color:#111}
+.brand span,.logo-caption{color:#77756f}
+.nav .nav-link,.nav a{color:#222}
+.nav .nav-link:after{background:#f5d928;height:3px}
+.nav .nav-link:hover,.nav a:hover{color:#111}
+.nav .nav-cta,.nav .contact{background:#111;border:2px solid #111;color:#fff;box-shadow:4px 4px 0 #f5d928}
+.nav .nav-cta b{color:#f5d928}
+.nav .nav-cta:hover,.nav .contact:hover{background:#f5d928;border-color:#111;color:#111;box-shadow:2px 2px 0 #111;transform:translate(2px,2px)}
+.nav .nav-cta:hover b{color:#111}
+.hero{border-color:#111}
+.hero h1,.hero .feature-title{font-weight:950;color:#111;letter-spacing:-.095em}
+.hero h1 em,.hero .feature-title em{color:#111;text-decoration:underline;text-decoration-color:#f5d928;text-decoration-thickness:.14em;text-underline-offset:.12em}
+.hero .eyebrow:before,.eyebrow:before{background:#f5d928}
+.lead,.hero .lead,.feature-desc{color:#55534d}
+.meta,.section,.sectionhead,.section-heading{border-color:#111}
+.num,.section-no{color:#77756f}
+.section h2,.section-heading h2,.sectionhead h2{font-weight:950;color:#111}
+.feature-layout{background:#fff;border:1px solid #111}
+.feature-copy{background:#fff}
+.feature-tag,.feature-index,.hero-count{color:#77756f}
+.feature-link,.pilllink{background:#f5d928;border:2px solid #111;color:#111;box-shadow:4px 4px 0 #111;font-weight:900}
+.feature-link b,.pilllink span{color:#111}
+.feature-link:hover,.pilllink:hover{background:#111;border-color:#111;color:#f5d928;box-shadow:2px 2px 0 #111;transform:translate(2px,2px)}
+.feature-link:hover b,.pilllink:hover span{color:#f5d928}
+.feature-art.campaign-art{background:#f5d928;color:#111;border-left:1px solid #111}
+.campaign-art:before{border:1px solid rgba(17,17,17,.38)}
+.campaign-art:after{border-color:rgba(17,17,17,.28);box-shadow:0 0 0 32px rgba(17,17,17,.035),0 0 0 64px rgba(17,17,17,.025)}
+.campaign-art-top,.campaign-art .art-caption{color:#333}
+.campaign-wordmark,.campaign-core{color:#111}
+.campaign-wordmark em{color:#111}
+.campaign-orbit{border-color:rgba(17,17,17,.45)}
+.campaign-stamp{background:#111;color:#f5d928;border:1px solid #111}
+.campaign-intro{border-color:#111}
+.campaign-intro p strong{ text-decoration-color:#f5d928}
+.campaign-intro-label,.campaign-intro-bottom{color:#77756f}
+.campaign-intro-bottom a{color:#111}
+.campaign-intro-bottom b{color:#111;background:#f5d928}
+.about-visual{background:#f5d928;border:1px solid #111}
+.about-monogram{color:#111}
+.about-caption{color:#333}
+.card,.discover-card,.pickup-card,.project-row,.project-card .project-art{border:1px solid #111;border-radius:0}
+.card{background:#fff}
+.card:after,.arrow,.update-arrow{color:#111}
+.card:hover,.discover-card:hover,.pickup-card:hover{background:#fff9cf;border-color:#111}
+.statement{background:#111;color:#fff;border:1px solid #111;border-radius:0}
+.statement:after{color:rgba(255,255,255,.055)}
+.statement p{color:#d2d0c8}
+.tag{border-radius:0;background:#fff;color:#333;border-color:#aaa}
+.rowitem{border-color:#bbb}
+.rowitem:hover{background:#fff8c9}
+.rowitem .idx{color:#111}
+.update-card{border-color:#bbb}
+.update-card:hover{background:#fff8c9}
+.text-link{border-color:#111;color:#111}
+.text-link:hover{color:#111;border-color:#f5d928}
+.nav-cta,.feature-link,.pilllink,.pickup-card,.discover-card,.project-art,.rowitem{border-radius:0}
+.footer{border-color:#111}
+.footlogo{color:#111;font-weight:950}
+.footnav a{color:#333}
+.copyright{border-color:#111;color:#77756f}
+.faq details{border-color:#bbb}
+.faq summary{font-weight:800;color:#111}
+.faq summary:after{color:#111}
+.faq details[open] summary:after{color:#111}
+.page-progress span{background:#f5d928}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f5d928;outline-offset:3px}
+@media(max-width:760px){
+ .feature-layout{border:1px solid #111}
+ .feature-art.campaign-art{border-left:0;border-top:1px solid #111}
+ .nav .nav-cta{box-shadow:2px 2px 0 #f5d928}
+}
+@media(prefers-reduced-motion:reduce){.hero .feature-copy,.hero .feature-art{animation:none}}
