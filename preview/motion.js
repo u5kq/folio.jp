@@ -155,7 +155,13 @@
   searchTrigger.setAttribute('aria-label','サイト内検索を開く');
   searchTrigger.innerHTML='<span aria-hidden="true">⌕</span><span>SEARCH</span><kbd>⌘ K</kbd>';
   const headerMenu=document.querySelector('#menu');
-  if(headerMenu)headerMenu.parentNode.insertBefore(searchTrigger,headerMenu);
+  if(headerMenu){
+    headerMenu.parentNode.insertBefore(searchTrigger,headerMenu);
+    const headerActions=document.createElement('div');
+    headerActions.className='header-actions';
+    headerMenu.parentNode.insertBefore(headerActions,searchTrigger);
+    headerActions.append(searchTrigger,headerMenu);
+  }
   const openSearch=()=>{layer.classList.add('is-open');renderSearch();window.setTimeout(()=>searchInput.focus(),30);};
   searchTrigger.addEventListener('click',openSearch);
   layer.querySelector('.site-search-close').addEventListener('click',closeSearch);
