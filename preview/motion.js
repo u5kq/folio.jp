@@ -269,4 +269,18 @@
   guide.querySelectorAll('[data-guide-prompt]').forEach(button=>button.addEventListener('click',()=>answerGuide(button.dataset.guidePrompt)));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!guidePanel.hidden)guideClose();});
 
+  // Deliberate same-site page transitions. External links and in-page anchors stay native.
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[href]');
+    if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    if(link.target==='_blank'||link.hasAttribute('download'))return;
+    const url=new URL(link.href,location.href);
+    if(url.origin!==location.origin||url.pathname===location.pathname&&url.hash)return;
+    if(reduce)return;
+    event.preventDefault();
+    body.classList.add('page-leaving');
+    window.setTimeout(()=>{location.href=url.href;},150);
+  },true);
+  window.addEventListener('pageshow',()=>body.classList.remove('page-leaving'));
+
 })();
