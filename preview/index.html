@@ -3,71 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f7f5">
+<meta name="theme-color" content="#f4f3ef">
+<meta name="description" content="folio. — アイデアを、使われる価値へ。日常の気づきから、デジタルプロダクトと新しい体験を考えるプロダクトスタジオ。">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="folio. — アイデアを、使われる価値へ。デジタルプロダクトを企画・開発するプロダクトスタジオ。">
 <title>folio. — Ideas into meaningful experiences.</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f7f7f5;--white:#fff;--ink:#171715;--muted:#777772;--line:#deded8;--soft:#eeeee9;--serif:Georgia,"Times New Roman",serif;--sans:"DM Sans","Noto Sans JP",-apple-system,BlinkMacSystemFont,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit}button{font:inherit}.wrap{width:min(100% - 64px,1280px);margin:auto}.topline{height:32px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:.13em;text-transform:uppercase}.topline span:last-child{font-variant-numeric:tabular-nums}.header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:30px;font-weight:700;letter-spacing:-.095em;text-decoration:none}.brand small{font-size:9px;letter-spacing:.14em;font-weight:500;margin-left:12px;color:var(--muted)}.nav{display:flex;align-items:center;gap:34px}.nav a{font-size:11px;text-decoration:none;color:#5e5e59;transition:color .2s}.nav a:hover{color:#000}.nav .contact{border:1px solid var(--ink);padding:11px 16px;color:var(--ink)}.menu{display:none;border:0;background:none;font-size:11px;letter-spacing:.1em}.hero{padding:clamp(76px,12vw,158px) 0 94px;border-bottom:1px solid var(--line)}.eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.17em;color:var(--muted);text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:1px;background:currentColor}.hero h1{max-width:1040px;margin:32px 0 30px;font-size:clamp(56px,10.3vw,142px);line-height:.94;letter-spacing:-.085em;font-weight:500}.hero h1 em{font-family:var(--serif);font-weight:400;letter-spacing:-.075em}.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}.hero-copy{max-width:470px;margin:0;color:#65655f;font-size:14px;line-height:2.1}.hero-index{font-family:var(--serif);font-size:13px;color:var(--muted);white-space:nowrap}.statement{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;padding:76px 0 90px;border-bottom:1px solid var(--line)}.section-label{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}.statement h2{margin:0;max-width:760px;font-size:clamp(27px,4vw,48px);line-height:1.55;letter-spacing:-.055em;font-weight:500}.statement h2 span{color:#999}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}.section-head h2{margin:10px 0 0;font-size:clamp(38px,6vw,68px);font-weight:500;letter-spacing:-.075em;line-height:1}.section-no{font-family:var(--serif);font-size:13px;color:var(--muted)}.selected{padding:92px 0 100px;border-bottom:1px solid var(--line)}.feature-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.feature{position:relative;min-height:440px;background:#e8e8e2;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;padding:30px;transition:transform .35s}.feature:hover{transform:translateY(-4px)}.feature.dark{background:#20201e;color:#f6f6f1}.feature.light{background:#e9e9e4}.feature-art{position:absolute;inset:0;pointer-events:none;overflow:hidden}.orb{position:absolute;width:390px;height:390px;border:1px solid rgba(30,30,25,.2);border-radius:50%;right:-42px;top:50px}.orb:before,.orb:after{content:"";position:absolute;border:1px solid rgba(30,30,25,.17);border-radius:50%;inset:35px}.orb:after{inset:85px}.dark .orb{border-color:rgba(255,255,255,.2)}.dark .orb:before,.dark .orb:after{border-color:rgba(255,255,255,.16)}.feature-top,.feature-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:20px;align-items:center}.tag{font-size:9px;letter-spacing:.14em;text-transform:uppercase}.arrow{width:38px;height:38px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:16px;transition:transform .25s}.feature:hover .arrow{transform:rotate(45deg)}.feature-name{position:relative;z-index:1;font-size:clamp(40px,6vw,76px);font-weight:600;letter-spacing:-.08em;line-height:1}.feature-desc{position:relative;z-index:1;max-width:310px;margin:12px 0 0;font-size:12px;line-height:1.9;opacity:.72}.feature-stack{display:grid;grid-template-rows:1fr 1fr;gap:16px}.feature-stack .feature{min-height:212px}.feature-stack .feature-name{font-size:clamp(34px,4vw,52px)}.feature-stack .orb{width:230px;height:230px;right:-50px;top:20px}.all-projects{padding:94px 0 100px;border-bottom:1px solid var(--line)}.project-list{border-top:1px solid var(--line)}.project-row{display:grid;grid-template-columns:70px 1fr 1.1fr 40px;align-items:center;gap:20px;padding:22px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,background .25s}.project-row:hover{padding-left:14px;padding-right:14px;background:rgba(255,255,255,.55)}.project-num{font-family:var(--serif);font-size:13px;color:#999}.project-title{font-size:clamp(19px,2.4vw,27px);font-weight:500;letter-spacing:-.055em}.project-type{font-size:10px;letter-spacing:.11em;color:var(--muted);text-transform:uppercase}.project-arrow{font-size:18px;text-align:right}.about{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;padding:92px 0 100px;border-bottom:1px solid var(--line)}.about-copy{max-width:650px}.about-copy p{margin:0 0 18px;color:#66665f;font-size:14px;line-height:2.1}.about-copy .big{font-size:clamp(24px,3vw,36px);line-height:1.6;color:var(--ink);letter-spacing:-.045em}.journal{padding:90px 0 100px;border-bottom:1px solid var(--line)}.journal-card{display:grid;grid-template-columns:140px 1fr 40px;gap:24px;align-items:center;padding:25px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none}.journal-date{font-family:var(--serif);font-size:13px;color:var(--muted)}.journal-title{font-size:clamp(17px,2.2vw,25px);letter-spacing:-.035em}.journal-desc{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.8}.footer{padding:48px 0 28px}.footer-top{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;padding-bottom:52px}.footer-brand{font-size:42px;font-weight:700;letter-spacing:-.1em}.footer-line{margin-top:14px;color:var(--muted);font-size:11px}.footer-nav{display:flex;gap:26px;flex-wrap:wrap}.footer-nav a{font-size:10px;color:#666;text-decoration:none}.footer-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:18px;color:#999;font-size:9px;letter-spacing:.08em}.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}
-@media(max-width:760px){.wrap{width:min(100% - 40px,1280px)}.topline{font-size:8px}.header{height:70px}.brand{font-size:27px}.brand small{display:none}.nav{display:none;position:absolute;z-index:5;top:102px;left:0;right:0;padding:22px 20px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:22px}.nav.open{display:flex}.menu{display:block}.hero{padding:78px 0 68px}.hero h1{font-size:clamp(54px,13vw,94px)}.hero-bottom{align-items:flex-start;flex-direction:column}.statement,.about{grid-template-columns:1fr;gap:25px;padding:60px 0 68px}.selected,.all-projects,.journal{padding:65px 0 72px}.feature-grid{grid-template-columns:1fr}.feature{min-height:350px}.feature-stack{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.feature-stack .feature{min-height:210px;padding:18px}.feature-stack .feature-name{font-size:34px}.feature-stack .feature-desc{font-size:10px}.project-row{grid-template-columns:34px 1fr 30px;gap:10px;padding:19px 0}.project-type{display:none}.journal-card{grid-template-columns:90px 1fr 20px;gap:12px}.footer-top{flex-direction:column}.footer-nav{gap:18px}.footer-bottom{font-size:8px}}
+:root{--paper:#f4f3ef;--white:#fff;--ink:#191a18;--muted:#777873;--line:#dcdcd5;--soft:#eae9e3;--accent:#a6a99a;--sans:"DM Sans","Noto Sans JP",-apple-system,BlinkMacSystemFont,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:#c9cbbf;color:var(--ink)}
+.wrap{width:min(100% - 72px,1240px);margin:auto}
+.preview-note{min-height:30px;display:flex;align-items:center;justify-content:center;gap:10px;background:#22231f;color:#f7f6f1;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.preview-note i{width:5px;height:5px;border-radius:50%;background:#c8cbb9;display:inline-block}
+.masthead{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:30px;font-weight:700;letter-spacing:-.095em;line-height:1}
+.brand small{display:inline-block;margin-left:13px;font-size:9px;font-weight:500;letter-spacing:.16em;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:34px}
+.nav a,.menu{font-size:10px;letter-spacing:.1em;color:#575952;transition:color .2s}
+.nav a:hover{color:#a1a493}
+.nav .nav-cta{padding:11px 15px;border:1px solid #bfc0b8;color:var(--ink)}
+.menu{display:none;background:none;border:0;padding:10px 0;cursor:pointer}
+main{display:block}
+.hero{position:relative;min-height:610px;padding:112px 0 76px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #d8d8d0;border-radius:50%;right:4%;top:72px;pointer-events:none}
+.hero:before{content:"";position:absolute;width:330px;height:330px;border:1px solid #d8d8d0;border-radius:50%;right:10%;top:147px;pointer-events:none}
+.hero-meta{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.hero-meta:before{content:"";width:26px;height:1px;background:#8b8d82}
+.hero h1{position:relative;z-index:1;margin:42px 0 0;font-size:clamp(76px,12.2vw,158px);line-height:.82;letter-spacing:-.095em;font-weight:500}
+.hero h1 em{font-family:var(--serif);font-weight:400;letter-spacing:-.085em}
+.hero-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;margin-top:66px;gap:24px}
+.hero-copy{max-width:430px;margin:0;font-size:14px;line-height:2.15;letter-spacing:.025em}
+.hero-index{font-size:9px;letter-spacing:.16em;color:var(--muted);white-space:nowrap}
+.intro{display:grid;grid-template-columns:1fr 2.2fr;gap:60px;padding:100px 0 110px;border-bottom:1px solid var(--line)}
+.kicker{font-size:9px;letter-spacing:.17em;line-height:1.9;color:var(--muted);text-transform:uppercase}
+.intro h2{margin:0;font-size:clamp(25px,3.5vw,43px);line-height:1.7;letter-spacing:-.045em;font-weight:500}
+.intro h2 span{color:#92948a}
+.section{padding:94px 0 105px;border-bottom:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px}
+.section-head h2{margin:12px 0 0;font-size:clamp(34px,5vw,58px);font-weight:500;letter-spacing:-.065em;line-height:1}
+.section-index{font-size:9px;letter-spacing:.15em;color:var(--muted)}
+.work-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:18px}
+.work-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:500px;padding:26px;overflow:hidden;border:1px solid var(--line);background:#e7e6df;transition:transform .35s,border-color .35s}
+.work-card:hover,.mini-card:hover{transform:translateY(-4px);border-color:#aeb0a5}
+.work-card.primary{background:#20221f;color:#f4f3ef;border-color:#20221f}
+.card-art{position:absolute;inset:72px 9% 110px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.card-art .ring{position:absolute;width:min(34vw,310px);aspect-ratio:1;border:1px solid rgba(255,255,255,.27);border-radius:50%}
+.card-art .ring:before,.card-art .ring:after{content:"";position:absolute;inset:13%;border:1px solid rgba(255,255,255,.2);border-radius:50%}
+.card-art .ring:after{inset:27%}
+.card-art .disc{width:33%;aspect-ratio:1;border-radius:50%;background:linear-gradient(140deg,#bfc2b3,#777d70);box-shadow:0 25px 65px rgba(0,0,0,.16)}
+.primary .card-art .disc{background:linear-gradient(140deg,#d4d6c8,#7d8376)}
+.work-card:nth-child(2) .card-art .ring,.work-card:nth-child(2) .card-art .ring:before,.work-card:nth-child(2) .card-art .ring:after{border-color:rgba(25,26,24,.2)}
+.work-card:nth-child(2) .card-art .disc{background:linear-gradient(140deg,#d1d0c7,#a1a397)}
+.card-top{position:relative;z-index:1;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.card-arrow{font-size:20px;line-height:1}
+.card-bottom{position:relative;z-index:1}
+.card-name{font-size:clamp(38px,6vw,72px);letter-spacing:-.075em;line-height:1;font-weight:600}
+.card-description{max-width:390px;margin:13px 0 0;font-size:12px;line-height:1.9;color:inherit;opacity:.76}
+.side-cards{display:grid;grid-template-rows:1fr 1fr;gap:18px}
+.mini-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:241px;padding:23px;border:1px solid var(--line);background:#eeede7;overflow:hidden;transition:transform .35s,border-color .35s}
+.mini-card:nth-child(2){background:#e2e2da}
+.mini-card .mini-symbol{position:absolute;right:28px;top:43px;width:105px;height:105px;border:1px solid #c4c5bb;border-radius:50%;display:grid;place-items:center}
+.mini-card .mini-symbol:before{content:"";width:52px;height:52px;border:1px solid #aeb0a5;border-radius:50%}
+.mini-card .mini-symbol:after{content:"";position:absolute;width:1px;height:130px;background:#c4c5bb;transform:rotate(42deg)}
+.mini-card .card-name{font-size:clamp(30px,4vw,47px)}
+.mini-card .card-description{max-width:260px}
+.project-list{border-top:1px solid var(--line)}
+.project-row{display:grid;grid-template-columns:58px minmax(170px,1.2fr) 1fr 28px;gap:18px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line);transition:padding .25s,color .25s}
+a.project-row:hover{padding-left:12px;color:#777a70}
+.project-num,.project-type{font-size:9px;letter-spacing:.12em;color:var(--muted)}
+.project-title{font-size:17px;letter-spacing:-.025em;font-weight:500}
+.project-type{justify-self:start}
+.project-arrow{font-size:18px;text-align:right}
+.status{display:inline-flex;align-items:center;margin-left:9px;padding:5px 8px;border:1px solid #c9c9c1;border-radius:99px;font-size:8px;letter-spacing:.08em;color:#77796f;vertical-align:middle}
+.about{display:grid;grid-template-columns:1fr 2.2fr;gap:60px;padding:100px 0 110px;border-bottom:1px solid var(--line)}
+.about-copy{max-width:720px}
+.about-lead{margin:0 0 28px;font-size:clamp(31px,4.7vw,58px);line-height:1.25;letter-spacing:-.06em}
+.about-copy p:not(.about-lead){max-width:620px;margin:0 0 15px;font-size:13px;line-height:2.1;color:#666861}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.principle{padding:19px 0;border-top:1px solid var(--line)}
+.principle strong{display:block;margin-bottom:8px;font-size:12px;font-weight:600}
+.principle span{font-size:10px;line-height:1.8;color:var(--muted)}
+.journal{padding:88px 0 95px;border-bottom:1px solid var(--line)}
+.journal-row{display:grid;grid-template-columns:140px 1fr 30px;gap:20px;align-items:start;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.journal-date{font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.journal-title{font-size:19px;font-weight:500;letter-spacing:-.03em}
+.journal-desc{margin:8px 0 0;font-size:11px;line-height:1.9;color:var(--muted)}
+.footer{padding:58px 0 24px}
+.footer-main{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;padding-bottom:65px}
+.footer-brand{font-size:clamp(64px,10vw,120px);font-weight:700;letter-spacing:-.11em;line-height:.8}
+.footer-tag{margin-top:18px;font-family:var(--serif);font-size:17px;color:#77796f}
+.footer-links{display:flex;gap:26px;flex-wrap:wrap;padding-top:7px}
+.footer-links a{font-size:9px;letter-spacing:.12em;color:#62645d}
+.footer-links a:hover{color:#a0a294}
+.footer-bottom{display:flex;justify-content:space-between;gap:15px;padding-top:17px;border-top:1px solid var(--line);font-size:9px;letter-spacing:.08em;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:760px){
+ .wrap{width:min(100% - 40px,1240px)}
+ .masthead{height:70px}.brand{font-size:27px}.brand small{font-size:8px;margin-left:8px}
+ .menu{display:block}.nav{display:none;position:absolute;z-index:10;top:100px;left:0;right:0;padding:25px 20px 28px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:22px}.nav.open{display:flex}
+ .hero{min-height:550px;padding:100px 0 55px}.hero:after{width:290px;height:290px;right:-100px;top:105px}.hero:before{width:205px;height:205px;right:-57px;top:148px}
+ .hero h1{font-size:clamp(66px,15vw,112px);margin-top:43px}.hero-bottom{margin-top:62px;align-items:flex-start;flex-direction:column}.hero-copy{font-size:12px}.hero-index{margin-top:10px}
+ .intro,.about{grid-template-columns:1fr;gap:25px;padding:70px 0 78px}.intro h2{font-size:27px}
+ .section{padding:72px 0 78px}.section-head{margin-bottom:27px}.section-head h2{font-size:40px}
+ .work-grid{grid-template-columns:1fr}.work-card{min-height:430px}.card-art{inset:70px 8% 100px}.card-art .ring{width:250px}
+ .side-cards{grid-template-columns:1fr 1fr;grid-template-rows:auto}.mini-card{min-height:230px;padding:17px}.mini-card .mini-symbol{width:70px;height:70px;right:15px;top:42px}.mini-card .mini-symbol:before{width:35px;height:35px}.mini-card .mini-symbol:after{height:88px}.mini-card .card-name{font-size:29px}.mini-card .card-description{font-size:10px}
+ .project-row{grid-template-columns:30px 1fr 22px;gap:10px;padding:19px 0}.project-type{display:none}.project-title{font-size:15px}
+ .principles{grid-template-columns:1fr;gap:3px}.principle{padding:15px 0}
+ .journal{padding:70px 0 78px}.journal-row{grid-template-columns:1fr 22px;gap:9px}.journal-date{grid-column:1/-1}
+ .footer-main{flex-direction:column;padding-bottom:48px}.footer-links{gap:20px}.footer-bottom{font-size:8px}
+}
+@media(max-width:390px){.side-cards{grid-template-columns:1fr}.mini-card{min-height:190px}.hero h1{font-size:64px}.project-title{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="preview-note"><i></i> Design preview · First renewal · Not the production homepage</div>
 <div class="wrap">
-<div class="topline"><span>Independent digital product studio</span><span>Japan · Est. 2026</span></div>
-<header class="header">
+<header class="masthead">
 <a class="brand" href="#top" aria-label="folio. home">folio.<small>PRODUCT STUDIO</small></a>
-<nav class="nav" id="nav"><a href="#projects">PROJECTS</a><a href="#about">ABOUT</a><a href="#journal">JOURNAL</a><a class="contact" href="#footer">GET IN TOUCH ↗</a></nav>
-<button class="menu" id="menu" aria-expanded="false" aria-controls="nav">MENU +</button>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="#projects">PROJECTS</a><a href="#about">ABOUT</a><a href="#journal">JOURNAL</a><a class="nav-cta" href="#projects">EXPLORE WORKS ↗</a></nav>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="メニューを開く">MENU +</button>
 </header>
 <main id="top">
 <section class="hero">
-<div class="eyebrow">Ideas into meaningful experiences</div>
-<h1>Make ideas<br> <em>matter.</em></h1>
-<div class="hero-bottom"><p class="hero-copy">アイデアを、使われる価値へ。<br>folio.は、日常の小さな不便や気づきから、これからの体験をかたちにするプロダクトスタジオです。</p><span class="hero-index">SCROLL TO EXPLORE&nbsp; ↓</span></div>
+<div class="hero-meta">Independent digital product studio · 2026</div>
+<h1>Make ideas<br><em>matter.</em></h1>
+<div class="hero-bottom"><p class="hero-copy">アイデアを、使われる価値へ。<br>folio.は、日常の小さな不便や気づきから、デジタルプロダクトと新しい体験を考え、かたちにしていくプロダクトスタジオです。</p><span class="hero-index">SCROLL TO EXPLORE　↓</span></div>
 </section>
-<section class="statement reveal"><div class="section-label">OUR PHILOSOPHY<br>01 / THINKING</div><h2>つくることが目的ではない。<br><span>誰かの毎日に届き、使われ、役に立つ。</span><br>その先まで考える。</h2></section>
-<section class="selected reveal" id="projects">
-<div class="section-head"><div><div class="section-label">SELECTED WORKS</div><h2>Selected projects.</h2></div><span class="section-no">02 / 12</span></div>
-<div class="feature-grid">
-<a class="feature dark" href="https://u5kq.github.io/forma/" target="_blank" rel="noopener noreferrer"><div class="feature-art"><div class="orb"></div></div><div class="feature-top"><span class="tag">01 — Learning platform</span><span class="arrow">↗</span></div><div><div class="feature-name">FORMA.</div><p class="feature-desc">学びを、形にする。教材制作と学習体験を支えるプラットフォーム。</p></div></a>
-<div class="feature-stack">
-<a class="feature light" href="https://u5kq.github.io/exam/" target="_blank" rel="noopener noreferrer"><div class="feature-art"><div class="orb"></div></div><div class="feature-top"><span class="tag">02 — Education</span><span class="arrow">↗</span></div><div><div class="feature-name">folio.exam</div><p class="feature-desc">受験準備を、もっと見通しよく。</p></div></a>
-<a class="feature light" href="https://u5kq.github.io/folio-calendar/" target="_blank" rel="noopener noreferrer"><div class="feature-art"><div class="orb"></div></div><div class="feature-top"><span class="tag">03 — Productivity</span><span class="arrow">↗</span></div><div><div class="feature-name">folio.calendar</div><p class="feature-desc">日々の予定を、シンプルに整える。</p></div></a>
+<section class="intro reveal">
+<div class="kicker">OUR PHILOSOPHY<br>01 / THINKING</div>
+<h2>つくることが、目的ではない。<br><span>誰かの毎日に届き、使われ、役に立つ。</span><br>その先まで考える。</h2>
+</section>
+<section class="section reveal" id="projects">
+<div class="section-head"><div><div class="kicker">SELECTED WORKS</div><h2>Selected projects.</h2></div><span class="section-index">02 / SELECTED</span></div>
+<div class="work-grid">
+<a class="work-card primary" href="https://u5kq.github.io/forma/" target="_blank" rel="noopener noreferrer" aria-label="FORMA. を開く">
+<div class="card-art"><div class="ring"></div><div class="disc"></div></div>
+<div class="card-top"><span>01 — Learning platform</span><span class="card-arrow">↗</span></div>
+<div class="card-bottom"><div class="card-name">FORMA.</div><p class="card-description">学びを、形にする。中学全9教科の学習プリント・テスト制作を支えるプラットフォーム。</p></div>
+</a>
+<div class="side-cards">
+<a class="mini-card" href="https://u5kq.github.io/exam/" target="_blank" rel="noopener noreferrer" aria-label="folio.exam を開く">
+<div class="mini-symbol"></div><div class="card-top"><span>02 — Education</span><span class="card-arrow">↗</span></div>
+<div class="card-bottom"><div class="card-name">folio.exam</div><p class="card-description">学校探しから受験準備までを支える総合受験プラットフォーム。</p></div>
+</a>
+<a class="mini-card" href="https://u5kq.github.io/folio-calendar/" target="_blank" rel="noopener noreferrer" aria-label="folio.calendar を開く">
+<div class="mini-symbol"></div><div class="card-top"><span>03 — Productivity</span><span class="card-arrow">↗</span></div>
+<div class="card-bottom"><div class="card-name">folio.calendar</div><p class="card-description">予定・タスク・メモをひとつに。日々をシンプルに整える。</p></div>
+</a>
 </div>
 </div>
 </section>
-<section class="all-projects reveal">
-<div class="section-head"><div><div class="section-label">THE ECOSYSTEM</div><h2>All projects.</h2></div><span class="section-no">03 / EXPLORE</span></div>
+<section class="section reveal">
+<div class="section-head"><div><div class="kicker">THE ECOSYSTEM</div><h2>More to explore.</h2></div><span class="section-index">03 / PROJECTS</span></div>
 <div class="project-list">
-<a class="project-row" href="https://u5kq.github.io/folio-studio/" target="_blank" rel="noopener noreferrer"><span class="project-num">04</span><span class="project-title">folio.STUDIO</span><span class="project-type">Creative / Visual</span><span class="project-arrow">↗</span></a>
+<a class="project-row" href="https://u5kq.github.io/folio-studio/" target="_blank" rel="noopener noreferrer"><span class="project-num">04</span><span class="project-title">folio.STUDIO</span><span class="project-type">Video / Creative</span><span class="project-arrow">↗</span></a>
 <a class="project-row" href="https://u5kq.github.io/f-music-labo/" target="_blank" rel="noopener noreferrer"><span class="project-num">05</span><span class="project-title">F.music labo</span><span class="project-type">Music / Learning</span><span class="project-arrow">↗</span></a>
 <a class="project-row" href="https://u5kq.github.io/social_quiz/" target="_blank" rel="noopener noreferrer"><span class="project-num">06</span><span class="project-title">Social Quiz</span><span class="project-type">Education / Quiz</span><span class="project-arrow">↗</span></a>
 <a class="project-row" href="https://u5kq.github.io/subject_quiz/" target="_blank" rel="noopener noreferrer"><span class="project-num">07</span><span class="project-title">9科テスト対策</span><span class="project-type">Education / Study</span><span class="project-arrow">↗</span></a>
 <a class="project-row" href="https://u5kq.github.io/clock/" target="_blank" rel="noopener noreferrer"><span class="project-num">08</span><span class="project-title">DAYLINE</span><span class="project-type">Utility / Time</span><span class="project-arrow">↗</span></a>
-<a class="project-row" href="https://u5kq.github.io/seat_labo/" target="_blank" rel="noopener noreferrer"><span class="project-num">09</span><span class="project-title">SEAT LABO</span><span class="project-type">Management</span><span class="project-arrow">↗</span></a>
-<a class="project-row" href="https://u5kq.github.io/QR-pay/index.html" target="_blank" rel="noopener noreferrer"><span class="project-num">10</span><span class="project-title">QR PAY</span><span class="project-type">Utility / Payment UI</span><span class="project-arrow">↗</span></a>
-<a class="project-row" href="https://u5kq.github.io/home-receptio/" target="_blank" rel="noopener noreferrer"><span class="project-num">11</span><span class="project-title">HOME RECEPTION</span><span class="project-type">Management</span><span class="project-arrow">↗</span></a>
-<div class="project-row"><span class="project-num">12</span><span class="project-title">folio.AI</span><span class="project-type">Research / In planning</span><span class="project-arrow">—</span></div>
+<a class="project-row" href="https://u5kq.github.io/seat_labo/" target="_blank" rel="noopener noreferrer"><span class="project-num">09</span><span class="project-title">SEAT LABO</span><span class="project-type">Classroom tool</span><span class="project-arrow">↗</span></a>
+<a class="project-row" href="https://u5kq.github.io/QR-pay/" target="_blank" rel="noopener noreferrer"><span class="project-num">10</span><span class="project-title">QR PAY</span><span class="project-type">Utility / Payment UI</span><span class="project-arrow">↗</span></a>
+<a class="project-row" href="https://u5kq.github.io/home-receptio/" target="_blank" rel="noopener noreferrer"><span class="project-num">11</span><span class="project-title">HOME RECEPTION</span><span class="project-type">Visitor check-in</span><span class="project-arrow">↗</span></a>
+<div class="project-row"><span class="project-num">12</span><span class="project-title">folio.AI <span class="status">IN CONCEPT</span></span><span class="project-type">AI / Research</span><span class="project-arrow">—</span></div>
 </div>
 </section>
-<section class="about reveal" id="about"><div class="section-label">ABOUT FOLIO.<br>04 / STUDIO</div><div class="about-copy"><p class="big">Useful by design.<br>Thoughtful by nature.</p><p>folio.は、ソフトウェアやデジタルサービスの企画・設計・開発に取り組むプロダクトスタジオです。</p><p>見た目の美しさだけでなく、わかりやすさ、使いやすさ、そして使い続けられること。ひとつひとつの体験を丁寧に考え、アイデアを実際に役立つプロダクトへと育てていきます。</p></div></section>
-<section class="journal reveal" id="journal"><div class="section-head"><div><div class="section-label">NOTES & UPDATES</div><h2>Journal.</h2></div><span class="section-no">05 / JOURNAL</span></div><div class="journal-card"><span class="journal-date">2026.12.14</span><div><div class="journal-title">A new chapter for folio.</div><p class="journal-desc">公式ホームページの第一弾リニューアル。folio.の思想とプロダクトを伝える新しいデザインを公開準備中。</p></div><span class="project-arrow">↗</span></div></section>
+<section class="about reveal" id="about">
+<div class="kicker">ABOUT FOLIO.<br>04 / STUDIO</div>
+<div class="about-copy">
+<p class="about-lead">Useful by design.<br>Thoughtful by nature.</p>
+<p>folio.は、ソフトウェアやデジタルサービスの企画・設計・開発に取り組むプロダクトスタジオです。</p>
+<p>見た目の美しさだけでなく、わかりやすさ、使いやすさ、そして使い続けられること。ひとつひとつの体験を丁寧に考え、アイデアを実際に役立つプロダクトへと育てていきます。</p>
+<div class="principles">
+<div class="principle"><strong>01　Purpose first</strong><span>何のためにつくるのか。<br>使う人の視点から考える。</span></div>
+<div class="principle"><strong>02　Simple, not simple-minded</strong><span>余計なものを削ぎ落とし、<br>本当に必要な体験を残す。</span></div>
+<div class="principle"><strong>03　Keep improving</strong><span>つくって終わりにせず、<br>よりよい形を探し続ける。</span></div>
+</div>
+</div>
+</section>
+<section class="journal reveal" id="journal">
+<div class="section-head"><div><div class="kicker">NOTES & UPDATES</div><h2>Journal.</h2></div><span class="section-index">05 / JOURNAL</span></div>
+<div class="journal-row"><span class="journal-date">2026.12　/　PREVIEW</span><div><div class="journal-title">A new chapter for folio.</div><p class="journal-desc">公式ホームページ第一弾リニューアルのデザインプレビュー。folio.の考え方とプロダクトを、ひとつの場所から紹介する構成を検討しています。</p></div><span class="project-arrow">↗</span></div>
+</section>
 </main>
-<footer class="footer" id="footer"><div class="footer-top"><div><div class="footer-brand">folio.</div><div class="footer-line">Ideas into meaningful experiences.</div></div><div class="footer-nav"><a href="#top">BACK TO TOP ↑</a><a href="#projects">PROJECTS</a><a href="#about">ABOUT</a><a href="#journal">JOURNAL</a></div></div><div class="footer-bottom"><span>© 2026 folio. All rights reserved.</span><span>DESIGNED WITH PURPOSE.</span></div></footer>
+<footer class="footer">
+<div class="footer-main"><div><div class="footer-brand">folio.</div><div class="footer-tag">Ideas into meaningful experiences.</div></div><nav class="footer-links" aria-label="Footer navigation"><a href="#top">BACK TO TOP ↑</a><a href="#projects">PROJECTS</a><a href="#about">ABOUT</a><a href="#journal">JOURNAL</a></nav></div>
+<div class="footer-bottom"><span>© 2026 folio. All rights reserved.</span><span>DESIGNED WITH PURPOSE.</span></div>
+</footer>
 </div>
 <script>
-const menu=document.getElementById('menu'),nav=document.getElementById('nav');
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE −':'MENU +';});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +';}));
+const menu=document.getElementById('menu');
+const nav=document.getElementById('nav');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE −':'MENU +';menu.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +';menu.setAttribute('aria-label','メニューを開く');}));
 const items=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});items.forEach(item=>observer.observe(item));}else{items.forEach(item=>item.classList.add('visible'));}
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.1});items.forEach(item=>observer.observe(item));}else{items.forEach(item=>item.classList.add('visible'));}
 </script>
 </body>
 </html>
