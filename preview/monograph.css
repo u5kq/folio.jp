@@ -995,7 +995,7 @@ body{background:var(--paper);color:var(--ink)}
 .guide-user{align-self:flex-end;background:#171815;color:#fff;border-top-right-radius:3px}
 .guide-message a{display:inline-flex;margin-top:8px;padding:6px 9px;background:#f5df28;color:#111;text-decoration:none;font-size:10px;font-weight:800}
 .guide-suggestions{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid #deddd4}
-.guide-suggestions button{padding:7px 9px;border:1px solid #c9c8bd;border-radius:99px;background:#fff;color:#333;font:600 10px/1.2 inherit;cursor:pointer}
+.guide-suggestions button{padding:7px 9px;border:1px solid #c9c8bd;border-radius:99px;background:#fff;color:#333;font-family:inherit;font-size:10px;font-weight:600;line-height:1.2;cursor:pointer}
 .guide-suggestions button:hover{background:#f5df28;border-color:#d6c000}
 .guide-form{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #deddd4}
 .guide-form input{flex:1;min-width:0;height:43px;padding:0 12px;border:1px solid #d5d4ca;border-radius:6px;background:#f9f9f5;color:#111;font:inherit;font-size:13px}
