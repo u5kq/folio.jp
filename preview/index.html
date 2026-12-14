@@ -149,6 +149,26 @@ main{display:block}
 }
 @media(max-width:390px){.project-feature-grid{grid-template-columns:1fr}.project-card:first-child{grid-column:auto}.project-card:first-child .project-art{aspect-ratio:1.15}.discover-grid{grid-template-columns:1fr}.feature-copy{padding:24px}.feature-title{font-size:44px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+
+/* Refined brand palette: restrained blue, clay, sage and brass accents */
+:root{--paper:#f6f5f0;--white:#fffefa;--ink:#20252a;--muted:#73777a;--line:#dedfd9;--soft:#e8edef;--accent:#4d6d80;--green:#dce7eb;--coral:#c77c6a;--sage:#899b8b;--brass:#b99a5d;--deep:#263d4b}
+::selection{background:#dce7eb;color:#20252a}
+.eyebrow:before{background:var(--coral)}
+.nav a:hover{color:var(--coral)}
+.nav .nav-cta{background:var(--deep);border-color:var(--deep);color:#fff}
+.nav .nav-cta:hover{background:var(--coral);border-color:var(--coral);color:#fff}
+.feature-layout{background:#e8edef}
+.feature-copy{background:#e8edef}
+.feature-title em{color:var(--accent)}
+.feature-link{background:var(--deep);color:#fff}
+.feature-link:hover{background:var(--coral)}
+.feature-art{background:var(--deep)}
+.art-orbit:after{background:var(--coral);box-shadow:0 0 28px rgba(199,124,106,.35)}
+.art-core{background:linear-gradient(145deg,#f3eee4,#b9c8c5)}
+.art-core span{color:var(--deep)}
+.feature-bottom span:last-child,.section-no{color:var(--coral)}
+.about-visual{background:#e7ece8}
+.about-monogram{color:#aabbb0}
 </style>
 <link rel="stylesheet" href="monograph.css"></head>
 <body>
