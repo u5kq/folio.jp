@@ -9,17 +9,19 @@
 <title>FOLIO ID — folio.</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="monograph.css">
+<link rel="stylesheet" href="folio-system.css">
+<link rel="stylesheet" href="folio-system.css">
 </head>
 <body>
 <header class="head wrap">
-<a class="logo" href="index.html" aria-label="folio. トップ">folio.</a>
+<a class="logo" href="index.html#top" aria-label="folio. トップ">folio.<span>IDEAS INTO VALUE</span></a>
 <nav class="nav" id="global-nav" aria-label="メインナビゲーション">
-<a class="nav-link" href="index.html"><span>TOP</span><small>トップ</small></a>
+<a class="nav-link" href="index.html#top"><span>TOP</span><small>トップ</small></a>
 <a class="nav-link" href="projects.html"><span>PROJECTS</span><small>プロダクト</small></a>
 <a class="nav-link" href="about.html"><span>ABOUT</span><small>folio.について</small></a>
-<a class="nav-link" href="news.html"><span>UPDATES</span><small>お知らせ</small></a>
-<a class="nav-login" href="login.html" aria-current="page"><span>FOLIO ID</span><b>↗</b></a>
-<a class="nav-cta" href="contact.html"><span>CONTACT</span><b>↗</b></a>
+<a class="nav-link" href="news.html"><span>NEWS</span><small>お知らせ</small></a>
+<a class="nav-login" href="login.html"><span>FOLIO ID</span><b aria-hidden="true">↗</b></a>
+<a class="nav-cta" href="contact.html"><span>CONTACT</span><b aria-hidden="true">↗</b></a>
 </nav>
 <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く">MENU +</button>
 </header>
@@ -38,26 +40,37 @@
 <button class="login-submit" type="submit"><span>ログイン</span><b>↗</b></button>
 <p class="login-status" id="login-status" role="status" aria-live="polite">この画面ではログインできません。認証機能の公開後に利用可能になります。</p>
 </form>
+<button type="button" class="login-demo-trigger" id="login-demo-open">デモ画面を体験する <b>↗</b></button>
+<section class="login-demo-panel" id="login-demo-panel" hidden aria-live="polite"><div class="login-demo-heading"><span>DEMO MODE / SAMPLE</span><b>PREVIEW</b></div><h2>Welcome to folio.</h2><p>これは操作イメージを確認するためのサンプル画面です。実際のアカウント情報やログイン状態は作成されません。</p><div class="login-demo-links"><a href="projects.html">PROJECTS <b>↗</b></a><a href="about.html">ABOUT <b>↗</b></a><a href="news.html">NEWS <b>↗</b></a></div><button type="button" class="login-demo-exit" id="login-demo-exit">デモを終了する ←</button></section>
 <div class="login-card-foot">新規登録・パスワード再設定は、認証機能の実装後に提供予定です。<br><a href="contact.html">お問い合わせ</a></div>
 </section>
 </main>
 <footer class="site-footer">
+<div class="site-footer-topline"><span>FOLIO. / DIGITAL PRODUCT STUDIO</span><span>MAKE IDEAS MATTER.</span></div>
 <div class="site-footer-inner">
 <div class="site-footer-brand">
-<a href="index.html" class="site-footer-logo">folio.</a>
+<a href="index.html#top" class="site-footer-logo">folio.</a>
 <p>アイデアを、使われる価値へ。</p>
-<span>MAKE IDEAS MATTER.</span>
+<span>IDEAS INTO VALUE.</span>
 </div>
 <div class="site-footer-links">
-<div class="site-footer-group"><span>EXPLORE</span><a href="index.html">TOP</a><a href="projects.html">PROJECTS</a><a href="about.html">ABOUT</a><a href="news.html">UPDATES</a></div>
-<div class="site-footer-group"><span>CONNECT</span><a href="login.html">FOLIO ID</a><a href="contact.html">CONTACT ↗</a></div>
-<div class="site-footer-group"><span>INFORMATION</span><a href="faq.html">FAQ</a><a href="policies.html">POLICIES</a><a href="privacy.html">PRIVACY</a></div>
+<div class="site-footer-group"><span>EXPLORE / 見る</span>
+<a href="index.html#top"><span>TOP</span><small>トップページ</small><b>↗</b></a>
+<a href="projects.html"><span>PROJECTS</span><small>プロジェクト一覧</small><b>↗</b></a>
+<a href="about.html"><span>ABOUT</span><small>folio.について</small><b>↗</b></a>
+<a href="news.html"><span>NEWS</span><small>お知らせ・更新情報</small><b>↗</b></a></div>
+<div class="site-footer-group"><span>CONNECT / つながる</span>
+<a href="login.html"><span>FOLIO ID</span><small>アカウント構想</small><b>↗</b></a>
+<a href="contact.html"><span>CONTACT</span><small>お問い合わせ</small><b>↗</b></a></div>
+<div class="site-footer-group"><span>INFORMATION / 案内</span>
+<a href="faq.html"><span>FAQ</span><small>よくある質問</small><b>↗</b></a>
+<a href="policies.html"><span>POLICIES</span><small>利用・プライバシー方針</small><b>↗</b></a></div>
 </div>
 </div>
-<div class="site-footer-bottom"><span>© 2026 folio. All rights reserved.</span><a href="index.html#top">BACK TO TOP <b>↑</b></a><span>Ideas into meaningful experiences.</span></div>
+<div class="site-footer-bottom"><span>© 2026 folio. / ALL RIGHTS RESERVED.</span><a href="index.html#top">BACK TO TOP <b>↑</b></a><span>BUILT WITH INTENTION.</span></div>
 </footer>
 <script>
-(()=>{const form=document.getElementById("login-form");const status=document.getElementById("login-status");const password=document.getElementById("login-password");const toggle=document.getElementById("toggle-password");toggle.addEventListener("click",()=>{const show=password.type==="password";password.type=show?"text":"password";toggle.textContent=show?"隠す":"表示";toggle.setAttribute("aria-label",show?"パスワードを隠す":"パスワードを表示");});form.addEventListener("submit",event=>{event.preventDefault();if(!form.reportValidity())return;status.textContent="現在、認証システムは未接続です。入力内容は送信・保存されていません。";});})();
+(()=>{const form=document.getElementById("login-form");const status=document.getElementById("login-status");const password=document.getElementById("login-password");const toggle=document.getElementById("toggle-password");const demo=document.getElementById("login-demo-panel");const open=document.getElementById("login-demo-open");const close=document.getElementById("login-demo-exit");const foot=document.querySelector(".login-card-foot");toggle.addEventListener("click",()=>{const show=password.type==="password";password.type=show?"text":"password";toggle.textContent=show?"隠す":"表示";toggle.setAttribute("aria-label",show?"パスワードを隠す":"パスワードを表示");});form.addEventListener("submit",event=>{event.preventDefault();if(!form.reportValidity())return;status.textContent="認証機能は未接続です。入力内容は送信・保存されていません。デモ画面を使う場合は、下のボタンを押してください。";});open.addEventListener("click",()=>{form.hidden=true;open.hidden=true;foot.hidden=true;demo.hidden=false;});close.addEventListener("click",()=>{demo.hidden=true;form.hidden=false;open.hidden=false;foot.hidden=false;});})();
 </script>
 <script src="motion.js" defer></script>
 </body>
