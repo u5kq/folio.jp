@@ -2322,3 +2322,5 @@ body.dark .hero h1 em{color:#b5cf8b}
 body.dark .hero h1 em:after{background:linear-gradient(90deg,#b5cf8b,transparent)}
 body.dark .hero-art-showcase:before{background:radial-gradient(circle at 50% 48%,rgba(255,255,255,.07),transparent 43%),linear-gradient(135deg,rgba(255,255,255,.04),transparent 48%)}
 body.dark .orbit-core{background:linear-gradient(145deg,#788e5d,#303c29)}
+
+@media(min-width:761px){.hero-art-caption{display:none!important}}
