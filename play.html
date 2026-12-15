@@ -218,4 +218,4 @@ document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click"
 document.querySelectorAll(".play-game-card[data-game]").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll(".play-game-card[data-game]").forEach(x=>{x.classList.toggle("is-selected",x===card);x.setAttribute("aria-pressed",String(x===card))});start(card.dataset.game);$("active-game").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start")}));
 document.addEventListener("visibilitychange",()=>{if(document.hidden)clear()});start("coder");
 })();
-</script><script src="folio-page-system.js?v=20261215-1"></script></body></html>
+</script><script src="folio-page-system.js?v=20261215-1"></script><script src="folio-assistant.js?v=20261215-projects2"></script></body></html>
