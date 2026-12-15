@@ -2558,3 +2558,12 @@ body.dark .projects-visual{background:linear-gradient(145deg,#30372a,#22281f)}
 body.dark .projects-visual-grid{background-image:linear-gradient(rgba(202,220,179,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(202,220,179,.08) 1px,transparent 1px)}
 body.dark .projects-stack-front{background:linear-gradient(145deg,#788e5d,#303c29)}
 body.dark .projects-stack-front{color:#f8f8f5}
+/* FOLIO / SHARED PAGE SYSTEM */
+.folio-skip-link{position:fixed;z-index:2000;top:10px;left:10px;transform:translateY(-160%);padding:12px 16px;background:var(--ink,#20211e);color:var(--bg,#f8f8f5);font-size:12px;text-decoration:none;transition:transform .2s}.folio-skip-link:focus{transform:translateY(0)}
+.topbar nav a{position:relative;text-decoration:none;transition:color .2s,opacity .2s}.topbar nav a[aria-current="page"]{color:var(--ink);font-weight:700}.topbar nav a[aria-current="page"]:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--accent,#a8c96b)}
+main,main>section,main>.section{scroll-margin-top:100px}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}.corporate-footer-links{display:flex;align-items:center;gap:clamp(12px,2.5vw,26px);flex-wrap:wrap}.corporate-footer-links a,.footer a:not(.wordmark){font-size:9px;letter-spacing:.1em;text-decoration:none}
+button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #91ad5e;outline-offset:4px}
+@media(max-width:760px){.footer{align-items:flex-start;gap:15px}.corporate-footer-links{width:100%;order:3;gap:16px}.footer>span{font-size:9px}}
+@media(prefers-reduced-motion:no-preference){html:focus-within{scroll-behavior:smooth}body{animation:folio-page-enter .32s ease both}@keyframes folio-page-enter{from{opacity:.72;translate:0 5px}to{opacity:1;translate:0 0}}}
+@media(prefers-reduced-motion:reduce){body{animation:none!important}html:focus-within{scroll-behavior:auto}}
