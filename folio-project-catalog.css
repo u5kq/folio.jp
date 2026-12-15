@@ -11,7 +11,7 @@
 .fp-catalog-search{display:block}.fp-catalog-search span{display:block;font:9px 'DM Mono',monospace;letter-spacing:1px;color:var(--muted);margin-bottom:8px}
 .fp-catalog-search input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;padding:12px 13px;background:var(--bg);color:var(--ink);font:12px inherit}
 .fp-catalog-filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.fp-catalog-filters button{border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--muted);padding:7px 11px;font:10px inherit;cursor:pointer}
+.fp-catalog-filters button{border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--muted);padding:7px 11px;font:inherit;font-size:10px;cursor:pointer}
 .fp-catalog-filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .fp-catalog-result{font:9px 'DM Mono',monospace;color:var(--muted);margin:12px 0 0}
 .fp-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
