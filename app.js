@@ -565,7 +565,7 @@ if(document.querySelector("#project-detail")){
 /* Refresh the shared editorial stylesheet across every folio page. */
 (function(){
  const link=document.querySelector('link[rel="stylesheet"][href*="styles.css"]');
- if(!link||link.dataset.folioLayout==="20261215-layout2")return;
- link.dataset.folioLayout="20261215-layout2";
- link.href="styles.css?v=20261215-layout2";
+ if(!link||link.dataset.folioLayout==="20261215-home3")return;
+ link.dataset.folioLayout="20261215-home3";
+ link.href="styles.css?v=20261215-home3";
 })();
