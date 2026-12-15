@@ -481,6 +481,8 @@ if(document.querySelector("#project-detail")){
    const rect=hero.getBoundingClientRect();
    const progress=Math.max(0,Math.min(1,-rect.top/Math.max(1,hero.offsetHeight)));
    hero.style.setProperty("--folio-hero-progress",progress.toFixed(3));
+   hero.style.setProperty("--folio-hero-offset",(-progress*18).toFixed(2)+"px");
+   hero.style.setProperty("--folio-hero-scale",(1-progress*.012).toFixed(4));
    frame=0;
   };
   const onScroll=()=>{if(!frame)frame=requestAnimationFrame(updateDepth)};
@@ -554,7 +556,7 @@ if(document.querySelector("#project-detail")){
  style.textContent=`
   @keyframes folio-hero-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
   .folio-home-sequence .folio-hero-step{opacity:0;animation:folio-hero-enter .78s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--folio-step-delay,0ms)}
-  .folio-home-sequence .hero-art-showcase{transition:transform .12s linear;will-change:transform;transform:translate3d(0,calc(var(--folio-hero-progress,0)*-18px),0) scale(calc(1 - var(--folio-hero-progress,0)*.012))}
+  .folio-home-sequence .hero-art-showcase{transition:transform .12s linear;will-change:transform;transform:translate3d(0,var(--folio-hero-offset,0px),0) scale(var(--folio-hero-scale,1))}
   @media(prefers-reduced-motion:reduce){.folio-home-sequence .folio-hero-step{opacity:1;animation:none;transform:none}.folio-home-sequence .hero-art-showcase{transform:none;transition:none;will-change:auto}}
  `;
  document.head.append(style);
