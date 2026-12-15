@@ -2000,3 +2000,14 @@ hr{border:0;border-top:1px solid var(--line)}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Dark-mode counterpart for the editorial system */
+body.dark .topbar{background:rgba(23,24,22,.94);border-color:#383a34}
+body.dark .studio-links a:hover,body.dark .project-card:hover,body.dark .project-row:hover{background:#242620}
+body.dark .hero-art-showcase{background:#292c25;border-color:#3b3e35}
+body.dark .float-card{background:rgba(35,37,32,.96);border-color:#464940;color:#f7f7f4}
+body.dark .home-project-tools,body.dark .project-tools,body.dark .detail-panel,body.dark .brand-card,body.dark .contact-form{background:var(--surface);border-color:var(--line)}
+body.dark .project-search,body.dark .project-sort,body.dark .contact-form input,body.dark .contact-form textarea{background:var(--bg);color:var(--ink);border-color:var(--line)}
+body.dark .studio-links{border-color:var(--line)}
+body.dark .studio-links a{border-color:var(--line)}
+body.dark .socials a:hover{background:var(--accent);color:#171816}
