@@ -41,3 +41,19 @@
 .fp-portfolio-note{margin:17px 0 0;font-size:9px;line-height:1.8;color:var(--muted)}
 @media(max-width:700px){.folio-portfolio{margin:38px 0 48px;padding:26px 0 30px}.fp-portfolio-heading{align-items:flex-start}.fp-portfolio-heading h2{font-size:32px}.fp-portfolio-count{padding:8px 10px}.fp-portfolio-count strong{font-size:27px}.fp-catalog-grid{grid-template-columns:1fr}.fp-catalog-card{padding:16px}.fp-card-summary{min-height:0}.fp-catalog-filters{gap:6px}}
 @media(prefers-reduced-motion:reduce){.fp-catalog-card{transition:none}}
+
+.fp-print-button{flex:none;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);padding:10px 13px;font:inherit;font-size:10px;cursor:pointer;transition:background .2s,border-color .2s}
+.fp-print-button:hover{border-color:var(--accent);background:var(--soft)}
+@media(max-width:700px){.fp-print-button{width:100%}}
+@media print{
+ body{background:#fff!important;color:#111!important}
+ .topbar,.footer,.folio-assistant,.folio-portfolio-note,.fp-catalog-tools,.fp-print-button,.detail-actions,.folio-back-control{display:none!important}
+ .folio-portfolio{border:0;margin:0;padding:0}
+ .fp-catalog-grid{display:block}
+ .fp-catalog-card{break-inside:avoid;page-break-inside:avoid;margin:0 0 12px;border:1px solid #bbb;background:#fff;color:#111;box-shadow:none;transform:none}
+ .fp-card-details>*{display:block!important}
+ .fp-card-detail-body{display:grid!important}
+ .fp-card-detail-body p,.fp-card-detail-body li,.fp-portfolio-heading>div:first-child>p{color:#333!important}
+ .fp-stage{color:#222!important}
+ .fp-card-links a{border:1px solid #777;color:#111!important;background:#fff!important}
+}
