@@ -26,7 +26,7 @@ style.textContent=`
 .folio-assistant-message{max-width:92%;padding:10px 12px;border-radius:12px;background:var(--soft,#eff2e8);font-size:12px;line-height:1.75;overflow-wrap:anywhere}
 .folio-assistant-message.user{justify-self:end;background:#20211e;color:#fff}
 .folio-assistant-form{display:flex;gap:7px;padding:12px;border-top:1px solid var(--line,#e5e6df);background:var(--surface,#fff)}
-.folio-assistant-form input{min-width:0;flex:1;border:1px solid var(--line,#e5e6df);border-radius:9px;padding:11px 12px;background:var(--bg,#f8f8f5);color:var(--ink,#20211e);font:12px inherit;outline:none}
+.folio-assistant-form input{min-width:0;flex:1;border:1px solid var(--line,#e5e6df);border-radius:9px;padding:11px 12px;background:var(--bg,#f8f8f5);color:var(--ink,#20211e);font:inherit;font-size:12px;outline:none}
 .folio-assistant-form input:focus{border-color:#9fbd62;box-shadow:0 0 0 3px rgba(159,189,98,.16)}
 .folio-assistant-form button{width:42px;flex:none;border:0;border-radius:9px;background:#20211e;color:#fff;font-size:17px;cursor:pointer}
 .folio-assistant-note{padding:0 13px 11px;margin:0;color:var(--muted,#73766e);font-size:9px;line-height:1.6;background:var(--surface,#fff)}
