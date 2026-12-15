@@ -3,7 +3,7 @@ if(document.querySelector(".folio-assistant"))return;
 const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const style=document.createElement("style");
 style.textContent=`
-.folio-assistant{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:calc(28px + env(safe-area-inset-bottom));z-index:850;font-family:inherit}
+.folio-assistant{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom));z-index:850;font-family:inherit}
 .folio-assistant-trigger{position:relative;width:58px;height:58px;border:1px solid #a8c96b;border-radius:2px;background:#20211e;color:#fff;box-shadow:5px 5px 0 rgba(168,201,107,.8),0 10px 30px rgba(20,24,16,.18);display:grid;place-items:center;cursor:pointer;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background .25s}
 .folio-assistant-trigger:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(168,201,107,.8),0 16px 36px rgba(20,24,16,.22)}
 .folio-assistant-trigger:active{transform:scale(.95)}
@@ -32,7 +32,7 @@ style.textContent=`
 .folio-assistant-note{padding:0 13px 11px;margin:0;color:var(--muted,#73766e);font-size:9px;line-height:1.6;background:var(--surface,#fff)}
 .folio-assistant a{color:inherit;text-decoration:underline;text-decoration-color:#9fbd62;text-underline-offset:3px}
 .folio-top-button{right:24px;bottom:20px}
-@media(max-width:600px){.folio-assistant{right:16px;bottom:calc(22px + env(safe-area-inset-bottom))}.folio-assistant-trigger{width:52px;height:52px}.folio-assistant-panel{position:fixed;right:12px;bottom:calc(142px + env(safe-area-inset-bottom));width:calc(100vw - 24px);max-height:min(570px,calc(100dvh - 170px));border-radius:16px}.folio-assistant-content{padding:15px}}
+@media(max-width:600px){.folio-assistant{right:16px;bottom:calc(88px + env(safe-area-inset-bottom))}.folio-assistant-trigger{width:52px;height:52px}.folio-assistant-panel{position:fixed;right:12px;bottom:calc(142px + env(safe-area-inset-bottom));width:calc(100vw - 24px);max-height:min(570px,calc(100dvh - 170px));border-radius:16px}.folio-assistant-content{padding:15px}}
 @media(prefers-reduced-motion:reduce){.folio-assistant-panel,.folio-assistant-trigger,.folio-assistant-quick button{transition:none!important}}
 `;
 document.head.append(style);
