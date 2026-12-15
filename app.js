@@ -387,3 +387,82 @@ if(document.querySelector("#project-detail")){
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classList.contains("open")){setOpen(false);button.focus()}});
  window.addEventListener("resize",()=>{if(window.innerWidth>760)setOpen(false)});
 })();
+
+
+/* folio interaction layer — quiet, tactile, and responsive */
+(function(){
+ "use strict";
+ const root=document.documentElement;
+ const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const fine=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+ const header=document.querySelector(".topbar");
+ const progress=document.querySelector(".scroll-progress");
+ let ticking=false;
+ const paintScroll=()=>{
+  const max=root.scrollHeight-window.innerHeight;
+  const y=window.scrollY||root.scrollTop;
+  if(progress)progress.style.width=(max>0?Math.min(100,y/max*100):0)+"%";
+  if(header)header.classList.toggle("is-scrolled",y>18);
+  ticking=false;
+ };
+ const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(paintScroll)}};
+ window.addEventListener("scroll",onScroll,{passive:true});
+ window.addEventListener("resize",onScroll,{passive:true});
+ paintScroll();
+
+ // Active navigation gets a sliding editorial marker.
+ const nav=document.querySelector(".topbar nav");
+ if(nav){
+  const active=nav.querySelector("a.active");
+  if(active){
+   const marker=document.createElement("i");
+   marker.className="folio-nav-marker";
+   marker.setAttribute("aria-hidden","true");
+   nav.append(marker);
+   const place=()=>{
+    const n=active.getBoundingClientRect(),p=nav.getBoundingClientRect();
+    marker.style.width=n.width+"px";
+    marker.style.transform="translateX("+(n.left-p.left)+"px)";
+   };
+   place();window.addEventListener("resize",place,{passive:true});
+  }
+ }
+
+ // Progressive reveal for editorial sections; content remains visible if unsupported.
+ const revealTargets=document.querySelectorAll(".hero>.eyebrow,.hero>h1,.hero-bottom,.hero-art-showcase,.section-head,.studio-intro-copy,.studio-links,.home-project-tools,.explore-card,.detail-panel,.brand-card,.contact-form,.statement");
+ if(!reduce&&"IntersectionObserver"in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("folio-in");observer.unobserve(entry.target)}
+   });
+  },{threshold:.08,rootMargin:"0px 0px -28px 0px"});
+  revealTargets.forEach((el,i)=>{if(!el.classList.contains("reveal")){el.classList.add("folio-reveal");el.style.setProperty("--folio-delay",Math.min(i%4,3)*65+"ms");observer.observe(el)}});
+ }
+
+ // Pointer-responsive light on cards: visual feedback, no layout movement.
+ if(fine&&!reduce){
+  document.querySelectorAll(".project-card,.explore-card,.project-row,.studio-links a").forEach(card=>{
+   card.addEventListener("pointermove",e=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty("--pointer-x",(e.clientX-r.left)+"px");
+    card.style.setProperty("--pointer-y",(e.clientY-r.top)+"px");
+   },{passive:true});
+   card.addEventListener("pointerleave",()=>{card.style.removeProperty("--pointer-x");card.style.removeProperty("--pointer-y")},{passive:true});
+  });
+ }
+
+ // Consistent pressed feedback for every real button and link.
+ document.addEventListener("pointerdown",e=>{
+  const target=e.target.closest("button,a,.hero-primary");
+  if(target&&!target.hasAttribute("disabled"))target.classList.add("folio-pressed");
+ },{passive:true});
+ const release=()=>document.querySelectorAll(".folio-pressed").forEach(el=>el.classList.remove("folio-pressed"));
+ window.addEventListener("pointerup",release,{passive:true});
+ window.addEventListener("pointercancel",release,{passive:true});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")release()});
+
+ // Current page marker also follows pages with query strings.
+ document.querySelectorAll(".topbar nav a[href]").forEach(link=>{
+  try{const u=new URL(link.href,location.href);if(u.pathname===location.pathname){link.classList.add("active");link.setAttribute("aria-current","page")}}catch{}
+ });
+})();
