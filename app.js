@@ -466,3 +466,84 @@ if(document.querySelector("#project-detail")){
   try{const u=new URL(link.href,location.href);if(u.pathname===location.pathname){link.classList.add("active");link.setAttribute("aria-current","page")}}catch{}
  });
 })();
+
+
+/* folio motion system — homepage depth + an always-reachable guide dock */
+(function(){
+ "use strict";
+ const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const hero=document.querySelector("main>.hero");
+ if(hero){
+  hero.classList.add("folio-home-sequence");
+  const stage=hero.querySelector(".hero-art-showcase");
+  let frame=0;
+  const updateDepth=()=>{
+   const rect=hero.getBoundingClientRect();
+   const progress=Math.max(0,Math.min(1,-rect.top/Math.max(1,hero.offsetHeight)));
+   hero.style.setProperty("--folio-hero-progress",progress.toFixed(3));
+   frame=0;
+  };
+  const onScroll=()=>{if(!frame)frame=requestAnimationFrame(updateDepth)};
+  if(!reduce){
+   window.addEventListener("scroll",onScroll,{passive:true});
+   window.addEventListener("resize",onScroll,{passive:true});
+   updateDepth();
+  }
+  hero.querySelectorAll(".eyebrow,h1,.hero-bottom,.hero-art-showcase,.hero-art-caption").forEach((el,i)=>{
+   el.classList.add("folio-hero-step");
+   el.style.setProperty("--folio-step-delay",Math.min(i,4)*95+"ms");
+  });
+ }
+ const installGuideEnhancements=(dock)=>{
+  if(dock.dataset.motionReady==="1")return;
+  dock.dataset.motionReady="1";
+  const style=document.createElement("style");
+  style.textContent=`
+   .folio-assistant{transition:transform .28s cubic-bezier(.2,.8,.2,1),right .28s,bottom .28s}
+   .folio-assistant.is-compact:not(.is-open){transform:translateY(3px) scale(.91);transform-origin:bottom right}
+   .folio-assistant-trigger:focus-visible,.folio-assistant-dismiss:focus-visible{outline:2px solid #9fbd62;outline-offset:4px}
+   .folio-assistant-panel{will-change:transform,opacity}
+   @media(max-width:600px){
+    .folio-assistant{bottom:calc(78px + env(safe-area-inset-bottom) + var(--folio-keyboard-lift,0px))}
+    .folio-assistant-panel{bottom:calc(142px + env(safe-area-inset-bottom) + var(--folio-keyboard-lift,0px));max-height:min(570px,calc(100dvh - 170px))}
+    .folio-assistant.is-compact:not(.is-open) .folio-assistant-trigger{width:50px;height:50px}
+   }
+   @media(prefers-reduced-motion:reduce){.folio-assistant{transition:none}.folio-assistant-panel{will-change:auto}}
+  `;
+  document.head.append(style);
+  let lastY=window.scrollY||0;
+  window.addEventListener("scroll",()=>{
+   const y=window.scrollY||0;
+   if(!dock.classList.contains("is-open")){
+    if(y>140&&y>lastY+5)dock.classList.add("is-compact");
+    else if(y<lastY-3||y<70)dock.classList.remove("is-compact");
+   }else dock.classList.remove("is-compact");
+   lastY=y;
+  },{passive:true});
+  const vv=window.visualViewport;
+  if(vv){
+   const syncKeyboard=()=>{
+    const lift=window.innerWidth<=600?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;
+    dock.style.setProperty("--folio-keyboard-lift",lift>110?Math.min(lift,420)+"px":"0px");
+   };
+   vv.addEventListener("resize",syncKeyboard,{passive:true});
+   vv.addEventListener("scroll",syncKeyboard,{passive:true});
+   syncKeyboard();
+  }
+  const trigger=dock.querySelector(".folio-assistant-trigger");
+  const panel=dock.querySelector(".folio-assistant-panel");
+  if(trigger&&panel){
+   trigger.addEventListener("click",()=>dock.classList.remove("is-compact"));
+   panel.addEventListener("focusin",()=>dock.classList.remove("is-compact"));
+  }
+ };
+ const existing=document.querySelector(".folio-assistant");
+ if(existing)installGuideEnhancements(existing);
+ else if(document.body&&"MutationObserver"in window){
+  const observer=new MutationObserver(()=>{
+   const dock=document.querySelector(".folio-assistant");
+   if(dock){observer.disconnect();installGuideEnhancements(dock)}
+  });
+  observer.observe(document.body,{childList:true,subtree:true});
+ }
+})();
