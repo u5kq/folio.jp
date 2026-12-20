@@ -126,19 +126,18 @@ function render(query=''){
 }
 function open(){returnFocus=document.activeElement;overlay.hidden=false;document.body.classList.add('search-open');render(input.value);window.setTimeout(()=>input.focus(),20)}
 function close(){if(overlay.hidden)return;overlay.hidden=true;document.body.classList.remove('search-open');if(returnFocus&&returnFocus.focus)returnFocus.focus()}
-document.querySelectorAll('a,button').forEach(el=>{if(el.id==='menu'||el.classList.contains('nav-contact'))return});
 closeButtons.forEach(b=>b.addEventListener('click',close));
 input.addEventListener('input',()=>render(input.value));
 overlay.addEventListener('click',e=>{if(e.target===overlay.querySelector('.folio-search-backdrop'))close()});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!overlay.hidden){close();return}
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();overlay.hidden?open():close();return}
- if(e.key==='/'&&!overlay.hidden===false&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){e.preventDefault();open()}
+ if(e.key==='/'&&overlay.hidden&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){e.preventDefault();open()}
  if(!overlay.hidden&&e.key==='ArrowDown'){e.preventDefault();const list=[...results.querySelectorAll('a')];if(!list.length)return;const i=list.indexOf(document.activeElement);list[(i+1+list.length)%list.length].focus()}
  if(!overlay.hidden&&e.key==='ArrowUp'){e.preventDefault();const list=[...results.querySelectorAll('a')];if(!list.length)return;const i=list.indexOf(document.activeElement);list[(i-1+list.length)%list.length].focus()}
 });
 const nav=document.querySelector('#nav');
-const trigger=document.createElement('button');trigger.type='button';trigger.className='nav-search';trigger.setAttribute('aria-label','サイト内検索');trigger.innerHTML='<span aria-hidden="true">⌕</span><span>検索</span>';trigger.addEventListener('click',open);if(nav)nav.appendChild(trigger);
+const trigger=document.createElement('button');trigger.type='button';trigger.className='nav-search';trigger.setAttribute('aria-label','サイト内検索');trigger.innerHTML='<span aria-hidden="true">⌕</span><span>検索</span>';trigger.addEventListener('click',()=>{const menu=document.getElementById('menu');if(nav?.classList.contains('open')){nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');const icon=menu?.querySelector('span');if(icon)icon.textContent='＋'}open()});if(nav)nav.appendChild(trigger);
 const top=document.createElement('button');top.type='button';top.className='folio-backtop';top.textContent='↑';top.setAttribute('aria-label','ページの先頭へ');document.body.appendChild(top);
 let raf=false;function scrollState(){top.classList.toggle('is-visible',window.scrollY>520);const header=document.querySelector('.header');if(header)header.classList.toggle('is-scrolled',window.scrollY>24);raf=false}
 window.addEventListener('scroll',()=>{if(!raf){requestAnimationFrame(scrollState);raf=true}},{passive:true});scrollState();
