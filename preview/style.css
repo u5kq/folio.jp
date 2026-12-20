@@ -5489,3 +5489,10 @@ a,button,input,select,textarea{ -webkit-tap-highlight-color:transparent}
  .news-article-body section{margin-bottom:42px}
  .news-article-body section p{font-size:12px;line-height:2.1}
 }
+
+
+/* 2026-12-20 / Homepage wordmark contrast */
+body:has(.folio-muji-hero) .header .brand-name{
+  color:#fff!important;
+  text-shadow:0 1px 10px rgba(0,0,0,.22);
+}
