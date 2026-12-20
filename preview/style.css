@@ -4820,3 +4820,23 @@ img{max-width:100%}
 @media(max-width:640px){
  .folio-muji-copy{background:rgba(24,24,22,.84)!important}
 }
+
+
+/* HOME-only header navigation contrast */
+body:has(.folio-muji-hero) .header nav a{
+  color:#fff!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.22);
+}
+body:has(.folio-muji-hero) .header nav a::after{
+  background:#fff!important;
+}
+body:has(.folio-muji-hero) .header nav a:hover,
+body:has(.folio-muji-hero) .header nav a[aria-current="page"]{
+  color:#fff!important;
+}
+body:has(.folio-muji-hero) .header nav a.nav-contact{
+  color:#fff!important;
+  border-color:rgba(255,255,255,.82)!important;
+  background:rgba(20,20,18,.14);
+}
+body:has(.folio-muji-hero) .header nav a.nav-contact b{color:#fff!important}
