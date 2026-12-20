@@ -6560,3 +6560,113 @@ body:has(.folio-muji-hero) .header nav>a.nav-contact:hover b{color:var(--folio-i
   }
   .home-contact>a{width:100%;min-width:0}
 }
+
+
+/* 2026-12-20 / PAGE-BY-PAGE EDITORIAL DETAIL PASS */
+.about-approach,.about-fields,.about-status{
+ width:min(calc(100% - 2 * var(--folio-side)),var(--folio-max));
+ margin-inline:auto;
+ padding-block:clamp(64px,8vw,104px);
+}
+.about-approach-grid,.about-fields-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ margin-top:36px;border-top:1px solid var(--folio-line);border-bottom:1px solid var(--folio-line);
+}
+.about-approach-grid article,.about-fields-grid article{
+ min-width:0;padding:25px clamp(16px,2.5vw,32px) 30px;
+ border-right:1px solid var(--folio-line);
+}
+.about-approach-grid article:first-child,.about-fields-grid article:first-child{padding-left:0}
+.about-approach-grid article:last-child,.about-fields-grid article:last-child{padding-right:0;border-right:0}
+.about-approach-grid article>span,.about-fields-grid article>span{
+ color:var(--folio-accent);font-size:9px;letter-spacing:.14em;
+}
+.about-approach-grid h3,.about-fields-grid h3{
+ margin:20px 0 12px;font-size:clamp(18px,2vw,24px);font-weight:500;letter-spacing:-.04em;line-height:1.5;
+}
+.about-approach-grid p,.about-fields-grid p{
+ max-width:34ch;margin:0;color:var(--folio-muted);font-size:12px;line-height:2.15;
+}
+.about-fields-grid article>a,.about-status-copy>a{
+ display:inline-block;margin-top:22px;padding-bottom:5px;border-bottom:1px solid var(--folio-ink);
+ color:var(--folio-ink);font-size:11px;text-decoration:none;
+}
+.about-status{
+ display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:clamp(28px,6vw,88px);
+ border-top:1px solid var(--folio-line);
+}
+.about-status h2{margin:18px 0 0;font-size:clamp(28px,3.8vw,46px);font-weight:500;line-height:1.4;letter-spacing:-.05em}
+.about-status-copy>p{margin:0 0 22px;max-width:68ch;font-size:12px;line-height:2.2}
+.about-status-copy ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--folio-line)}
+.about-status-copy li{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:15px 0;border-bottom:1px solid var(--folio-line);font-size:11px;line-height:1.9}
+.about-status-copy li b{font-weight:500}
+.about-status-copy li span{color:var(--folio-muted)}
+/* HOME: keep the hero and editorial sections intentionally distinct */
+.hero-photo--full{min-height:min(760px,calc(100svh - 76px))}
+.home-intro{display:grid;grid-template-columns:minmax(180px,.65fr) minmax(0,1.35fr);gap:clamp(28px,7vw,100px)}
+.home-projects,.home-fields,.home-editorial,.home-focus,.home-principles,.home-news{padding-block:clamp(56px,7vw,92px)}
+.home-contact{gap:32px}
+/* PROJECT LIST: give each row a clear image / purpose / status hierarchy */
+.project-row{min-height:150px;grid-template-columns:42px 150px minmax(190px,1fr) minmax(180px,.8fr) 100px 24px;align-items:center}
+.project-row .project-thumb{width:100%;aspect-ratio:4/3;overflow:hidden}
+.project-row .project-name h2{margin:0 0 8px}
+.project-row .project-purpose{max-width:42ch;font-size:11px;line-height:2;color:var(--folio-muted)}
+.project-row .status{justify-self:start;white-space:nowrap}
+/* PROJECT DETAIL: make the information block feel like a real project dossier */
+.project-detail-heading{width:min(calc(100% - 2 * var(--folio-side)),var(--folio-max));margin-inline:auto;padding-block:clamp(52px,7vw,92px)}
+.project-detail-heading h1{max-width:16ch;font-size:clamp(38px,6vw,76px);line-height:1.2;letter-spacing:-.06em}
+.project-detail-expanded{width:min(calc(100% - 2 * var(--folio-side)),var(--folio-max));margin-inline:auto;padding-block:54px;border-top:1px solid var(--folio-line)}
+.project-facts .detail-line{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--folio-line)}
+.project-detail-note{max-width:var(--folio-max);margin:40px auto;padding:28px;background:var(--folio-soft)}
+/* NEWS INDEX: stronger separation between filters and editorial list */
+.news-tools{padding-block:36px}
+.news-filter-row{align-items:end;gap:18px}
+.news-list-full{width:min(calc(100% - 2 * var(--folio-side)),var(--folio-max));margin-inline:auto}
+.news-item{min-height:178px;align-items:center;padding:28px 0}
+.news-item .news-thumb{aspect-ratio:16/10;overflow:hidden}
+.news-item h2{font-size:clamp(17px,2vw,23px);line-height:1.55;font-weight:500}
+.news-item p{max-width:60ch;font-size:11px;line-height:2.05;color:var(--folio-muted)}
+/* CONTACT: labels, inputs and notes use one consistent reading rhythm */
+.contact-layout{align-items:start;gap:clamp(28px,5vw,76px)}
+.contact-note{max-width:48ch;font-size:12px;line-height:2.2}
+.contact-form{padding:clamp(22px,3vw,38px);border:1px solid var(--folio-line)}
+.contact-field label{display:block;margin-bottom:9px;font-size:11px}
+.contact-field input,.contact-field textarea,.contact-field select{width:100%;min-height:46px;padding:12px;border:1px solid var(--folio-line);border-radius:0;background:#fff;font:inherit}
+.contact-field textarea{min-height:170px;resize:vertical}
+.contact-consent{font-size:10px;line-height:1.9;color:var(--folio-muted)}
+/* FAQ and POLICIES: readable line length and quiet separators */
+.faq{width:min(calc(100% - 2 * var(--folio-side)),900px);margin-inline:auto}
+.faq details{border-top:1px solid var(--folio-line)}
+.faq details:last-child{border-bottom:1px solid var(--folio-line)}
+.faq summary{font-size:14px;line-height:1.8}
+.faq details>p{max-width:75ch;font-size:12px;line-height:2.25}
+.policy-content{max-width:900px}
+.policy-content>section{padding-bottom:30px;border-bottom:1px solid var(--folio-line)}
+.policy-content>section p{max-width:78ch;font-size:13px;line-height:2.35}
+.policy-content>section h2{font-size:22px;letter-spacing:-.025em}
+/* ARTICLE PAGES: consistent metadata, contents, body and related links */
+.news-article-page .news-article-toc{border:1px solid var(--folio-line);background:#fff}
+.news-article-page .news-article-body p{font-size:13px;line-height:2.35}
+.news-article-page .news-article-body h2{margin:0 0 20px;font-size:clamp(22px,3vw,30px);font-weight:500;line-height:1.55}
+.news-article-page .news-related{padding-top:30px;border-top:1px solid var(--folio-line)}
+@media(max-width:900px){
+ .project-row{grid-template-columns:34px 110px minmax(0,1fr) 90px 20px}
+ .project-row .project-purpose{display:none}
+ .about-status{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:700px){
+ .about-approach,.about-fields,.about-status{width:calc(100% - 40px);padding-block:52px}
+ .about-approach-grid,.about-fields-grid{grid-template-columns:1fr;margin-top:24px}
+ .about-approach-grid article,.about-fields-grid article{padding:20px 0;border-right:0;border-bottom:1px solid var(--folio-line)}
+ .about-approach-grid article:last-child,.about-fields-grid article:last-child{border-bottom:0}
+ .about-approach-grid h3,.about-fields-grid h3{margin:12px 0 8px}
+ .about-status-copy li{grid-template-columns:100px 1fr;gap:12px}
+ .home-intro{grid-template-columns:1fr}
+ .project-row{grid-template-columns:24px 76px minmax(0,1fr) 18px;gap:9px;min-height:112px}
+ .project-row .project-purpose,.project-row .status{display:none}
+ .project-detail-heading{padding-block:42px}
+ .project-facts .detail-line{grid-template-columns:1fr;gap:5px}
+ .contact-form{padding:20px 16px}
+ .policy-content{width:calc(100% - 40px)}
+ .policy-content>section p{font-size:12px}
+}
