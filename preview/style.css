@@ -6670,3 +6670,33 @@ body:has(.folio-muji-hero) .header nav>a.nav-contact:hover b{color:var(--folio-i
  .policy-content{width:calc(100% - 40px)}
  .policy-content>section p{font-size:12px}
 }
+
+/* POLICIES / readable long-form information architecture */
+.policy-quick{margin:30px 0 12px;padding:24px 26px;background:#f6f5f1;border:1px solid #e7e4dc}
+.policy-quick-label{margin:0 0 18px;color:#8a4d3b;font-size:9px;letter-spacing:.16em}
+.policy-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.policy-quick-grid article{min-width:0}
+.policy-quick-grid article>span{display:block;margin-bottom:10px;color:#8a4d3b;font-size:9px;letter-spacing:.1em}
+.policy-quick-grid b{display:block;font-size:13px;font-weight:600;line-height:1.7}
+.policy-quick-grid p{margin:7px 0 0;color:#68645c;font-size:11px;line-height:2}
+.policy-toc{counter-reset:policy;gap:0 42px}
+.policy-toc a{min-height:54px;transition:color .2s ease}
+.policy-toc a:hover{color:#8a4d3b}
+.policy-content>section{max-width:780px;margin:0 0 58px;padding:0 0 34px;border-bottom:1px solid #e8e5de;scroll-margin-top:100px}
+.policy-content>section h2{display:flex;align-items:baseline;gap:14px;margin:0 0 22px;padding:0 0 14px;border-bottom:1px solid #d9d6ce;font-size:clamp(19px,2.2vw,23px);font-weight:500;letter-spacing:-.025em}
+.policy-content>section h3{margin:28px 0 10px;color:#37352f;font-size:14px;font-weight:600}
+.policy-content>section p{max-width:76ch;margin:0 0 17px;color:#5f5b54;font-size:13px;line-height:2.35;letter-spacing:.01em}
+.policy-content>section ul{padding-left:1.4em;margin:10px 0 20px}
+.policy-content>section li{padding:5px 0;color:#5f5b54;font-size:12px;line-height:2.1}
+.policy-endnote{padding:28px 30px;background:#f6f5f1;border:0}
+.policy-endnote p{max-width:75ch;line-height:2.2}
+@media(max-width:700px){
+ .policy-quick{margin:24px 0 8px;padding:20px 18px}
+ .policy-quick-grid{grid-template-columns:1fr;gap:17px}
+ .policy-quick-grid article{padding-bottom:15px;border-bottom:1px solid #e3e0d8}
+ .policy-quick-grid article:last-child{padding-bottom:0;border-bottom:0}
+ .policy-content>section{margin-bottom:38px;padding-bottom:26px}
+ .policy-content>section h2{font-size:18px;gap:9px}
+ .policy-content>section p{font-size:12px;line-height:2.2}
+ .policy-endnote{padding:20px}
+}
