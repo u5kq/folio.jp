@@ -5846,3 +5846,100 @@ body:has(.folio-muji-hero) .header nav>a.nav-contact b{
   font-size:15px!important;
   line-height:1!important;
 }
+
+
+/* PROJECTS desktop list repair — restore grid layout after legacy card rules */
+@media (min-width:761px){
+  .project-section{
+    width:min(calc(100% - 2 * var(--folio-side)),var(--folio-max));
+    max-width:1320px;
+    margin-inline:auto;
+  }
+  .project-list{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:0!important;
+    width:100%;
+    border-top:1px solid var(--folio-ink);
+  }
+  .project-list>.project-row{
+    display:grid!important;
+    grid-template-columns:42px minmax(170px,220px) minmax(0,1fr) 100px 24px!important;
+    align-items:center!important;
+    gap:clamp(20px,2.6vw,38px)!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:176px!important;
+    padding:26px 14px!important;
+    border:0!important;
+    border-bottom:1px solid var(--folio-line)!important;
+    background:transparent!important;
+    box-sizing:border-box!important;
+  }
+  .project-list>.project-row:hover{
+    padding:26px 14px!important;
+    background:#f7f6f2!important;
+  }
+  .project-list>.project-row>.project-number{
+    position:static!important;
+    align-self:start!important;
+    padding:7px 0 0!important;
+    background:transparent!important;
+    font-size:10px!important;
+    color:var(--folio-muted)!important;
+  }
+  .project-list>.project-row>.project-thumb{
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:1.42!important;
+    margin:0!important;
+    overflow:hidden!important;
+    background:#eeece6!important;
+  }
+  .project-list>.project-row>.project-thumb img{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+  }
+  .project-list>.project-row>.project-name{
+    display:block!important;
+    min-width:0!important;
+    padding:0!important;
+  }
+  .project-list>.project-row>.project-name h2{
+    margin:0 0 8px!important;
+    font-size:clamp(21px,2.1vw,28px)!important;
+    line-height:1.35!important;
+  }
+  .project-list>.project-row>.project-name p{
+    max-width:68ch!important;
+    font-size:12px!important;
+    line-height:2!important;
+  }
+  .project-list>.project-row>.project-name .project-purpose{
+    display:block!important;
+    margin-top:8px!important;
+    font-size:10px!important;
+    line-height:1.9!important;
+  }
+  .project-list>.project-row>.status{
+    display:inline-flex!important;
+    position:static!important;
+    justify-self:center!important;
+    align-self:center!important;
+    min-width:76px!important;
+    width:max-content!important;
+    padding:7px 10px!important;
+    text-align:center!important;
+    white-space:nowrap!important;
+  }
+  .project-list>.project-row>.arrow{
+    position:static!important;
+    justify-self:end!important;
+    align-self:center!important;
+    font-size:19px!important;
+  }
+}
