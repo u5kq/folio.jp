@@ -4943,3 +4943,24 @@ body:has(.folio-muji-hero) .header nav>a.nav-contact{
   border:1px solid rgba(255,255,255,.68)!important;
   background:rgba(20,20,18,.12);
 }
+
+
+/* 2026-12-20 / Mega menu contrast on the homepage hero */
+body:has(.folio-muji-hero) .header .folio-mega-menu{
+  color:#24231f!important;
+  background:#fff!important;
+}
+body:has(.folio-muji-hero) .header .folio-mega-group>p{
+  color:#77736c!important;
+  border-bottom-color:#e5e2db!important;
+}
+body:has(.folio-muji-hero) .header .folio-mega-group>a{
+  color:#24231f!important;
+  text-shadow:none!important;
+}
+body:has(.folio-muji-hero) .header .folio-mega-group>a:after{
+  color:#77736c!important;
+}
+body:has(.folio-muji-hero) .header .folio-mega-group>a:hover{
+  color:#8a4d3b!important;
+}
