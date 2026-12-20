@@ -4335,3 +4335,54 @@ main{width:100%;min-width:0}
  .home-contact{display:block}
  .home-contact>a{width:100%;margin-top:22px}
 }
+
+
+/* 2026-12-20 / FOLIO hero composition inspired by editorial corporate homepages */
+body:has(.folio-muji-hero){background:#fff}
+body:has(.folio-muji-hero) .header{position:absolute;top:0;left:0;right:0;width:100%;height:94px;padding:0 3.2vw;background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,0));border:0;color:#fff;backdrop-filter:none;z-index:60}
+body:has(.folio-muji-hero) .brand{color:#fff;font-size:42px;letter-spacing:-.105em;text-shadow:0 1px 10px rgba(0,0,0,.16)}
+body:has(.folio-muji-hero) .header nav{display:flex;align-items:center;gap:clamp(18px,2.25vw,42px)}
+body:has(.folio-muji-hero) .header nav a{color:#fff;font-size:13px;font-weight:600;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+body:has(.folio-muji-hero) .header nav a[aria-current=page]{border:0}
+body:has(.folio-muji-hero) .header nav .nav-contact{border:1px solid rgba(255,255,255,.72);padding:13px 18px;border-radius:2px}
+body:has(.folio-muji-hero) .header .menu{color:#fff;border-color:rgba(255,255,255,.65)}
+.folio-muji-hero{height:min(790px,88vh);min-height:610px;position:relative;overflow:hidden;background:#777;margin:0}
+.folio-muji-visual{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.folio-muji-image{min-width:0;height:100%;overflow:hidden}
+.folio-muji-image img{display:block;width:100%;height:100%;object-fit:cover}
+.folio-muji-image--left img{object-position:48% center}
+.folio-muji-image--right img{object-position:52% center}
+.folio-muji-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 26%,transparent 70%,rgba(0,0,0,.12));pointer-events:none}
+.folio-muji-copy{position:absolute;left:50%;bottom:7.5%;transform:translateX(-50%);width:min(560px,56vw);min-height:166px;background:#fff;color:#171815;display:grid;grid-template-columns:74px 1fr;align-items:stretch;z-index:2;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.folio-muji-vertical{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:17px;font-weight:700;letter-spacing:.12em;padding:20px;border-right:1px solid #e7e5df}
+.folio-muji-copy-main{padding:23px 34px 25px}
+.folio-muji-copy-main .eyebrow{font-size:9px;letter-spacing:.18em;color:#777;margin:0 0 9px}
+.folio-muji-copy-main h1{font-size:clamp(25px,2.2vw,34px);line-height:1.45;letter-spacing:.035em;margin:0 0 9px;font-weight:600}
+.folio-muji-copy-main>p:not(.eyebrow){font-size:12px;line-height:1.9;color:#555;margin:0 0 13px}
+.folio-muji-copy-main .hero-cta{display:inline-flex;gap:28px;align-items:center;border-bottom:1px solid #333;padding:0 0 5px;font-size:11px;font-weight:600}
+.folio-muji-copy-main .hero-cta span{font-size:15px}
+.folio-muji-scroll{position:absolute;right:3.4%;bottom:7.8%;z-index:2;color:#fff;font-size:9px;letter-spacing:.2em;display:flex;align-items:center;gap:12px;writing-mode:vertical-rl}
+.folio-muji-scroll i{display:block;width:1px;height:48px;background:rgba(255,255,255,.8)}
+body:has(.folio-muji-hero) .home-intro{background:#fff}
+@media(max-width:900px){
+ body:has(.folio-muji-hero) .header{height:78px;padding:0 22px}
+ body:has(.folio-muji-hero) .header nav{gap:14px}
+ body:has(.folio-muji-hero) .header nav a{font-size:11px}
+ .folio-muji-hero{height:720px;min-height:590px}
+ .folio-muji-copy{width:min(540px,72vw);bottom:7%}
+}
+@media(max-width:640px){
+ body:has(.folio-muji-hero) .header{height:68px;padding:0 18px}
+ body:has(.folio-muji-hero) .brand{font-size:36px}
+ body:has(.folio-muji-hero) .header nav{display:none}
+ .folio-muji-hero{height: min(760px,88svh);min-height:590px}
+ .folio-muji-visual{grid-template-columns:1fr 1fr}
+ .folio-muji-image--left img{object-position:57% center}
+ .folio-muji-image--right img{object-position:42% center}
+ .folio-muji-copy{width:calc(100% - 38px);grid-template-columns:52px 1fr;bottom:8%;min-height:0}
+ .folio-muji-vertical{font-size:14px;padding:12px}
+ .folio-muji-copy-main{padding:18px 18px 20px}
+ .folio-muji-copy-main h1{font-size:25px}
+ .folio-muji-copy-main>p:not(.eyebrow){font-size:11px}
+ .folio-muji-scroll{right:15px;bottom:8%;font-size:8px}
+}
