@@ -194,7 +194,7 @@ if(form)form.addEventListener("submit",e=>{
   "返信先："+String(data.get("email")||""),
   "",
   String(data.get("message")||"")
- ].join("\\n");
+ ].join("\n");
  const mailto="mailto:"+recipient+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
  show("メールアプリを開きます。内容を確認して、メールアプリ側で送信してください。");
  window.location.href=mailto;
