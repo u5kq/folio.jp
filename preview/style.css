@@ -4918,3 +4918,28 @@ body:has(.folio-muji-hero) .header nav a.nav-contact b{color:#fff!important}
  .news-related{margin-bottom:58px}
  .news-related>a{padding:19px}
 }
+
+
+/* 2026-12-20 / Header micro-adjustments: tighter underline and compact contact action */
+.header nav>a:not(.nav-contact)::after{
+  bottom:26px;
+}
+.header nav>a.nav-contact{
+  min-height:34px;
+  padding:0 12px;
+  gap:9px;
+  border-width:1px;
+}
+.header nav>a.nav-contact b{
+  font-size:12px;
+}
+body:has(.folio-muji-hero) .header nav>a:not(.nav-contact)::after{
+  bottom:26px;
+  background:#fff!important;
+}
+body:has(.folio-muji-hero) .header nav>a.nav-contact{
+  min-height:32px;
+  padding:0 11px;
+  border:1px solid rgba(255,255,255,.68)!important;
+  background:rgba(20,20,18,.12);
+}
