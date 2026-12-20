@@ -5266,3 +5266,45 @@ body:has(.folio-muji-hero) .header .folio-mega-group>a:hover{
  .note-band{width:calc(100% - 36px);margin-bottom:55px;padding:26px 0}
  .note-band>p:last-child{font-size:11px}
 }
+
+
+/* FINAL QA PASS — layout resilience, accessibility and responsive containment */
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100%;overflow-x:clip;scroll-padding-top:92px}
+body{max-width:100%;overflow-x:clip}
+img,svg,video,canvas{max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;max-width:100%}
+main,header,footer,section,article,nav,aside{min-width:0}
+p,h1,h2,h3,h4,li,a,button{overflow-wrap:anywhere}
+a,button,input,select,textarea{ -webkit-tap-highlight-color:transparent}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+ outline:2px solid #8a4d3b!important;outline-offset:3px!important;
+}
+[hidden]{display:none!important}
+.project-row,.news-item,.about-service-grid article,.principle-strip article,
+.home-grid,.feature-grid,.viewpoint-grid,.focus-grid{min-width:0}
+.project-row img,.news-thumb img,.feature-card img,.viewpoint-card img,
+.focus-card img,.about-visual img{display:block;width:100%;height:100%;object-fit:cover}
+.news-thumb,.project-thumb{display:block;overflow:hidden}
+.news-thumb img,.project-thumb img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.news-item:hover .news-thumb img,.project-row:hover .project-thumb img{transform:scale(1.025)}
+@media(max-width:760px){
+ html{scroll-padding-top:76px}
+ .header{max-width:100%}
+ .header nav{max-width:100%}
+ .header nav a{min-width:0}
+ .folio-mega-menu{max-width:100%;overflow-y:auto}
+ .page-intro,.section,.home-contact,.project-status-note{min-width:0}
+ .project-row,.news-item{max-width:100%}
+}
+@media(max-width:420px){
+ .header{padding-inline:18px}
+ .brand-name{font-size:27px}
+ .page-intro h1{font-size:clamp(34px,11vw,48px)}
+ .project-row{gap:8px}
+ .news-item{gap:7px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
