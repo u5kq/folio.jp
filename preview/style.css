@@ -6482,3 +6482,81 @@ main.news-article-page{
   .news-article-page .news-article-footer{width:calc(100% - 42px)}
   .news-article-page .news-related{width:calc(100% - 40px);margin-bottom:54px}
 }
+
+
+/* 2026-12-20 / SITEWIDE CONTACT FRAME CONSISTENCY */
+.header nav>a.nav-contact{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  box-sizing:border-box;
+  min-width:132px;
+  min-height:42px;
+  height:42px;
+  margin:0 0 0 8px;
+  padding:0 14px;
+  border:1px solid var(--folio-ink);
+  border-radius:0;
+  background:transparent;
+  color:var(--folio-ink);
+  font-size:11px;
+  font-weight:500;
+  line-height:1;
+  white-space:nowrap;
+}
+.header nav>a.nav-contact b{
+  display:inline-block;
+  font-size:12px;
+  font-weight:400;
+  line-height:1;
+}
+.header nav>a.nav-contact:hover{
+  background:var(--folio-ink);
+  color:#fff;
+  opacity:1;
+}
+body:has(.folio-muji-hero) .header nav>a.nav-contact{
+  border-color:rgba(255,255,255,.82)!important;
+  background:rgba(20,20,18,.14)!important;
+  color:#fff!important;
+}
+body:has(.folio-muji-hero) .header nav>a.nav-contact:hover{
+  background:#fff!important;
+  color:var(--folio-ink)!important;
+}
+body:has(.folio-muji-hero) .header nav>a.nav-contact:hover b{color:var(--folio-ink)!important}
+.home-contact>a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  box-sizing:border-box;
+  min-width:190px;
+  min-height:46px;
+  padding:0 18px;
+  border:1px solid var(--folio-ink);
+  border-radius:0;
+  background:var(--folio-ink);
+  color:#fff;
+  font-size:11px;
+  line-height:1;
+  text-decoration:none;
+  transition:background .2s ease,color .2s ease;
+}
+.home-contact>a:hover{
+  background:#fff;
+  color:var(--folio-ink);
+}
+@media(max-width:700px){
+  .header nav>a.nav-contact{
+    width:100%;
+    min-width:0;
+    min-height:46px;
+    height:46px;
+    margin:8px 0 0;
+    padding-inline:14px;
+    justify-content:space-between;
+  }
+  .home-contact>a{width:100%;min-width:0}
+}
