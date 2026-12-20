@@ -175,7 +175,30 @@ if(list){
  document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();search.focus()}if(e.key==="Escape"&&document.activeElement===search){search.value="";apply();search.blur()}});
  rows.forEach(row=>{const btn=document.createElement("button");btn.type="button";btn.className="project-share";btn.textContent="リンクをコピー ↗";btn.addEventListener("click",async()=>{try{await copyText(location.href.split("#")[0]+"#"+row.id);btn.textContent="コピーしました ✓"}catch{btn.textContent="コピーできませんでした"}setTimeout(()=>btn.textContent="リンクをコピー ↗",1600)});row.children[1]?.append(btn)});apply();
 }
-const form=document.querySelector("#contact-form");if(form)form.addEventListener("submit",e=>{e.preventDefault();const error=document.querySelector("#form-error");if(error){error.hidden=false;error.textContent="現在、送信先が未設定のため送信できません。公開前に安全な送信先設定が必要です。"}});
+const form=document.querySelector("#contact-form");
+if(form)form.addEventListener("submit",e=>{
+ e.preventDefault();
+ const status=document.querySelector("#form-error");
+ const show=(message)=>{if(status){status.hidden=false;status.textContent=message}};
+ if(!form.reportValidity())return;
+ const data=new FormData(form);
+ const recipient="";
+ if(!recipient){
+  show("送信先メールアドレスがまだ設定されていないため、送信を受け付けていません。入力内容は送信・保存されていません。");
+  return;
+ }
+ const subject="[folio. お問い合わせ] "+String(data.get("subject")||"");
+ const body=[
+  "お問い合わせ種別："+String(data.get("category")||""),
+  "お名前："+String(data.get("name")||"未入力"),
+  "返信先："+String(data.get("email")||""),
+  "",
+  String(data.get("message")||"")
+ ].join("\\n");
+ const mailto="mailto:"+recipient+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+ show("メールアプリを開きます。内容を確認して、メールアプリ側で送信してください。");
+ window.location.href=mailto;
+});
 
 const projectData={calendar:{name:"folio. Calendar",category:"PRODUCTIVITY / WEB APP",status:"NEW PROJECT / IN DEVELOPMENT",summary:"予定や日付をひとつの画面で整理し、毎日のスケジュールを見通しやすくするWebカレンダー。",overview:"folio. Calendarは、folio.のプロダクト群に加わるカレンダーアプリです。まずはWebブラウザで単体利用できる standalone 版として、日々の予定を分かりやすく管理できる体験を目指します。",problem:"予定を確認・整理する場所が分散すると、日々のスケジュールを把握しにくくなります。folio. Calendarでは、必要な情報を見やすくまとめ、迷わず操作できるカレンダーを目指します。",features:[["カレンダー表示","日付と予定をひと目で確認できる基本画面を設計する","開発対象"],["予定の登録・編集","予定を追加し、内容を変更・削除できる操作を整える","開発対象"],["表示の切り替え","日・週・月など、予定を確認しやすい表示方法を検討する","仕様設計"],["Web単体で利用","外部サービスに依存せず、Webアプリとして利用できる構成","v1.0.0 方針"],["外部カレンダー連携","外部カレンダーとの同期・連携を将来の拡張候補として整理する","LATER"]],flow:["カレンダーを開く","日付を選ぶ","予定を登録・確認","必要に応じて内容を編集","日々の予定を見直す"],purpose:"予定をシンプルに整理し、毎日の時間を見通しやすくすること。",scope:"開発開始時点のプロジェクトです。形態はstandalone、対応端末はWeb、外部カレンダー連携はlaterとして進めます。v1.0.0ではまず基本的なカレンダー体験の完成を目指します。",note:"NEW PROJECT / IN DEVELOPMENT。現時点では開発方針を確定した段階であり、各機能の実装状況は開発の進捗に合わせて更新します。",privacy:"個人の予定や登録内容を紹介ページに掲載しません。データの保存方法やプライバシー設計は、実装時に明確化します."},
 studyplan:{name:"StudyPlan AI",category:"EDUCATION / PRODUCTIVITY",status:"IN DEVELOPMENT",summary:"学習タスク・予定・進み具合をひとつにつなぎ、今日やることを見通しやすくする学習計画ツール。",overview:"やることが複数あるとき、締切・必要時間・固定予定を別々に管理する負担を減らすためのプロジェクトです。学習タスクを整理し、実行できる計画へつなげる体験を目指しています。",problem:"課題や復習予定が散らばると、何から始めるか決めるだけで時間がかかります。StudyPlan AIでは、タスクと予定を同じ場所で見渡せる設計を考えています。",features:[["タスク登録","タイトル・教科・必要時間・期限などを記録する機能","試作で確認"],["優先順位","タスクの重要度を整理し、取り組む順番を考えやすくする","試作・改善中"],["固定予定","塾や習い事など、動かせない予定を計画条件として扱う","設計・試作"],["自動割り当て・再調整","空き時間や締切に合わせて学習計画を組み直す","開発構想"],["記録・振り返り","予定と実績を比べ、次の計画に活かす","今後の構想"],["バックアップ・印刷","データの保存・復元や、見やすい学習計画の出力","改善構想"]],flow:["タスクを登録","固定予定・計画条件を整理","優先順位を確認","計画を見ながら学習","記録を次の計画へ"],purpose:"学習に必要な情報を一か所にまとめ、計画づくりと実行の負担を減らすこと。",scope:"現在はタスク管理を中心とした試作を進めています。自動割り当て・分析などは、実装済みと混同しないよう開発構想として掲載しています。",note:"アプリの試作・設計段階です。紹介ページの機能ラベルは、実装状況と今後の構想を区別しています。",privacy:"この紹介ページに、実際の学習記録・学校名・個人の予定などは掲載していません。"},
