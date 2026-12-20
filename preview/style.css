@@ -2564,7 +2564,7 @@ body{background:#fff;color:#242321}
 .contact-field input,.contact-field select,.contact-field textarea{
  width:100%;min-width:0;min-height:48px;padding:12px 13px;
  border:1px solid #d8d7d1;border-radius:0;background:#fff;color:#242321;
- font:13px/1.7 inherit;transition:border-color .2s,box-shadow .2s;
+ font-family:inherit;font-size:13px;line-height:1.7;transition:border-color .2s,box-shadow .2s;
 }
 .contact-field textarea{min-height:190px;resize:vertical}
 .contact-field input:focus,.contact-field select:focus,.contact-field textarea:focus{
