@@ -87,3 +87,60 @@ const sync=()=>{header.classList.toggle('is-scrolled',window.scrollY>24);ticking
 window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(sync);ticking=true}},{passive:true});
 sync();
 })();
+
+
+/* folio. site-wide quick search, inspired by clear corporate-site navigation */
+(()=>{'use strict';
+if(document.getElementById('folio-search'))return;
+const entries=[
+ {title:'トップページ',desc:'folio. — アイデアを、使われる価値へ。',url:'index.html',keys:'home top ホーム'},
+ {title:'プロジェクト一覧',desc:'公開中・開発中・企画中のプロジェクト',url:'projects.html',keys:'projects プロダクト 制作'},
+ {title:'folio.について',desc:'理念・取り組むこと・制作プロセス',url:'about.html',keys:'about 理念 方針'},
+ {title:'お知らせ',desc:'サイトやプロジェクトの更新情報',url:'news.html',keys:'news journal 更新'},
+ {title:'お問い合わせ',desc:'ご質問・ご意見について',url:'contact.html',keys:'contact 問い合わせ'},
+ {title:'よくある質問',desc:'folio.に関するFAQ',url:'faq.html',keys:'faq 質問'},
+ {title:'ご利用にあたって',desc:'ポリシー・個人情報・外部サービス',url:'policies.html',keys:'policy privacy 個人情報'},
+ {title:'folio.exam',desc:'学びと受験に向けた情報整理',url:'project.html?item=0',keys:'学習 受験 exam'},
+ {title:'folio.calendar',desc:'予定とスケジュールを整理する',url:'project.html?item=1',keys:'カレンダー 予定 calendar'},
+ {title:'FORMA.',desc:'教材と学習コンテンツの構想',url:'project.html?item=2',keys:'教育 教材 learning'},
+ {title:'folio.STUDIO',desc:'デジタル制作・表現のプロジェクト',url:'project.html?item=3',keys:'studio 制作'},
+ {title:'F.music labo',desc:'音楽教育に関する構想',url:'project.html?item=4',keys:'音楽 music'},
+ {title:'Social Quiz',desc:'画像を活用したクイズ学習',url:'project.html?item=5',keys:'クイズ quiz 社会'},
+ {title:'9科テスト対策',desc:'5教科と実技4教科の学習サポート',url:'project.html?item=6',keys:'9教科 テスト'},
+ {title:'DAYLINE',desc:'時刻を見やすく表示するツール',url:'project.html?item=7',keys:'時計 time'},
+ {title:'SEAT LABO',desc:'座席・配置を扱うツール',url:'project.html?item=8',keys:'座席 配置'},
+ {title:'QR PAY',desc:'QRコードを使った体験設計',url:'project.html?item=9',keys:'QR 決済'},
+ {title:'HOME RECEPTION',desc:'受付体験をシンプルにする',url:'project.html?item=10',keys:'受付 reception'}
+];
+const overlay=document.createElement('div');overlay.id='folio-search';overlay.className='folio-search';overlay.hidden=true;
+overlay.innerHTML='<div class="folio-search-backdrop" data-search-close></div><section class="folio-search-panel" role="dialog" aria-modal="true" aria-labelledby="folio-search-title"><div class="folio-search-head"><div><p>FOLIO. / SEARCH</p><h2 id="folio-search-title">サイト内検索</h2></div><button type="button" class="folio-search-close" data-search-close aria-label="検索を閉じる">×</button></div><label class="folio-search-field"><span aria-hidden="true">⌕</span><input id="folio-search-input" type="search" placeholder="キーワードで探す" autocomplete="off"><kbd>ESC</kbd></label><p class="folio-search-hint">ページ・プロジェクト名・内容から検索できます。</p><div class="folio-search-results" id="folio-search-results" role="listbox" aria-label="検索結果"></div><div class="folio-search-foot"><span>ページを選択して移動</span><span>ESC CLOSE</span></div></section>';
+document.body.appendChild(overlay);
+const input=overlay.querySelector('#folio-search-input'),results=overlay.querySelector('#folio-search-results'),closeButtons=overlay.querySelectorAll('[data-search-close]');
+let returnFocus=null;
+function render(query=''){
+ const q=query.trim().toLocaleLowerCase('ja');
+ const found=entries.filter(x=>(x.title+' '+x.desc+' '+x.keys).toLocaleLowerCase('ja').includes(q)).slice(0,9);
+ results.replaceChildren();
+ if(!found.length){const empty=document.createElement('p');empty.className='folio-search-empty';empty.textContent='該当するページが見つかりませんでした。';results.appendChild(empty);return}
+ found.forEach((item,i)=>{const a=document.createElement('a');a.className='folio-search-result';a.href=item.url;a.setAttribute('role','option');const copy=document.createElement('span');const title=document.createElement('strong');title.textContent=item.title;const desc=document.createElement('small');desc.textContent=item.desc;copy.append(title,desc);const arrow=document.createElement('b');arrow.textContent='↗';a.append(copy,arrow);a.addEventListener('mouseenter',()=>{results.querySelectorAll('.is-current').forEach(n=>n.classList.remove('is-current'));a.classList.add('is-current')});results.appendChild(a);if(i===0)a.classList.add('is-current')});
+}
+function open(){returnFocus=document.activeElement;overlay.hidden=false;document.body.classList.add('search-open');render(input.value);window.setTimeout(()=>input.focus(),20)}
+function close(){if(overlay.hidden)return;overlay.hidden=true;document.body.classList.remove('search-open');if(returnFocus&&returnFocus.focus)returnFocus.focus()}
+document.querySelectorAll('a,button').forEach(el=>{if(el.id==='menu'||el.classList.contains('nav-contact'))return});
+closeButtons.forEach(b=>b.addEventListener('click',close));
+input.addEventListener('input',()=>render(input.value));
+overlay.addEventListener('click',e=>{if(e.target===overlay.querySelector('.folio-search-backdrop'))close()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!overlay.hidden){close();return}
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();overlay.hidden?open():close();return}
+ if(e.key==='/'&&!overlay.hidden===false&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){e.preventDefault();open()}
+ if(!overlay.hidden&&e.key==='ArrowDown'){e.preventDefault();const list=[...results.querySelectorAll('a')];if(!list.length)return;const i=list.indexOf(document.activeElement);list[(i+1+list.length)%list.length].focus()}
+ if(!overlay.hidden&&e.key==='ArrowUp'){e.preventDefault();const list=[...results.querySelectorAll('a')];if(!list.length)return;const i=list.indexOf(document.activeElement);list[(i-1+list.length)%list.length].focus()}
+});
+const nav=document.querySelector('#nav');
+const trigger=document.createElement('button');trigger.type='button';trigger.className='nav-search';trigger.setAttribute('aria-label','サイト内検索');trigger.innerHTML='<span aria-hidden="true">⌕</span><span>検索</span>';trigger.addEventListener('click',open);if(nav)nav.appendChild(trigger);
+const top=document.createElement('button');top.type='button';top.className='folio-backtop';top.textContent='↑';top.setAttribute('aria-label','ページの先頭へ');document.body.appendChild(top);
+let raf=false;function scrollState(){top.classList.toggle('is-visible',window.scrollY>520);const header=document.querySelector('.header');if(header)header.classList.toggle('is-scrolled',window.scrollY>24);raf=false}
+window.addEventListener('scroll',()=>{if(!raf){requestAnimationFrame(scrollState);raf=true}},{passive:true});scrollState();
+top.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+})();
