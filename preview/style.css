@@ -1584,3 +1584,133 @@ body.search-open{overflow:hidden}
 .viewpoint-card:nth-child(3).will-reveal,.viewpoint-card:nth-child(5).will-reveal{transition-delay:.16s}
 @media(max-width:800px){.folio-viewpoints{padding-block:76px}.viewpoint-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.viewpoint-card,.viewpoint-card--wide{grid-column:span 1}.viewpoint-card--wide{grid-column:1/-1}.viewpoint-card--wide .viewpoint-image{aspect-ratio:1.55}}
 @media(max-width:520px){.viewpoint-grid{grid-template-columns:1fr;gap:28px}.viewpoint-card,.viewpoint-card--wide{grid-column:1}.viewpoint-image,.viewpoint-card--wide .viewpoint-image{aspect-ratio:1.45}.viewpoint-copy{padding-top:14px}}
+
+
+/* FOLIO. GLOBAL REFINEMENT — consistent rhythm, readable layouts and guide workspace */
+:root{
+ --folio-content:1320px;
+ --folio-gutter:clamp(22px,5.2vw,84px);
+ --folio-section-gap:clamp(76px,9vw,132px);
+ --folio-ease:cubic-bezier(.22,.68,0,1);
+}
+html{scroll-padding-top:96px}
+body{overflow-x:clip}
+main{width:100%;margin-inline:auto}
+main>section:not(.hero-photo):not(.home-fields):not(.home-editorial):not(.contact-band):not(.folio-viewpoints){
+ box-sizing:border-box;
+}
+.page-intro{width:min(100%,var(--folio-content));padding:clamp(62px,7.5vw,104px) var(--folio-gutter) clamp(42px,5vw,70px)}
+.page-intro h1{max-width:1050px}
+.page-intro>p:last-child{max-width:680px}
+.section{width:min(100%,var(--folio-content));padding:var(--folio-section-gap) var(--folio-gutter)}
+.section-head{gap:30px}
+.section-head>div{min-width:0}
+.section-head h2{line-height:1.35}
+.home-projects,.home-intro,.home-news,.home-editorial,.home-focus,.home-fields,.contact-layout,.about-manifesto,.process-section,.news-list-full,.project-section,.project-detail-expanded,.faq,.policy-content{
+ box-sizing:border-box;
+}
+.home-projects,.home-intro,.home-news,.home-focus,.home-fields,.home-editorial,.contact-layout,.about-manifesto,.process-section,.news-list-full,.project-section,.project-detail-expanded,.faq,.policy-content{
+ scroll-margin-top:100px;
+}
+.feature-grid,.focus-grid,.about-service-grid,.principle-strip,.projects-grid,.news-list-full,.project-list{
+ align-items:stretch;
+}
+.feature-card,.focus-card,.about-service-grid article,.principle-strip article,.project-row,.news-item{
+ min-width:0;
+}
+img{max-width:100%}
+a,button{ -webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{
+ outline:2px solid var(--accent);outline-offset:4px;
+}
+.header{transition:height .35s var(--folio-ease),background .35s ease,box-shadow .35s ease}
+.header.is-scrolled{box-shadow:0 5px 24px rgba(30,29,25,.055)}
+nav>a{transition:color .25s ease,opacity .25s ease}
+nav>a:not(.nav-contact)::after{transition:transform .3s var(--folio-ease)}
+.footer{margin-top:0}
+.footer a{transition:opacity .25s ease,color .25s ease}
+.footer a:hover{opacity:.62}
+.project-detail-hero{overflow:hidden}
+.project-detail-hero.has-project-photo{transition:height .5s var(--folio-ease)}
+.project-detail-heading,.project-detail-expanded,.project-detail-note{box-sizing:border-box}
+.project-detail-expanded{gap:clamp(28px,5vw,72px)}
+.project-detail-heading h1{overflow-wrap:anywhere}
+.folio-viewpoints{box-sizing:border-box}
+.viewpoint-grid{align-items:start}
+.viewpoint-card{min-width:0}
+.viewpoint-image img{will-change:transform}
+.contact-notice,.contact-layout>div{min-width:0}
+.policy-content,.faq{line-height:2}
+.policy-content h2,.faq summary{line-height:1.6}
+.news-item{grid-template-columns:minmax(90px,140px) minmax(0,1fr) auto;gap:clamp(12px,2.5vw,28px)}
+/* Chatbot: larger reading canvas and multi-line composer */
+.folio-guide-launch{right:clamp(18px,3vw,34px);bottom:clamp(18px,3vw,30px);min-height:52px;padding:13px 20px;z-index:190}
+.folio-guide-panel{
+ right:clamp(18px,3vw,34px);
+ bottom:clamp(82px,10vh,104px);
+ width:min(510px,calc(100vw - 36px));
+ height:min( min(760px,78svh),calc(100svh - 112px));
+ min-height:420px;
+ grid-template-rows:auto minmax(0,1fr) auto;
+ border:1px solid #dedbd2!important;
+ border-radius:3px!important;
+ box-shadow:0 24px 80px rgba(25,24,20,.2);
+}
+.guide-head{padding:19px 22px;min-height:76px}
+.guide-head strong{font-size:15px;letter-spacing:.015em}
+.guide-head small{font-size:10px}
+.guide-head-actions{display:flex;align-items:center;gap:12px}
+.guide-clear{border:0;background:transparent;color:#77736b;font:inherit;font-size:10px;cursor:pointer;padding:8px 4px}
+.guide-clear:hover{color:var(--accent)}
+.guide-close{width:36px;height:36px;border:1px solid #e3e0d8;border-radius:50%;transition:background .2s ease,transform .2s ease}
+.guide-close:hover{background:#ebe9e2;transform:rotate(90deg)}
+.guide-messages{padding:24px clamp(17px,3vw,28px);gap:16px;overscroll-behavior:contain;scrollbar-gutter:stable}
+.guide-message{max-width:min(94%,430px);font-size:13px;line-height:2;padding:14px 17px;border-radius:2px;overflow-wrap:anywhere}
+.guide-message.bot{background:#f2f1ec}
+.guide-message.user{background:#292925}
+.guide-compose-area{background:#fff;border-top:1px solid #e5e2da}
+.guide-chips{padding:14px 18px 8px;gap:7px}
+.guide-chip{font-size:10px;padding:8px 11px;border-radius:2px;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.guide-chip:hover{background:#f5f3ed}
+.guide-disclaimer{padding:3px 20px 9px;font-size:9px;line-height:1.7}
+.guide-compose{align-items:flex-end;padding:12px 16px 16px;gap:10px}
+.guide-compose textarea{
+ flex:1;min-width:0;min-height:48px;max-height:150px;resize:vertical;
+ border:1px solid #d8d5cc;background:#fff;padding:13px 14px;
+ color:#292925;font:13px/1.8 "Noto Sans JP",sans-serif;outline:none;
+ transition:border-color .2s ease,box-shadow .2s ease;
+}
+.guide-compose textarea:focus{border-color:#8a3d32;box-shadow:0 0 0 3px rgba(138,61,50,.08)}
+.guide-compose textarea::placeholder{color:#969188}
+.guide-compose button{min-height:48px;min-width:82px;padding:0 15px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.guide-compose button span{font-size:16px}
+@media(max-width:800px){
+ :root{--folio-gutter:22px;--folio-section-gap:76px}
+ .page-intro{padding:58px var(--folio-gutter) 40px}
+ .section-head{align-items:flex-start;flex-direction:column;gap:14px}
+ .section-head .text-link{margin-top:8px}
+ .news-item{grid-template-columns:90px minmax(0,1fr);gap:10px 18px}
+ .news-item>*:last-child{grid-column:2}
+ .folio-guide-launch{right:16px;bottom:16px}
+ .folio-guide-panel{right:14px;bottom:78px;width:calc(100vw - 28px);height:min(78svh,720px);min-height:390px}
+}
+@media(max-width:520px){
+ .page-intro h1{font-size:clamp(38px,11vw,52px);line-height:1.08}
+ .section{padding:70px var(--folio-gutter)}
+ .section-head h2{font-size:clamp(26px,7vw,34px)}
+ .news-item{grid-template-columns:1fr;gap:8px}
+ .news-item>*:last-child{grid-column:1}
+ .folio-guide-panel{right:8px;bottom:72px;width:calc(100vw - 16px);height:min(76svh,680px);min-height:360px}
+ .guide-head{padding:14px 15px;min-height:66px}
+ .guide-messages{padding:17px 13px}
+ .guide-message{font-size:12px;max-width:96%}
+ .guide-chips{padding:10px 12px 6px}
+ .guide-disclaimer{padding-inline:13px}
+ .guide-compose{padding:10px 11px 12px;gap:7px}
+ .guide-compose textarea{font-size:12px;min-height:46px;padding:10px}
+ .guide-compose button{min-width:66px;padding-inline:10px}
+ .guide-clear{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .header,.nav-search,.folio-guide-panel,.guide-close,.guide-chip,.guide-compose textarea,.footer a{transition:none!important}
+}
