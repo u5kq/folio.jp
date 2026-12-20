@@ -73,7 +73,7 @@ if(header&&nav){
   "index.html":"home","projects.html":"projects","project.html":"projects",
   "play.html":"play","brand.html":"brand","business.html":"brand",
   "news.html":"news","about.html":"about","contact.html":"contact",
-  "faq.html":"about","privacy.html":"about","policies.html":"about",
+  "faq.html":"about","privacy.html":"about","policy.html":"about","policies.html":"about",
   "gallery.html":"projects","lab.html":"projects","history.html":"about",
   "status.html":"about","technology.html":"about","terminal.html":"about",
   "timeline.html":"about","philosophy.html":"brand","partnership.html":"contact",
@@ -219,7 +219,7 @@ if(detailRoot){
  const id=new URLSearchParams(location.search).get("id"),d=projectData[id];
  if(!d){detailRoot.innerHTML='<div class="eyebrow"><i></i> PROJECT NOT FOUND</div><h1 class="page-title">Project not found.</h1><p class="lead">指定されたプロジェクトが見つかりませんでした。</p><a class="text-link" href="projects.html">← プロジェクト一覧へ戻る</a>'}
  else{
- document.title=d.name+" — folio";
+ document.title=d.name+" | folio.";
  const esc=value=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const subjects=d.subjects?'<div class="detail-subjects">'+d.subjects.map(x=>'<span>'+esc(x)+'</span>').join("")+'</div>':"";
  const policyAnchor=({calendar:"calendar",studyplan:"studyplan",myai:"myai",socialquiz:"socialquiz",qrpay:"qrpay",seatlabo:"seatlabo",reception:"reception","nine-subjects":"nine-subjects"})[id]||"privacy";
