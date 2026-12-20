@@ -100,6 +100,8 @@ const entries=[
  {title:'プロジェクト一覧',desc:'公開中・開発中・企画中のプロジェクト',url:'projects.html',keys:'projects プロダクト 制作'},
  {title:'folio.について',desc:'理念・取り組むこと・制作プロセス',url:'about.html',keys:'about 理念 方針'},
  {title:'お知らせ',desc:'サイトやプロジェクトの更新情報',url:'news.html',keys:'news journal 更新'},
+ {title:'ウェブサイトのリニューアル',desc:'folio.のサイト構成とデザインの見直し',url:'news-20261220-website.html',keys:'website renewal デザイン'},
+ {title:'プロジェクト情報の整理',desc:'公開状況と進捗の紹介内容を整理',url:'news-20261220-projects.html',keys:'projects status 進捗'},
  {title:'お問い合わせ',desc:'ご質問・ご意見について',url:'contact.html',keys:'contact 問い合わせ'},
  {title:'よくある質問',desc:'folio.に関するFAQ',url:'faq.html',keys:'faq 質問'},
  {title:'ご利用にあたって',desc:'ポリシー・個人情報・外部サービス',url:'policies.html',keys:'policy privacy 個人情報'},
