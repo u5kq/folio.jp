@@ -55,9 +55,12 @@ const link=document.getElementById('project-link');if(link){link.replaceChildren
 document.title='プロジェクト | folio.';
 }
 const launch=document.createElement('button');launch.type='button';launch.className='folio-guide-launch';launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-expanded','false');launch.innerHTML='<span class="guide-mark">f.</span><span>サイト案内</span>';document.body.appendChild(launch);
-const panel=document.createElement('section');panel.className='folio-guide-panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','false');panel.setAttribute('aria-label','folio. サイト案内');panel.innerHTML='<div class="guide-head"><div><strong>folio. GUIDE</strong><small>サイト案内 / いつでも質問できます</small></div><button class="guide-close" type="button" aria-label="閉じる">×</button></div><div class="guide-messages" aria-live="polite"><div class="guide-message bot">こんにちは。folio.のサイト案内です。プロジェクトや掲載内容についてご案内します。どんなことを知りたいですか？</div></div><div><div class="guide-chips"><button class="guide-chip" type="button">folio.について</button><button class="guide-chip" type="button">プロジェクト一覧</button><button class="guide-chip" type="button">公開状況について</button><button class="guide-chip" type="button">問い合わせ先</button></div><div class="guide-disclaimer">この案内はサイト内の情報をもとに回答する簡易ガイドです。入力内容は送信されません。</div><form class="guide-compose"><input type="text" maxlength="180" placeholder="質問を入力してください" aria-label="質問"><button type="submit">送信</button></form></div>';
+const panel=document.createElement('section');panel.className='folio-guide-panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','false');panel.setAttribute('aria-label','folio. サイト案内');panel.innerHTML='<div class="guide-head"><div><strong>folio. GUIDE</strong><small>サイト案内 / 気になることをお聞きください</small></div><div class="guide-head-actions"><button class="guide-clear" type="button">会話をクリア</button><button class="guide-close" type="button" aria-label="閉じる">×</button></div></div><div class="guide-messages" aria-live="polite" aria-relevant="additions text"><div class="guide-message bot">こんにちは。folio.のサイト案内です。プロジェクトや掲載内容についてご案内します。どんなことを知りたいですか？</div></div><div class="guide-compose-area"><div class="guide-chips"><button class="guide-chip" type="button">folio.について</button><button class="guide-chip" type="button">プロジェクト一覧</button><button class="guide-chip" type="button">公開状況について</button><button class="guide-chip" type="button">お問い合わせ</button><button class="guide-chip" type="button">写真・著作権</button></div><div class="guide-disclaimer">簡易サイト案内です。入力内容は外部へ送信されません。</div><form class="guide-compose"><textarea rows="2" maxlength="800" placeholder="質問を入力してください（Enterで送信 / Shift + Enterで改行）" aria-label="質問を入力" required></textarea><button type="submit" aria-label="質問を送信">送信 <span>↗</span></button></form></div>';
 document.body.appendChild(panel);
-const messages=panel.querySelector('.guide-messages'),form=panel.querySelector('form'),input=panel.querySelector('input');
+const messages=panel.querySelector('.guide-messages'),form=panel.querySelector('form'),input=panel.querySelector('textarea');
+panel.querySelector('.guide-clear').addEventListener('click',()=>{messages.replaceChildren();addMessage('会話をクリアしました。新しい質問をどうぞ。','bot');input.focus()});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,150)+'px'});
 const open=()=>{panel.classList.add('is-open');launch.setAttribute('aria-expanded','true');input.focus()};
 const close=()=>{panel.classList.remove('is-open');launch.setAttribute('aria-expanded','false');launch.focus()};
 launch.addEventListener('click',()=>panel.classList.contains('is-open')?close():open());panel.querySelector('.guide-close').addEventListener('click',close);
@@ -75,7 +78,7 @@ if(/写真|画像|ライセンス/.test(s))return 'サイト内の一部写真�
 return 'その質問については、現在のサイト案内に十分な情報がありません。「folio.について」「プロジェクト」「公開状況」「お問い合わせ」などについて質問してみてください。';
 };
 const send=q=>{const clean=(q||'').trim();if(!clean)return;addMessage(clean,'user');input.value='';window.setTimeout(()=>addMessage(answer(clean),'bot'),120)};
-form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});panel.querySelectorAll('.guide-chip').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
+form.addEventListener('submit',e=>{e.preventDefault();send(input.value);input.style.height='auto'});panel.querySelectorAll('.guide-chip').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
 })();
 
 /* folio. header state + calm scroll behavior */
