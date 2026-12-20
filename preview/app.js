@@ -146,3 +146,24 @@ let raf=false;function scrollState(){top.classList.toggle('is-visible',window.sc
 window.addEventListener('scroll',()=>{if(!raf){requestAnimationFrame(scrollState);raf=true}},{passive:true});scrollState();
 top.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 })();
+
+/* folio. news index: keyword, category and order controls */
+(()=>{'use strict';
+const root=document.getElementById('news-results');if(!root)return;
+const cards=[...root.querySelectorAll('[data-news-card]')],search=document.getElementById('news-search'),category=document.getElementById('news-category'),sort=document.getElementById('news-sort'),count=document.getElementById('news-count'),total=document.getElementById('news-total'),empty=document.getElementById('news-empty');
+let active='all';
+function apply(){
+ const q=(search?.value||'').trim().toLocaleLowerCase('ja'),cat=category?.value||'all';
+ const visible=cards.filter(card=>(active==='all'||card.dataset.category===active)&&(cat==='all'||card.dataset.category===cat)&&(!q||(card.dataset.search+' '+card.textContent).toLocaleLowerCase('ja').includes(q)));
+ const ordered=[...visible].sort((a,b)=>sort?.value==='old'?a.dataset.date.localeCompare(b.dataset.date):b.dataset.date.localeCompare(a.dataset.date));
+ cards.forEach(card=>{card.hidden=true});
+ ordered.forEach(card=>{card.hidden=false;root.appendChild(card)});
+ if(count)count.textContent=visible.length+' ARTICLES';
+ if(total)total.textContent=String(visible.length).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+ if(empty)empty.hidden=visible.length!==0;
+}
+search?.addEventListener('input',apply);category?.addEventListener('change',()=>{active='all';document.querySelectorAll('[data-news-filter]').forEach(b=>{const on=b.dataset.newsFilter==='all';b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on))});apply()});sort?.addEventListener('change',apply);
+document.querySelectorAll('[data-news-filter]').forEach(button=>button.addEventListener('click',()=>{active=button.dataset.newsFilter;document.querySelectorAll('[data-news-filter]').forEach(b=>{const on=b===button;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on))});if(category)category.value='all';apply()}));
+document.getElementById('news-reset')?.addEventListener('click',()=>{if(search)search.value='';if(category)category.value='all';if(sort)sort.value='new';active='all';document.querySelectorAll('[data-news-filter]').forEach(b=>{const on=b.dataset.newsFilter==='all';b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on))});apply()});
+apply();
+})();
