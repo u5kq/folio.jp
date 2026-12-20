@@ -5576,3 +5576,22 @@ body:has(.folio-muji-hero) .header .brand-name{
  .news-article-body h2{font-size:21px}
  .news-article-body p:not(.news-body-index),.news-article-body li{font-size:12px;line-height:2.15}
 }
+
+
+/* HOME header — align Contact frame with Search control */
+body:has(.folio-muji-hero) .header nav .nav-contact{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:40px;
+  padding:10px 13px;
+  border:1px solid var(--folio-line);
+  border-radius:0;
+  box-sizing:border-box;
+  line-height:1.2;
+}
+body:has(.folio-muji-hero) .header nav .nav-contact b{
+  font-size:15px;
+  line-height:1;
+}
