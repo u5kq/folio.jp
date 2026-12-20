@@ -77,3 +77,13 @@ return 'その質問については、現在のサイト案内に十分な情報
 const send=q=>{const clean=(q||'').trim();if(!clean)return;addMessage(clean,'user');input.value='';window.setTimeout(()=>addMessage(answer(clean),'bot'),120)};
 form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});panel.querySelectorAll('.guide-chip').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
 })();
+
+/* folio. header state + calm scroll behavior */
+(()=>{'use strict';
+const header=document.querySelector('.header');
+if(!header)return;
+let ticking=false;
+const sync=()=>{header.classList.toggle('is-scrolled',window.scrollY>24);ticking=false};
+window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(sync);ticking=true}},{passive:true});
+sync();
+})();
