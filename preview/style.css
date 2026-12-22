@@ -6833,3 +6833,30 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
  html{scroll-behavior:auto}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* CONTACT NAV TRANSITION — match the shared header motion */
+@media(prefers-reduced-motion:no-preference){
+ .header nav>a.nav-contact,
+ .header nav>a.nav-contact:link,
+ .header nav>a.nav-contact:visited{
+  transition:
+   color var(--folio-motion-base) var(--folio-ease),
+   opacity var(--folio-motion-base) var(--folio-ease),
+   text-decoration-color var(--folio-motion-base) var(--folio-ease),
+   text-underline-offset var(--folio-motion-base) var(--folio-ease),
+   transform var(--folio-motion-base) var(--folio-ease)!important;
+  text-decoration-color:transparent;
+  transform:none!important;
+ }
+ .header nav>a.nav-contact:hover,
+ .header nav>a.nav-contact:focus-visible{
+  color:inherit;
+  text-decoration-color:currentColor;
+  text-underline-offset:5px;
+  transform:none!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .header nav>a.nav-contact{transition:none!important}
+}
