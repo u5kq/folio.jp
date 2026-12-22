@@ -6742,3 +6742,13 @@ body:has(.folio-muji-hero) .header nav>a.nav-contact:hover b{color:var(--folio-i
  .about-timeline li{grid-template-columns:1fr;gap:10px;padding:22px 0}
  .about-belief-grid{grid-template-columns:1fr}
 }
+
+/* Shared header login button — consistent across all preview pages */
+.header nav>a.nav-login{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:18px;padding:12px 17px;background:transparent;color:#292821;border:1px solid #d9d5cb;font-size:12px;letter-spacing:.04em;white-space:nowrap;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.header nav>a.nav-login b{font-size:15px;font-weight:400;color:inherit}
+.header nav>a.nav-login:after{display:none}
+.header nav>a.nav-login:hover{background:#292821;color:#fff;border-color:#292821}
+@media(max-width:800px){
+ .header nav>a.nav-login{justify-content:space-between;margin-top:0;padding:14px 16px;border:1px solid #d9d5cb;background:transparent;color:#292821}
+ .header nav>a.nav-login:hover{background:#292821;color:#fff}
+}
