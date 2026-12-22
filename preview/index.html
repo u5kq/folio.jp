@@ -57,6 +57,25 @@ body#top .header nav>a.nav-login:focus-visible b{color:#292821!important}
  body#top .header nav>a.nav-login b{color:#fff!important}
 }
 </style>
+<style id="folio-top-contact-no-frame">
+/* TOP only: contact is plain navigation text, never a framed CTA */
+body#top .header nav>a.nav-contact,
+body#top .header nav>a.nav-contact:link,
+body#top .header nav>a.nav-contact:visited,
+body#top .header nav>a.nav-contact:hover,
+body#top .header nav>a.nav-contact:focus,
+body#top .header nav>a.nav-contact:focus-visible,
+body#top .header nav>a.nav-contact:active{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ padding:0!important;margin:0!important;border:0!important;outline:0!important;
+ border-radius:0!important;box-shadow:none!important;background:transparent!important;
+ color:#fff!important;text-decoration:none!important;
+}
+body#top .header nav>a.nav-contact:before,
+body#top .header nav>a.nav-contact:after{display:none!important;content:none!important;border:0!important;box-shadow:none!important}
+body#top .header nav>a.nav-contact:hover,
+body#top .header nav>a.nav-contact:focus-visible{text-decoration:underline!important;text-underline-offset:5px!important}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">本文へ</a>
