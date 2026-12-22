@@ -21,7 +21,11 @@ const data=[
 {name:'SEAT LABO',desc:'座席・配置を扱うツールプロジェクト。',status:'公開中',stage:'live',url:'https://u5kq.github.io/seat_labo/',purpose:'座席や配置に関する情報を整理し、扱いやすくすること。',category:'UTILITY / ORGANIZATION'},
 {name:'QR PAY',desc:'QRコードを使った決済体験・画面設計プロジェクト。',status:'企画中',stage:'project',url:'',purpose:'QRコードを利用する場面の画面構成や操作体験を検討すること。',category:'INTERACTION / CONCEPT'},
 {name:'HOME RECEPTION',desc:'受付体験をシンプルにするWebプロジェクト。',status:'公開中',stage:'live',url:'https://u5kq.github.io/home-receptio/',purpose:'来訪時の受付に必要な情報入力と案内を、わかりやすくすること。',category:'WEB / RECEPTION'},
- {name:'forio.teacher',desc:'教材・プリント制作、テスト制作、解答・解説制作、授業計画、デジタル黒板、クラス管理、校内共有などを支援する教師向け統合ツール。',status:'開発中',stage:'development',url:'https://u5kq.github.io/forio.teacher/',purpose:'教師の日常業務をひとつのワークスペースに整理し、授業準備からクラス運営、校内共有までを支えること。',category:'EDUCATION / TEACHER WORKSPACE'}
+ {name:'forio.teacher',desc:'教材・プリント制作、テスト制作、解答・解説制作、授業計画、デジタル黒板、クラス管理、校内共有などを支援する教師向け統合ツール。',status:'開発中',stage:'development',url:'https://u5kq.github.io/forio.teacher/',purpose:'教師の日常業務をひとつのワークスペースに整理し、授業準備からクラス運営、校内共有までを支えること。',category:'EDUCATION / TEACHER WORKSPACE'},
+ {name:'folio. AI（MY AI）',desc:'日々の情報や考えを整理し、利用者に合わせたサポートを目指すパーソナルAI構想。',status:'構想中',stage:'concept',url:'',purpose:'自分の目的や使い方に寄り添うAI体験を設計し、日常の判断や作業を支えること。',category:'AI / PERSONAL ASSISTANT'},
+ {name:'folio.hub',desc:'ニュースやプロジェクトに関する情報を整理し、届けるためのメディア構想。',status:'構想中',stage:'concept',url:'',purpose:'必要な情報へアクセスしやすい情報発信の場をつくり、folio.の活動や新しい動きを伝えること。',category:'MEDIA / INFORMATION'},
+ {name:'TransitBoard',desc:'交通機関の運行情報や案内を、見やすく整理して表示するためのボード構想。',status:'構想中',stage:'concept',url:'',purpose:'移動に必要な情報をひと目で把握できる表示体験を設計すること。',category:'TRANSPORT / INFORMATION DISPLAY'},
+ {name:'study plan AI',desc:'目標や学習状況に合わせて、無理のない学習計画づくりを支援するAI構想。',status:'構想中',stage:'concept',url:'',purpose:'学習の目標と進み具合を整理し、日々取り組む内容を見通しやすくすること。',category:'LEARNING / AI STUDY PLANNING'}
 ];
 const params=new URLSearchParams(location.search),item=Number(params.get('item'));
 if(location.pathname.endsWith('/project.html')&&Number.isInteger(item)&&data[item]){const p=data[item],title=document.getElementById('project-title'),desc=document.getElementById('project-desc'),statusEl=document.getElementById('project-status'),overview=document.getElementById('project-overview'),link=document.getElementById('project-link'),category=document.getElementById('project-category'),purpose=document.getElementById('project-purpose');if(title){const span=title.querySelector('span');title.textContent=p.name;if(span){title.appendChild(document.createElement('br'));title.appendChild(span);span.textContent='PROJECT FILE'}}if(desc)desc.textContent=p.desc;if(statusEl)statusEl.textContent=p.status;if(overview)overview.textContent=p.desc;if(purpose)purpose.textContent=p.purpose;if(category)category.textContent=p.category;if(link){link.replaceChildren();if(p.url){const a=document.createElement('a');a.className='text-link';a.href=p.url;a.target='_blank';a.rel='noopener';a.textContent='プロジェクトサイトを見る ↗';link.appendChild(a)}else link.textContent='外部公開リンクは現在掲載していません。'}document.title=p.name+' | folio. | アイデアを、使われる価値へ。'}
@@ -42,7 +46,11 @@ const projectInfo=[
 {name:'SEAT LABO',category:'UTILITY / ORGANIZATION',status:'公開中',summary:'座席・配置に関する情報を扱うツールプロジェクト。',purpose:'座席や配置の情報を整理し、扱いやすくすること。',stage:'公開中のプロジェクトです。実際のサイトで現在の内容をご確認ください。',url:'https://u5kq.github.io/seat_labo/',cover:'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1800&q=85',alt:'整然とした空間'},
 {name:'QR PAY',category:'INTERACTION / CONCEPT',status:'企画中',summary:'QRコードを使った決済体験・画面設計のプロジェクト。',purpose:'QRコードを利用する場面の画面構成や操作体験を検討すること。',stage:'企画段階です。決済サービスとして提供中ではありません。',url:'',cover:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=85',alt:'スマートフォンを使った決済イメージ'},
 {name:'HOME RECEPTION',category:'WEB / RECEPTION',status:'公開中',summary:'来訪時の受付体験をシンプルにするWebプロジェクト。',purpose:'受付に必要な情報入力と案内を、わかりやすくすること。',stage:'公開中のプロジェクトです。実際のサイトで現在の内容をご確認ください。',url:'https://u5kq.github.io/home-receptio/',cover:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85',alt:'落ち着いた受付・ワークスペース'},
- {name:'forio.teacher',category:'EDUCATION / TEACHER WORKSPACE',status:'開発中',summary:'教材・プリント制作、テスト制作、解答・解説制作、授業計画、デジタル黒板、クラス管理、校内共有などを支援する教師向け統合ツール。',purpose:'教師の日常業務をひとつのワークスペースに整理し、授業準備からクラス運営、校内共有までを支えること。',stage:'開発中です。教師の日常業務を支援する統合ツールとして開発を進めています。掲載内容には構想・開発段階の機能が含まれ、すべての機能が提供済みという意味ではありません。',url:'https://u5kq.github.io/forio.teacher/',cover:'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=85',alt:'授業準備を行う教室'}
+ {name:'forio.teacher',category:'EDUCATION / TEACHER WORKSPACE',status:'開発中',summary:'教材・プリント制作、テスト制作、解答・解説制作、授業計画、デジタル黒板、クラス管理、校内共有などを支援する教師向け統合ツール。',purpose:'教師の日常業務をひとつのワークスペースに整理し、授業準備からクラス運営、校内共有までを支えること。',stage:'開発中です。教師の日常業務を支援する統合ツールとして開発を進めています。掲載内容には構想・開発段階の機能が含まれ、すべての機能が提供済みという意味ではありません。',url:'https://u5kq.github.io/forio.teacher/',cover:'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=85',alt:'授業準備を行う教室'},
+ {name:'folio. AI（MY AI）',category:'AI / PERSONAL ASSISTANT',status:'構想中',summary:'日々の情報や考えを整理し、利用者に合わせたサポートを目指すパーソナルAI構想。',purpose:'自分の目的や使い方に寄り添うAI体験を設計し、日常の判断や作業を支えること。',stage:'構想段階です。具体的な機能、対応範囲、提供方法は今後検討します。現在利用できるAIサービスとして提供しているものではありません。',url:'',cover:'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1800&q=85',alt:'AIを活用したデジタル体験のイメージ'},
+ {name:'folio.hub',category:'MEDIA / INFORMATION',status:'構想中',summary:'ニュースやプロジェクトに関する情報を整理し、届けるためのメディア構想。',purpose:'必要な情報へアクセスしやすい情報発信の場をつくり、folio.の活動や新しい動きを伝えること。',stage:'構想段階です。掲載する情報の範囲、更新方法、公開時期などは今後検討します。',url:'',cover:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1800&q=85',alt:'ニュースや情報を伝えるメディアのイメージ'},
+ {name:'TransitBoard',category:'TRANSPORT / INFORMATION DISPLAY',status:'構想中',summary:'交通機関の運行情報や案内を、見やすく整理して表示するためのボード構想。',purpose:'移動に必要な情報をひと目で把握できる表示体験を設計すること。',stage:'構想段階です。対象とする交通機関、情報取得方法、表示内容や提供形態は今後検討します。',url:'',cover:'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1800&q=85',alt:'鉄道と交通案内のイメージ'},
+ {name:'study plan AI',category:'LEARNING / AI STUDY PLANNING',status:'構想中',summary:'目標や学習状況に合わせて、無理のない学習計画づくりを支援するAI構想。',purpose:'学習の目標と進み具合を整理し、日々取り組む内容を見通しやすくすること。',stage:'構想段階です。計画の作成方法、進捗の扱い、対応する学習内容などは今後検討します。学習成果を保証するものではありません。',url:'',cover:'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1800&q=85',alt:'学習計画を立てるノート'}
 ];
 const params=new URLSearchParams(location.search),idx=Number(params.get('item')),p=Number.isInteger(idx)?projectInfo[idx]:null;
 if(p&&document.getElementById('project-title')){
@@ -70,7 +78,7 @@ const addMessage=(text,who)=>{const el=document.createElement('div');el.classNam
 const answer=q=>{
 const s=q.toLowerCase();
 if(/folio\.について|folioとは|何のサイト|何をして/.test(s))return 'folio.（フォリオ）は、デジタルプロダクトや新しい体験を企画・設計する個人のスタジオプロジェクトです。「アイデアを、使われる価値へ。」を掲げ、目的・情報・使いやすさを大切にしています。詳しくは「folio.について」をご覧ください。';
-if(/プロジェクト|一覧|何がある|作品/.test(s)){return '掲載中のプロジェクトは12件です。学び、日常のツール、デジタル制作、受付や操作体験などの領域があります。「プロジェクト」ページで名前検索や進捗による絞り込みができます。';}
+if(/プロジェクト|一覧|何がある|作品/.test(s)){return '掲載中のプロジェクトは16件です。学び、日常のツール、デジタル制作、受付や操作体験などの領域があります。「プロジェクト」ページで名前検索や進捗による絞り込みができます。';}
 if(/公開|開発|企画|構想|状態|進捗/.test(s)){return '各プロジェクトは「公開中」「開発中」「企画中」「構想」に分けて掲載しています。開発中・企画中・構想の機能は、提供済みとは限りません。各プロジェクト詳細で状態をご確認ください。';}
 if(/問い合わせ|連絡|メール|相談/.test(s))return 'お問い合わせページはありますが、現在は送信窓口を準備中です。メッセージ送信機能はまだ利用できません。受付開始時にページ上でお知らせします。';
 if(/exam|受験|学習/.test(s))return 'folio.examは、受験に向けた情報を整理し、必要な情報を探しやすくする学習支援プロジェクトです。公開サイトは https://u5kq.github.io/exam/ です。';
@@ -117,7 +125,11 @@ const entries=[
  {title:'SEAT LABO',desc:'座席・配置を扱うツール',url:'project.html?item=8',keys:'座席 配置'},
  {title:'QR PAY',desc:'QRコードを使った体験設計',url:'project.html?item=9',keys:'QR 決済'},
  {title:'HOME RECEPTION',desc:'受付体験をシンプルにする',url:'project.html?item=10',keys:'受付 reception'},
- {title:'forio.teacher',desc:'教師の日常業務を支援する統合ワークスペース（開発中）',url:'project.html?item=11',keys:'教師 教材 プリント テスト 授業計画 デジタル黒板 クラス管理 校内共有'}
+ {title:'forio.teacher',desc:'教師の日常業務を支援する統合ワークスペース（開発中）',url:'project.html?item=11',keys:'教師 教材 プリント テスト 授業計画 デジタル黒板 クラス管理 校内共有'},
+ {title:'folio. AI（MY AI）',desc:'自分に寄り添うパーソナルAI構想',url:'project.html?item=12',keys:'AI MY AI パーソナルアシスタント 情報整理'},
+ {title:'folio.hub',desc:'ニュース・情報発信メディア構想',url:'project.html?item=13',keys:'ニュース メディア 情報発信 hub'},
+ {title:'TransitBoard',desc:'交通情報を見やすく表示するボード構想',url:'project.html?item=14',keys:'交通 運行情報 駅 バス 発車案内'},
+ {title:'study plan AI',desc:'AIによる学習計画サポート構想',url:'project.html?item=15',keys:'学習計画 勉強計画 AI study plan'}
 ];
 const overlay=document.createElement('div');overlay.id='folio-search';overlay.className='folio-search';overlay.hidden=true;
 overlay.innerHTML='<div class="folio-search-backdrop" data-search-close></div><section class="folio-search-panel" role="dialog" aria-modal="true" aria-labelledby="folio-search-title"><div class="folio-search-head"><div><p>FOLIO. / SEARCH</p><h2 id="folio-search-title">サイト内検索</h2></div><button type="button" class="folio-search-close" data-search-close aria-label="検索を閉じる">×</button></div><label class="folio-search-field"><span aria-hidden="true">⌕</span><input id="folio-search-input" type="search" placeholder="キーワードで探す" autocomplete="off"><kbd>ESC</kbd></label><p class="folio-search-hint">ページ・プロジェクト名・内容から検索できます。</p><div class="folio-search-results" id="folio-search-results" role="listbox" aria-label="検索結果"></div><div class="folio-search-foot"><span>ページを選択して移動</span><span>ESC CLOSE</span></div></section>';
