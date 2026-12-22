@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<meta name="robots" content="noindex,nofollow">
+<title>404 — Page not found | folio. Preview</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261222-404">
+<style>
+.error-page{min-height:calc(100svh - 82px);max-width:var(--max);margin:auto;padding:clamp(64px,12vh,130px) 24px 72px;display:flex;flex-direction:column;justify-content:center}
+.error-top{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.18em;color:var(--muted)}
+.error-top:before{content:"";width:34px;height:1px;background:var(--accent)}
+.error-code{margin:30px 0 0;font:500 clamp(100px,22vw,230px)/.78 "DM Sans",sans-serif;letter-spacing:-.105em;color:var(--ink)}
+.error-title{margin:36px 0 0;font-size:clamp(24px,4vw,42px);font-weight:500;letter-spacing:-.055em;line-height:1.35}
+.error-copy{max-width:510px;margin:16px 0 0;color:#64665f;font-size:13px;line-height:2.15}
+.error-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.error-actions a{min-height:50px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:28px;border:1px solid var(--ink);font-size:11px;letter-spacing:.06em;transition:background .2s,color .2s}
+.error-actions a.primary{background:var(--ink);color:#fff}
+.error-actions a:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.error-foot{margin-top:clamp(70px,12vh,130px);padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:9px;letter-spacing:.12em}
+@media(max-width:600px){.header{height:70px}.error-page{min-height:calc(100svh - 70px);padding:72px 22px 42px}.error-title{margin-top:30px}.error-actions{display:grid;grid-template-columns:1fr}.error-actions a{width:100%}.error-foot{margin-top:75px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="header">
+<a class="brand" href="index.html" aria-label="folio. Preview トップページ">folio.<small>PREVIEW</small></a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav">メニュー <span>＋</span></button>
+<nav id="nav" aria-label="メインナビゲーション">
+<a href="index.html">トップ<small>HOME</small></a>
+<a href="projects.html">プロジェクト<small>PROJECTS</small></a>
+<a href="about.html">folio.について<small>ABOUT</small></a>
+<a href="news.html">お知らせ<small>NEWS</small></a>
+</nav>
+</header>
+<main id="main" class="error-page">
+<div class="error-top">FOLIO. / PREVIEW / ERROR</div>
+<p class="error-code" aria-label="エラー 404">404</p>
+<h1 class="error-title">お探しのページが<br>見つかりませんでした。</h1>
+<p class="error-copy">アクセスしようとしたページは、移動・削除されたか、URLが変更された可能性があります。URLをご確認いただくか、下のリンクから目的のページへお進みください。</p>
+<div class="error-actions">
+<a class="primary" href="index.html">トップページへ戻る <span>↗</span></a>
+<a href="projects.html">プロジェクト一覧を見る <span>↗</span></a>
+<a href="news.html">お知らせを見る <span>↗</span></a>
+</div>
+<div class="error-foot"><span>folio. — IDEAS INTO VALUE.</span><span>© 2026 folio. / PREVIEW</span></div>
+</main>
+<script src="app.js?v=20261222-404"></script>
+</body>
+</html>
