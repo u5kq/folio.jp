@@ -2,79 +2,98 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="folio.の共通アカウントおよび各サービスのログイン案内。">
-<title>Login | folio.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff">
+<meta name="description" content="folio. メンバーページ。共通アカウントと各サービスの利用案内。">
+<title>ログイン・メンバー | folio.</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
-:root{color-scheme:light;--ink:#171717;--muted:#777;--line:#e7e7e7;--soft:#f7f7f7}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
-.page{width:min(100% - 48px,1000px);min-height:100svh;margin:0 auto;display:flex;flex-direction:column}
-header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.logo{font-size:29px;font-weight:650;letter-spacing:-.09em;text-decoration:none;color:var(--ink)}.header-label{font-size:10px;letter-spacing:.14em;color:#888}
-main{flex:1;padding:64px 0 90px}.eyebrow{margin:0 0 14px;color:#888;font-size:10px;font-weight:650;letter-spacing:.16em}
-h1{margin:0;font-size:clamp(40px,7vw,68px);font-weight:550;letter-spacing:-.065em;line-height:1.2}
-.lead{max-width:650px;margin:22px 0 52px;color:#666;font-size:14px;line-height:2}
-.section-title{margin:0 0 18px;font-size:20px;font-weight:550;letter-spacing:-.03em}
-.account-card{border:1px solid #dcdcdc;padding:clamp(24px,5vw,42px);margin-bottom:54px}
-.account-card p{max-width:620px;color:#666;font-size:13px;line-height:1.9}
-.account-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.primary,.secondary{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:0 20px;text-decoration:none;font-size:11px;letter-spacing:.06em}
-.primary{background:#171717;color:#fff;border:1px solid #171717}.secondary{background:#fff;color:#171717;border:1px solid #dcdcdc}
-.primary[aria-disabled="true"]{opacity:.48;cursor:not-allowed}
-.note{margin-top:14px!important;color:#999!important;font-size:11px!important}
-.service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.service{min-height:145px;border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:space-between}
-.service-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.service-name{font-size:20px;font-weight:600;letter-spacing:-.04em}
-.service-status{font-size:9px;letter-spacing:.08em;color:#888;border:1px solid #e5e5e5;padding:5px 7px}
-.service p{margin:12px 0 0;color:#777;font-size:12px;line-height:1.8}
-.service a{margin-top:18px;color:#222;font-size:11px;text-decoration:none}.service a:hover{text-decoration:underline}
-.info{margin-top:54px;padding-top:26px;border-top:1px solid var(--line)}
-.info p,.info li{color:#777;font-size:12px;line-height:1.9}.info ul{padding-left:20px}
-.back{display:inline-block;margin-top:34px;color:#555;font-size:12px;text-decoration:none}.back:hover{text-decoration:underline}
-footer{min-height:66px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;color:#999;font-size:10px}
-@media(max-width:600px){.page{width:calc(100% - 40px)}header{height:70px}main{padding:46px 0 64px}.lead{margin-bottom:38px}.service-list{grid-template-columns:1fr}.account-card{margin-bottom:42px}footer{min-height:58px}}
+:root{color-scheme:light;--ink:#222;--muted:#777;--line:#dededb;--paper:#fff;--soft:#f5f5f3;--accent:#7b001c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.site-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1160px)/2));}
+.brand{font-size:31px;font-weight:700;letter-spacing:-.09em;text-decoration:none}
+.header-right{display:flex;align-items:center;gap:26px;font-size:11px;color:#555}
+.header-right a{text-decoration:none}
+.header-right a:hover{text-decoration:underline}
+main{width:min(100% - 48px,1040px);margin:0 auto}
+.breadcrumb{padding:22px 0 0;font-size:11px;color:#888}
+.breadcrumb a{text-decoration:none}
+.page-heading{padding:54px 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;letter-spacing:.15em;color:#777;margin:0 0 15px}
+h1{font-size:clamp(32px,5vw,48px);font-weight:500;letter-spacing:-.055em;line-height:1.3;margin:0}
+.intro{font-size:13px;line-height:2;color:#666;margin:15px 0 0;max-width:650px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:56px;padding:42px 0 70px}
+.section-label{font-size:10px;letter-spacing:.14em;color:#888;margin:0 0 12px}
+h2{font-size:20px;font-weight:550;letter-spacing:-.03em;margin:0 0 12px}
+.description{font-size:12px;line-height:1.9;color:#666;margin:0}
+.login-panel{border:1px solid var(--line);padding:30px 30px 27px;background:#fff}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.status{font-size:10px;color:#777;border:1px solid #ddd;padding:6px 9px;white-space:nowrap}
+.panel-message{background:var(--soft);padding:19px 20px;margin-top:22px}
+.panel-message strong{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.panel-message p{font-size:11px;color:#666;line-height:1.8;margin:0}
+.disabled-action{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:22px;background:#e7e7e5;color:#888;font-size:12px;letter-spacing:.04em}
+.service-area{padding-top:3px}
+.service-list{border-top:1px solid var(--line);margin-top:20px}
+.service{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:19px 0;border-bottom:1px solid var(--line)}
+.service-name{font-size:15px;font-weight:600;letter-spacing:-.02em}
+.service-desc{font-size:11px;color:#777;line-height:1.7;margin:6px 0 0}
+.service-action{font-size:11px;text-decoration:none;white-space:nowrap;border-bottom:1px solid #999;padding:0 0 4px}
+.service-action:hover{color:var(--accent);border-color:var(--accent)}
+.service-action.disabled{color:#999;border:0;cursor:default}
+.support{border-top:1px solid var(--line);padding:27px 0 54px;display:grid;grid-template-columns:1fr 2fr;gap:30px}
+.support h2{font-size:16px;margin:0}
+.support p,.support li{font-size:11px;line-height:1.9;color:#777}
+.support ul{margin:0;padding-left:18px}
+.back-link{display:inline-block;margin:0 0 55px;font-size:11px;text-decoration:none;color:#555}
+.back-link:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:24px max(24px,calc((100% - 1160px)/2));display:flex;justify-content:space-between;gap:20px;font-size:10px;color:#999}
+@media(max-width:720px){.site-header{height:66px;padding:0 20px}.header-right{gap:14px;font-size:10px}main{width:calc(100% - 40px)}.breadcrumb{padding-top:17px}.page-heading{padding:40px 0 27px}.content-grid{grid-template-columns:1fr;gap:42px;padding:30px 0 48px}.login-panel{padding:23px 20px}.support{grid-template-columns:1fr;gap:10px;padding-bottom:38px}footer{padding:20px;flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<div class="page">
-<header><a class="logo" href="index.html" aria-label="folio. トップページ">folio.</a><span class="header-label">MEMBER ACCESS</span></header>
+<header class="site-header">
+<a class="brand" href="index.html" aria-label="folio. トップページ">folio.</a>
+<div class="header-right"><a href="index.html">公式サイト</a><span>MEMBER / ACCOUNT</span></div>
+</header>
 <main>
-<p class="eyebrow">FOLIO. ACCOUNT SYSTEM</p>
-<h1>Login.</h1>
-<p class="lead">folio.の各種サービスをご利用の方はこちら。<br>共通アカウント、または利用するサービスごとのログイン入口をご案内します。</p>
-<section class="account-card" aria-labelledby="account-title">
-<p class="eyebrow">01 — COMMON ACCOUNT</p>
-<h2 class="section-title" id="account-title">folio. 共通アカウント</h2>
-<p>一つのアカウントで複数のfolio.サービスを利用できる共通認証を、今後の統合基盤として計画しています。現在は認証基盤の準備段階です。</p>
-<div class="account-actions"><span class="primary" aria-disabled="true">COMMON LOGIN — 準備中</span></div>
-<p class="note">※共通アカウントの登録・ログインはまだ開始していません。提供開始時に本ページでお知らせします。</p>
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="index.html">ホーム</a>　/　ログイン・メンバー</nav>
+<section class="page-heading">
+<p class="eyebrow">MEMBER SERVICE</p>
+<h1>ログイン・メンバー</h1>
+<p class="intro">folio.のサービスをご利用の方へ。共通アカウントのご案内と、各サービスへの入口をまとめています。</p>
 </section>
-<section aria-labelledby="service-title">
-<p class="eyebrow">02 — SERVICE LOGIN</p>
-<h2 class="section-title" id="service-title">サービス別ログイン</h2>
+<div class="content-grid">
+<section aria-labelledby="common-title">
+<p class="section-label">01　/　COMMON ACCOUNT</p>
+<div class="login-panel">
+<div class="panel-top"><h2 id="common-title">folio. 共通アカウント</h2><span class="status">準備中</span></div>
+<p class="description">複数のfolio.サービスをひとつのアカウントで利用できる共通認証を準備しています。サービスを横断して、よりスムーズに利用できる環境を目指しています。</p>
+<div class="panel-message"><strong>共通ログインは、現在準備中です。</strong><p>認証システムの提供開始後、このページから登録・ログインできるようになります。現在、メールアドレスやパスワードを入力する必要はありません。</p></div>
+<span class="disabled-action" aria-disabled="true">ログイン機能は準備中です</span>
+</div>
+</section>
+<section class="service-area" aria-labelledby="service-title">
+<p class="section-label">02　/　SERVICE ACCESS</p>
+<h2 id="service-title">サービス別のご利用</h2>
+<p class="description">各サービスのページはこちらからご確認いただけます。ログイン機能が未公開のサービスは、準備が整い次第ご案内します。</p>
 <div class="service-list">
-<article class="service"><div><div class="service-top"><span class="service-name">folio.exam</span><span class="service-status">SERVICE PAGE</span></div><p>高校受験サポートプラットフォーム。</p></div><a href="https://u5kq.github.io/exam/">サービスページへ ↗</a></article>
-<article class="service"><div><div class="service-top"><span class="service-name">FORMA.</span><span class="service-status">LINK NOT SET</span></div><p>学びを、形にする。学習支援プロジェクト。</p></div><span class="note">ログイン先は準備中</span></article>
-<article class="service"><div><div class="service-top"><span class="service-name">HOME RECEPTION</span><span class="service-status">LINK NOT SET</span></div><p>来訪者受付・管理システム。</p></div><span class="note">ログイン先は準備中</span></article>
-<article class="service"><div><div class="service-top"><span class="service-name">その他のサービス</span><span class="service-status">COMING LATER</span></div><p>対応サービスは順次追加します。</p></div><span class="note">接続先は順次公開</span></article>
+<article class="service"><div><div class="service-name">folio.exam</div><p class="service-desc">高校受験サポートプラットフォーム</p></div><a class="service-action" href="https://u5kq.github.io/exam/">サービスへ ↗</a></article>
+<article class="service"><div><div class="service-name">FORMA.</div><p class="service-desc">学びを、形にする。学習支援プロジェクト</p></div><span class="service-action disabled">準備中</span></article>
+<article class="service"><div><div class="service-name">HOME RECEPTION</div><p class="service-desc">来訪者受付・管理システム</p></div><span class="service-action disabled">準備中</span></article>
+<article class="service"><div><div class="service-name">その他のサービス</div><p class="service-desc">対応サービスは順次追加します</p></div><span class="service-action disabled">順次追加</span></article>
 </div>
 </section>
-<section class="info">
-<p class="eyebrow">HELP &amp; SECURITY</p>
-<h2 class="section-title">ご利用にあたって</h2>
-<ul>
-<li>ログイン先が設定されていないサービスは、準備が整い次第ご案内します。</li>
-<li>パスワードや認証コードを第三者に共有しないでください。</li>
-<li>folio.が案内していないページに、アカウント情報を入力しないでください。</li>
-<li>共通アカウントの開始前に、登録やログインを求めることはありません。</li>
-</ul>
+</div>
+<section class="support" aria-labelledby="support-title">
+<div><p class="section-label">03　/　SUPPORT</p><h2 id="support-title">安心してご利用いただくために</h2></div>
+<div><ul><li>共通アカウントの提供開始前に、登録やログインを求めることはありません。</li><li>パスワードや認証コードを第三者に共有しないでください。</li><li>folio.が案内していないページには、アカウント情報を入力しないでください。</li></ul></div>
 </section>
-<a class="back" href="index.html">← folio. 公式サイトへ戻る</a>
+<a class="back-link" href="index.html">← folio. 公式サイトへ戻る</a>
 </main>
-<footer><span>© 2026 folio.</span><span>ACCOUNT PORTAL</span></footer>
-</div>
+<footer><span>© 2026 folio.</span><span>IDEAS INTO VALUE.</span></footer>
 </body>
 </html>
