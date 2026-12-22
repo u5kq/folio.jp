@@ -1,99 +1,107 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff">
 <meta name="description" content="folio. メンバーページ。共通アカウントと各サービスの利用案内。">
 <title>ログイン・メンバー | folio.</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
-:root{color-scheme:light;--ink:#222;--muted:#777;--line:#dededb;--paper:#fff;--soft:#f5f5f3;--accent:#7b001c}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.site-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1160px)/2));}
-.brand{font-size:31px;font-weight:700;letter-spacing:-.09em;text-decoration:none}
-.header-right{display:flex;align-items:center;gap:26px;font-size:11px;color:#555}
-.header-right a{text-decoration:none}
-.header-right a:hover{text-decoration:underline}
-main{width:min(100% - 48px,1040px);margin:0 auto}
-.breadcrumb{padding:22px 0 0;font-size:11px;color:#888}
-.breadcrumb a{text-decoration:none}
-.page-heading{padding:54px 0 36px;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:10px;letter-spacing:.15em;color:#777;margin:0 0 15px}
-h1{font-size:clamp(32px,5vw,48px);font-weight:500;letter-spacing:-.055em;line-height:1.3;margin:0}
-.intro{font-size:13px;line-height:2;color:#666;margin:15px 0 0;max-width:650px}
-.content-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:56px;padding:42px 0 70px}
-.section-label{font-size:10px;letter-spacing:.14em;color:#888;margin:0 0 12px}
-h2{font-size:20px;font-weight:550;letter-spacing:-.03em;margin:0 0 12px}
-.description{font-size:12px;line-height:1.9;color:#666;margin:0}
-.login-panel{border:1px solid var(--line);padding:30px 30px 27px;background:#fff}
-.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-.status{font-size:10px;color:#777;border:1px solid #ddd;padding:6px 9px;white-space:nowrap}
-.panel-message{background:var(--soft);padding:19px 20px;margin-top:22px}
-.panel-message strong{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
-.panel-message p{font-size:11px;color:#666;line-height:1.8;margin:0}
-.disabled-action{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:22px;background:#e7e7e5;color:#888;font-size:12px;letter-spacing:.04em}
-.service-area{padding-top:3px}
-.service-list{border-top:1px solid var(--line);margin-top:20px}
-.service{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:19px 0;border-bottom:1px solid var(--line)}
-.service-name{font-size:15px;font-weight:600;letter-spacing:-.02em}
-.service-desc{font-size:11px;color:#777;line-height:1.7;margin:6px 0 0}
-.service-action{font-size:11px;text-decoration:none;white-space:nowrap;border-bottom:1px solid #999;padding:0 0 4px}
-.service-action:hover{color:var(--accent);border-color:var(--accent)}
-.service-action.disabled{color:#999;border:0;cursor:default}
-.support{border-top:1px solid var(--line);padding:27px 0 54px;display:grid;grid-template-columns:1fr 2fr;gap:30px}
-.support h2{font-size:16px;margin:0}
-.support p,.support li{font-size:11px;line-height:1.9;color:#777}
-.support ul{margin:0;padding-left:18px}
-.back-link{display:inline-block;margin:0 0 55px;font-size:11px;text-decoration:none;color:#555}
-.back-link:hover{text-decoration:underline}
-footer{border-top:1px solid var(--line);padding:24px max(24px,calc((100% - 1160px)/2));display:flex;justify-content:space-between;gap:20px;font-size:10px;color:#999}
-@media(max-width:720px){.site-header{height:66px;padding:0 20px}.header-right{gap:14px;font-size:10px}main{width:calc(100% - 40px)}.breadcrumb{padding-top:17px}.page-heading{padding:40px 0 27px}.content-grid{grid-template-columns:1fr;gap:42px;padding:30px 0 48px}.login-panel{padding:23px 20px}.support{grid-template-columns:1fr;gap:10px;padding-bottom:38px}footer{padding:20px;flex-wrap:wrap}}
+:root{color-scheme:light;--ink:#222;--muted:#777;--line:#dededb;--soft:#f5f5f3;--accent:#7b001c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}
+.site-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1160px)/2))}
+.brand{font-size:31px;font-weight:700;letter-spacing:-.09em;text-decoration:none}.header-right{display:flex;align-items:center;gap:26px;font-size:11px;color:#555}.header-right a{text-decoration:none}
+main{width:min(100% - 48px,1040px);margin:0 auto}.breadcrumb{padding:22px 0 0;font-size:11px;color:#888}.breadcrumb a{text-decoration:none}
+.page-heading{padding:48px 0 32px;border-bottom:1px solid var(--line)}.eyebrow{font-size:10px;letter-spacing:.15em;color:#777;margin:0 0 14px}h1{font-size:clamp(32px,5vw,46px);font-weight:500;letter-spacing:-.055em;line-height:1.3;margin:0}.intro{font-size:13px;line-height:2;color:#666;margin:13px 0 0;max-width:650px}
+.demo-notice{margin:24px 0 0;padding:13px 16px;background:#f5f5f3;border-left:3px solid #777;font-size:11px;line-height:1.8;color:#555}.demo-notice strong{font-weight:650;color:#222}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:56px;padding:36px 0 58px}.section-label{font-size:10px;letter-spacing:.14em;color:#888;margin:0 0 12px}h2{font-size:20px;font-weight:550;letter-spacing:-.03em;margin:0 0 12px}.description{font-size:12px;line-height:1.9;color:#666;margin:0}
+.login-panel{border:1px solid var(--line);padding:28px;background:#fff}.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.status{font-size:10px;color:#555;border:1px solid #ddd;padding:6px 9px;white-space:nowrap}
+.field{margin:17px 0 0}.field label{display:block;font-size:11px;font-weight:600;margin-bottom:8px}.field input{width:100%;height:46px;border:1px solid #ccc;border-radius:0;padding:0 13px;font:inherit;font-size:13px;background:#fff;color:#222}.field input:focus{outline:2px solid #555;outline-offset:2px}
+.password-wrap{display:flex;gap:8px}.password-wrap input{flex:1;min-width:0}.show-password{border:1px solid #ccc;background:#fff;padding:0 12px;font-size:11px;cursor:pointer}
+.form-error{min-height:20px;margin:10px 0 0;color:#9b2638;font-size:11px;line-height:1.7}.submit{width:100%;height:48px;border:1px solid #222;background:#222;color:#fff;font-size:12px;letter-spacing:.04em;cursor:pointer;margin-top:8px}.submit:hover{background:#444}.sub-actions{display:flex;justify-content:space-between;gap:12px;margin-top:15px}.text-button{border:0;background:none;padding:0;color:#555;text-decoration:underline;text-underline-offset:3px;font-size:11px;cursor:pointer}
+.demo-credentials{margin-top:20px;padding:15px;background:var(--soft);font-size:11px;line-height:1.8;color:#666}.demo-credentials strong{display:block;color:#333;font-size:11px;margin-bottom:5px}.demo-credentials code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#222;background:#fff;padding:2px 5px}
+.member-view{display:none}.member-view.is-active{display:block}.login-view.is-hidden{display:none}
+.member-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 20px;border-bottom:1px solid var(--line)}.member-name{font-size:23px;font-weight:550}.member-meta{font-size:11px;color:#777;margin-top:6px}.logout{height:38px;padding:0 16px;border:1px solid #bbb;background:#fff;font-size:11px;cursor:pointer}
+.member-welcome{padding:25px 0 28px}.member-welcome h2{font-size:24px}.member-welcome p{font-size:12px;color:#777;line-height:1.8}
+.member-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.member-card{border:1px solid var(--line);padding:19px;min-height:118px}.member-card small{font-size:9px;letter-spacing:.12em;color:#888}.member-card h3{font-size:16px;margin:10px 0 5px;font-weight:600}.member-card p{font-size:11px;line-height:1.7;color:#777;margin:0}.member-card a{display:inline-block;margin-top:13px;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+.service-list{border-top:1px solid var(--line);margin-top:18px}.service{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:17px 0;border-bottom:1px solid var(--line)}.service-name{font-size:15px;font-weight:600}.service-desc{font-size:11px;color:#777;line-height:1.7;margin:5px 0 0}.service-action{font-size:11px;text-decoration:none;border-bottom:1px solid #999;padding:0 0 4px;white-space:nowrap}.service-action.disabled{color:#999;border:0}
+.side-area{padding-top:3px}.service-list.compact{margin-top:18px}
+.support{border-top:1px solid var(--line);padding:25px 0 48px;display:grid;grid-template-columns:1fr 2fr;gap:30px}.support h2{font-size:16px;margin:0}.support p,.support li{font-size:11px;line-height:1.9;color:#777}.support ul{margin:0;padding-left:18px}
+.back-link{display:inline-block;margin:0 0 48px;font-size:11px;text-decoration:none;color:#555}footer{border-top:1px solid var(--line);padding:24px max(24px,calc((100% - 1160px)/2));display:flex;justify-content:space-between;gap:20px;font-size:10px;color:#999}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#222;color:#fff;padding:12px 18px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10;max-width:calc(100% - 32px)}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){.site-header{height:66px;padding:0 20px}.header-right{gap:14px;font-size:10px}main{width:calc(100% - 40px)}.breadcrumb{padding-top:17px}.page-heading{padding:38px 0 26px}.content-grid{grid-template-columns:1fr;gap:35px;padding:28px 0 44px}.login-panel{padding:22px 18px}.member-cards{grid-template-columns:1fr}.support{grid-template-columns:1fr;gap:10px;padding-bottom:34px}footer{padding:20px;flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<header class="site-header">
-<a class="brand" href="index.html" aria-label="folio. トップページ">folio.</a>
-<div class="header-right"><a href="index.html">公式サイト</a><span>MEMBER / ACCOUNT</span></div>
-</header>
+<header class="site-header"><a class="brand" href="index.html" aria-label="folio. トップページ">folio.</a><div class="header-right"><a href="index.html">公式サイト</a><span>MEMBER / ACCOUNT</span></div></header>
 <main>
 <nav class="breadcrumb" aria-label="パンくずリスト"><a href="index.html">ホーム</a>　/　ログイン・メンバー</nav>
-<section class="page-heading">
-<p class="eyebrow">MEMBER SERVICE</p>
-<h1>ログイン・メンバー</h1>
-<p class="intro">folio.のサービスをご利用の方へ。共通アカウントのご案内と、各サービスへの入口をまとめています。</p>
-</section>
+<section class="page-heading"><p class="eyebrow">MEMBER SERVICE</p><h1>ログイン・メンバー</h1><p class="intro">folio.のサービスをご利用の方へ。共通アカウントのご案内と、各サービスへの入口をまとめています。</p><div class="demo-notice"><strong>DEMO MODE — 模擬ログイン環境</strong><br>このページのログインは画面・操作を確認するためのデモです。実際の会員認証、登録、データ保存は行いません。普段使っているパスワードや個人情報は入力しないでください。</div></section>
 <div class="content-grid">
 <section aria-labelledby="common-title">
+<div class="login-view" id="loginView">
 <p class="section-label">01　/　COMMON ACCOUNT</p>
 <div class="login-panel">
-<div class="panel-top"><h2 id="common-title">folio. 共通アカウント</h2><span class="status">準備中</span></div>
-<p class="description">複数のfolio.サービスをひとつのアカウントで利用できる共通認証を準備しています。サービスを横断して、よりスムーズに利用できる環境を目指しています。</p>
-<div class="panel-message"><strong>共通ログインは、現在準備中です。</strong><p>認証システムの提供開始後、このページから登録・ログインできるようになります。現在、メールアドレスやパスワードを入力する必要はありません。</p></div>
-<span class="disabled-action" aria-disabled="true">ログイン機能は準備中です</span>
+<div class="panel-top"><h2 id="common-title">folio. 共通アカウント</h2><span class="status">DEMO LOGIN</span></div>
+<p class="description">デモ用アカウントでログイン画面と会員ページの動作をお試しいただけます。</p>
+<form id="loginForm" novalidate>
+<div class="field"><label for="demoEmail">メールアドレス（デモ用）</label><input id="demoEmail" name="email" type="email" autocomplete="off" placeholder="demo@folio.local" required></div>
+<div class="field"><label for="demoPassword">パスワード（デモ用）</label><div class="password-wrap"><input id="demoPassword" name="password" type="password" autocomplete="off" placeholder="デモ用パスワード" required><button class="show-password" type="button" id="togglePassword" aria-label="パスワードを表示">表示</button></div></div>
+<p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+<button class="submit" type="submit">ログインする　→</button>
+</form>
+<div class="sub-actions"><button type="button" class="text-button" id="forgotButton">パスワードを忘れた場合</button><button type="button" class="text-button" id="fillDemo">デモ情報を入力</button></div>
+<div class="demo-credentials"><strong>デモ用ログイン情報</strong>メールアドレス： <code>demo@folio.local</code><br>パスワード： <code>folio-demo</code><br><span>※このデモ専用の情報です。実在するアカウントではありません。</span></div>
 </div>
-</section>
-<section class="service-area" aria-labelledby="service-title">
-<p class="section-label">02　/　SERVICE ACCESS</p>
-<h2 id="service-title">サービス別のご利用</h2>
-<p class="description">各サービスのページはこちらからご確認いただけます。ログイン機能が未公開のサービスは、準備が整い次第ご案内します。</p>
+</div>
+<div class="member-view" id="memberView" aria-live="polite">
+<p class="section-label">MEMBER / MY PAGE</p>
+<div class="member-head"><div><div class="member-name">デモ会員 様</div><div class="member-meta">demo@folio.local　｜　DEMO MEMBER</div></div><button type="button" class="logout" id="logoutButton">ログアウト</button></div>
+<div class="member-welcome"><h2>マイページ</h2><p>folio. メンバーエリアへようこそ。<br>ここではサービスへの入口やアカウント情報を確認できます。</p></div>
+<div class="member-cards">
+<article class="member-card"><small>ACCOUNT STATUS</small><h3>デモアカウント</h3><p>模擬ログイン中です。実際の会員情報は登録されていません。</p></article>
+<article class="member-card"><small>MEMBER SERVICE</small><h3>利用サービス</h3><p>公開中・準備中のサービス情報を確認できます。</p></article>
+</div>
+<p class="section-label" style="margin-top:30px">YOUR SERVICES</p>
 <div class="service-list">
 <article class="service"><div><div class="service-name">folio.exam</div><p class="service-desc">高校受験サポートプラットフォーム</p></div><a class="service-action" href="https://u5kq.github.io/exam/">サービスへ ↗</a></article>
 <article class="service"><div><div class="service-name">FORMA.</div><p class="service-desc">学びを、形にする。学習支援プロジェクト</p></div><span class="service-action disabled">準備中</span></article>
 <article class="service"><div><div class="service-name">HOME RECEPTION</div><p class="service-desc">来訪者受付・管理システム</p></div><span class="service-action disabled">準備中</span></article>
-<article class="service"><div><div class="service-name">その他のサービス</div><p class="service-desc">対応サービスは順次追加します</p></div><span class="service-action disabled">順次追加</span></article>
+</div>
 </div>
 </section>
+<aside class="side-area">
+<p class="section-label">02　/　SERVICE ACCESS</p><h2>サービス別のご利用</h2><p class="description">各サービスのページはこちらからご確認いただけます。ログイン機能が未公開のサービスは、準備が整い次第ご案内します。</p>
+<div class="service-list compact">
+<article class="service"><div><div class="service-name">folio.exam</div><p class="service-desc">高校受験サポートプラットフォーム</p></div><a class="service-action" href="https://u5kq.github.io/exam/">サービスへ ↗</a></article>
+<article class="service"><div><div class="service-name">FORMA.</div><p class="service-desc">学びを、形にする。</p></div><span class="service-action disabled">準備中</span></article>
+<article class="service"><div><div class="service-name">HOME RECEPTION</div><p class="service-desc">来訪者受付・管理システム</p></div><span class="service-action disabled">準備中</span></article>
 </div>
-<section class="support" aria-labelledby="support-title">
-<div><p class="section-label">03　/　SUPPORT</p><h2 id="support-title">安心してご利用いただくために</h2></div>
-<div><ul><li>共通アカウントの提供開始前に、登録やログインを求めることはありません。</li><li>パスワードや認証コードを第三者に共有しないでください。</li><li>folio.が案内していないページには、アカウント情報を入力しないでください。</li></ul></div>
-</section>
+</aside>
+</div>
+<section class="support"><div><p class="section-label">03　/　SUPPORT</p><h2>デモ環境について</h2></div><div><ul><li>ログイン情報は画面上に表示しているデモ専用のものを使用してください。</li><li>入力内容はサーバーへ送信されず、実際のアカウント認証も行いません。</li><li>この模擬ログインは本番用のセキュリティ機能やアクセス制御を提供するものではありません。</li></ul></div></section>
 <a class="back-link" href="index.html">← folio. 公式サイトへ戻る</a>
 </main>
-<footer><span>© 2026 folio.</span><span>IDEAS INTO VALUE.</span></footer>
-</body>
-</html>
+<footer><span>© 2026 folio.</span><span>IDEAS INTO VALUE. / DEMO</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+ const loginView=document.getElementById('loginView');
+ const memberView=document.getElementById('memberView');
+ const form=document.getElementById('loginForm');
+ const email=document.getElementById('demoEmail');
+ const password=document.getElementById('demoPassword');
+ const error=document.getElementById('formError');
+ const toast=document.getElementById('toast');
+ let toastTimer;
+ function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);}
+ function showMember(){loginView.classList.add('is-hidden');memberView.classList.add('is-active');document.querySelector('.page-heading').scrollIntoView({behavior:'smooth',block:'start'});}
+ function showLogin(){memberView.classList.remove('is-active');loginView.classList.remove('is-hidden');form.reset();error.textContent='';document.querySelector('.page-heading').scrollIntoView({behavior:'smooth',block:'start'});}
+ form.addEventListener('submit',function(event){event.preventDefault();const mail=email.value.trim().toLowerCase();const pass=password.value;if(mail==='demo@folio.local'&&pass==='folio-demo'){error.textContent='';showMember();notify('デモログインしました。');}else{error.textContent='入力内容が一致しません。ページ内のデモ用ログイン情報をご確認ください。';password.focus();}});
+ document.getElementById('fillDemo').addEventListener('click',function(){email.value='demo@folio.local';password.value='folio-demo';error.textContent='';notify('デモ用情報を入力しました。');});
+ document.getElementById('togglePassword').addEventListener('click',function(){const visible=password.type==='password';password.type=visible?'text':'password';this.textContent=visible?'隠す':'表示';this.setAttribute('aria-label',visible?'パスワードを隠す':'パスワードを表示');});
+ document.getElementById('forgotButton').addEventListener('click',function(){notify('デモ環境のため、パスワード再設定は利用できません。');});
+ document.getElementById('logoutButton').addEventListener('click',function(){showLogin();notify('ログアウトしました。');});
+})();
+</script>
+</body></html>
