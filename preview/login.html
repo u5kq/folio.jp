@@ -571,7 +571,7 @@ footer{background:#fff;border-top:1px solid #e4e3dd}
   const name=document.getElementById('profileDisplayName').value.trim();
   if(!name){document.getElementById('profileFeedback').textContent='表示名を入力してください。';return;}
   document.querySelector('.member-name').textContent=name+' 様';
-  document.querySelector('.member-hero p').innerHTML=name+' 様、ようこそ。<br>folio.のプロジェクトとメンバー情報をご案内します。';
+  document.querySelector('.member-hero p').textContent=name+' 様、ようこそ。 folio.のプロジェクトとメンバー情報をご案内します。';
   document.querySelector('.avatar').textContent=Array.from(name)[0]||'D';
   document.getElementById('profileFeedback').textContent='表示内容を更新しました。保存はされません。';
  });
@@ -582,6 +582,7 @@ footer{background:#fff;border-top:1px solid #e4e3dd}
   document.getElementById('settingsFeedback').textContent='設定を画面内に反映しました。ページを閉じると元に戻ります。';
  });
  document.getElementById('logoutButton').addEventListener('click',function(){
+  document.querySelector('[data-member-tab="overview"]').click();
   switchView('login');
   form.reset();
   clearError();
