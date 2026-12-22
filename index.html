@@ -114,6 +114,11 @@ a.project-card:hover{transform:translateY(-3px);border-color:#bdbdbd;box-shadow:
 @media(max-width:760px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.projects-grid{grid-template-columns:1fr}.project-card{min-height:145px}.projects-heading{align-items:flex-start;flex-direction:column}}
 
+
+.login-entry{max-width:1000px;margin:72px auto 34px;padding:28px;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s,box-shadow .2s}
+.login-entry:hover{border-color:#aaa;transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.04)}
+.login-entry .eyebrow{margin-bottom:10px}.login-entry h2{margin:0;font-size:clamp(24px,4vw,34px);font-weight:550;letter-spacing:-.05em}.login-entry p{margin:8px 0 0;color:#777;font-size:12px;line-height:1.8}.login-entry-cta{flex:none;border:1px solid #171717;padding:13px 20px;font-size:11px;letter-spacing:.08em;background:#171717;color:#fff}
+@media(max-width:600px){.login-entry{margin:48px auto 24px;padding:22px;align-items:flex-start;flex-direction:column}.login-entry-cta{width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -218,6 +223,8 @@ Type "help" to see available commands.</div><form class="terminal-form" id="term
 </article>
 </section>
 
+
+<a class="login-entry reveal" href="login.html" aria-label="folio. LOGIN PORTALへ"><div><p class="eyebrow">MEMBER ACCESS</p><h2>Login.</h2><p>folio.の各種サービスをご利用の方はこちら。<br>共通アカウント・サービス別ログインをご案内します。</p></div><span class="login-entry-cta">LOGIN PORTAL ↗</span></a>
 <footer><span>© 2026 folio.</span><span>Thank you.</span></footer>
 </div>
 <script>
