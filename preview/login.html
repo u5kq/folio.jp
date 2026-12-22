@@ -141,6 +141,49 @@ footer{background:#fff;border-top:1px solid #e4e3dd}
  .secondary-row{align-items:flex-start}
  .footer-inner{min-height:60px;flex-wrap:wrap;padding:15px 0}
 }
+
+/* New member registration flow */
+.auth-switch{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:23px;padding:18px 0;border-top:1px solid var(--line)}
+.auth-switch p{margin:0;font-size:11px;line-height:1.8;color:var(--sub)}
+.outline-button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:42px;padding:0 16px;border:1px solid #bdbcb4;background:transparent;color:var(--ink);font-size:10px;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.outline-button:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.register-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.7fr);gap:58px;padding:8px 0 54px}
+.register-panel{padding:24px 0;border-top:1px solid #c9c8c0;border-bottom:1px solid #c9c8c0}
+.register-steps{display:flex;align-items:center;gap:8px;margin:0 0 22px}
+.register-step{display:flex;align-items:center;gap:7px;color:#aaa99f;font-size:9px;letter-spacing:.06em}
+.register-step b{display:grid;place-items:center;width:22px;height:22px;border:1px solid #d2d1ca;border-radius:50%;font-size:9px;font-weight:500}
+.register-step.active{color:#33322d}
+.register-step.active b{background:#292923;color:#fff;border-color:#292923}
+.register-step-line{height:1px;width:30px;background:#deddd6}
+.register-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.register-grid .field:first-child{grid-column:1/-1}
+.register-help{margin:7px 0 0;font-size:9px;line-height:1.8;color:#898880}
+.password-meter{height:3px;margin-top:8px;background:#e7e6df;overflow:hidden}
+.password-meter span{display:block;width:0;height:100%;background:#77766f;transition:width .2s}
+.consent-row{display:flex;align-items:flex-start;gap:9px;margin-top:18px;font-size:10px;line-height:1.8;color:#66655e}
+.consent-row input{width:15px;height:15px;margin:2px 0 0;accent-color:#292923;flex:none}
+.consent-row a{color:inherit;text-underline-offset:3px}
+.register-side{padding-left:25px;border-left:1px solid var(--line)}
+.register-side h3{font-size:16px;font-weight:500;margin:0 0 13px}
+.register-side p,.register-side li{font-size:10px;line-height:2;color:#77766f}
+.register-side ul{padding-left:17px;margin:12px 0}
+.register-success{max-width:700px;margin:12px 0 55px;padding:35px 32px;background:#eeeee8}
+.success-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #aaa99f;border-radius:50%;font-size:18px;margin-bottom:22px}
+.register-success h2{font-size:25px;font-weight:450;letter-spacing:-.05em;margin:0 0 12px}
+.register-success p{font-size:11px;line-height:2;color:#6d6c65;margin:0 0 18px}
+.success-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media(max-width:760px){
+ .register-layout{grid-template-columns:1fr;gap:25px;padding-bottom:38px}
+ .register-side{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}
+ .register-success{padding:27px 21px}
+}
+@media(max-width:420px){
+ .auth-switch{align-items:flex-start;flex-direction:column}
+ .register-grid{grid-template-columns:1fr}
+ .register-grid .field:first-child{grid-column:auto}
+ .register-step-line{width:18px}
+}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -170,6 +213,8 @@ footer{background:#fff;border-top:1px solid #e4e3dd}
      </form>
      <div class="secondary-row"><button class="text-button" type="button" id="helpButton">ログインについて</button><button class="text-button" type="button" id="fillDemo">デモ情報を入力する</button></div>
      <details class="demo-details" id="demoDetails"><summary>デモ用ログイン情報を確認</summary><div class="demo-detail-body">メールアドレス： <code>demo@folio.local</code><br>パスワード： <code>folio-demo</code><br><button class="demo-fill" type="button" id="copyDemo">入力欄にセットする</button><br>※このページだけで使用する架空のデモ情報です。</div></details>
+     </div>
+     <div class="auth-switch"><p>はじめてご利用の方<br>デモ用の新規登録画面をお試しいただけます。</p><button class="outline-button" type="button" id="openRegister">新規登録へ <span aria-hidden="true">→</span></button></div>
     </div>
    </section>
    <aside class="side-column">
@@ -184,6 +229,36 @@ footer{background:#fff;border-top:1px solid #e4e3dd}
    </aside>
   </div>
  </div>
+ <section class="view" id="registerView" aria-labelledby="register-title">
+  <p class="overline">MEMBER / CREATE ACCOUNT</p>
+  <div class="page-intro" style="padding-top:10px"><p class="kicker">NEW MEMBER</p><h1 id="register-title">新規メンバー登録</h1><p class="lead">folio.のメンバー登録フローを体験できます。入力内容は送信・保存されず、このページ内での表示確認にのみ使用します。</p></div>
+  <div id="registerFormWrap">
+   <div class="register-layout">
+    <section>
+     <div class="register-steps" aria-label="登録手順"><span class="register-step active"><b>1</b>情報入力</span><span class="register-step-line"></span><span class="register-step"><b>2</b>内容確認</span><span class="register-step-line"></span><span class="register-step"><b>3</b>完了</span></div>
+     <div class="register-panel">
+      <div class="auth-panel-head"><h2>アカウント情報</h2><span class="pill">DEMO SIGN UP</span></div>
+      <form id="registerForm" novalidate>
+       <div class="register-grid">
+        <div class="field"><label for="registerName">表示名 <span aria-hidden="true">＊</span></label><input id="registerName" name="displayName" type="text" maxlength="24" autocomplete="off" placeholder="例：folio. member" required><p class="register-help">マイページなどで表示する名前です。実名を入力する必要はありません。</p></div>
+        <div class="field"><label for="registerEmail">メールアドレス（デモ用） <span aria-hidden="true">＊</span></label><input id="registerEmail" name="email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" placeholder="sample@folio.local" required><p class="register-help">実際に受信できるメールアドレスは入力しないでください。</p></div>
+        <div class="field"><label for="registerPassword">パスワード（デモ用） <span aria-hidden="true">＊</span></label><div class="password-control"><input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="64" placeholder="8文字以上" required><button class="show-password" type="button" data-toggle="registerPassword">表示</button></div><div class="password-meter" aria-hidden="true"><span id="passwordStrength"></span></div><p class="register-help">8〜64文字。普段使っているパスワードは使用しないでください。</p></div>
+        <div class="field"><label for="registerConfirm">パスワード（確認） <span aria-hidden="true">＊</span></label><div class="password-control"><input id="registerConfirm" name="confirm" type="password" autocomplete="new-password" minlength="8" maxlength="64" placeholder="もう一度入力" required><button class="show-password" type="button" data-toggle="registerConfirm">表示</button></div></div>
+       </div>
+       <p class="form-error" id="registerError" role="alert" aria-live="polite"></p>
+       <label class="consent-row"><input id="registerConsent" type="checkbox"><span><a href="policies.html" target="_blank" rel="noopener">利用ポリシー</a>を確認しました。これはデモ登録であり、実際の会員登録・情報保存が行われないことを理解しました。</span></label>
+       <button class="primary-button" type="submit">入力内容を確認する <span aria-hidden="true">→</span></button>
+      </form>
+     </div>
+     <div class="secondary-row"><button class="text-button" type="button" id="backToLogin">← ログイン画面へ戻る</button><span class="pill">STEP 01 / 03</span></div>
+    </section>
+    <aside class="register-side"><p class="overline">MEMBER GUIDE</p><h3>登録前にご確認ください。</h3><p>現在はサービスの画面・操作を確認するための試作です。実際のアカウントは作成されません。</p><ul><li>入力内容はサーバーへ送信されません。</li><li>ページを閉じると入力内容は引き継がれません。</li><li>メール認証・本人確認は行いません。</li><li>本登録を開始する際は、安全な認証基盤を別途導入します。</li></ul></aside>
+   </div>
+  </div>
+  <div class="register-success" id="registerSuccessWrap" hidden>
+   <div class="success-mark" aria-hidden="true">✓</div><p class="kicker">DEMO REGISTRATION / COMPLETE</p><h2>登録フローを体験しました。</h2><p>入力内容の確認が完了しました。これは模擬登録のため、アカウント・メール認証・プロフィール情報は作成または保存されていません。</p><p id="registerSummary"></p><div class="success-actions"><button class="primary-button" style="width:auto;min-width:190px;padding:0 20px;margin:0" type="button" id="registerDone">ログイン画面へ戻る</button><button class="outline-button" type="button" id="registerAgain">もう一度試す</button></div>
+  </div>
+ </section>
  <section class="view" id="memberView" aria-labelledby="dashboard-title">
   <p class="overline">MEMBER / PERSONAL SPACE</p>
   <div class="member-hero"><div class="hero-top"><span>FOLIO. MEMBER SPACE</span><span class="session-label">DEMO SESSION</span></div><div><h2 id="dashboard-title">Ideas into value.</h2><p>デモ会員 様、ようこそ。<br>folio.のプロジェクトとメンバー情報をご案内します。</p></div></div>
@@ -267,6 +342,57 @@ footer{background:#fff;border-top:1px solid #e4e3dd}
    password.focus();
   }
  });
+
+ const registerView=document.getElementById('registerView');
+ const registerForm=document.getElementById('registerForm');
+ const registerFormWrap=document.getElementById('registerFormWrap');
+ const registerSuccessWrap=document.getElementById('registerSuccessWrap');
+ const registerError=document.getElementById('registerError');
+ const registerPassword=document.getElementById('registerPassword');
+ const registerConfirm=document.getElementById('registerConfirm');
+ function switchToRegister(){
+  loginView.classList.remove('is-active');
+  memberView.classList.remove('is-active');
+  registerView.classList.add('is-active');
+  registerFormWrap.hidden=false;registerSuccessWrap.hidden=true;
+  scrollToTop();window.setTimeout(()=>document.getElementById('registerName').focus({preventScroll:true}),250);
+ }
+ function switchToLogin(){
+  registerView.classList.remove('is-active');
+  switchView('login');
+ }
+ document.getElementById('openRegister').addEventListener('click',switchToRegister);
+ document.getElementById('backToLogin').addEventListener('click',switchToLogin);
+ document.getElementById('registerDone').addEventListener('click',switchToLogin);
+ document.getElementById('registerAgain').addEventListener('click',function(){
+  registerForm.reset();registerError.textContent='';document.getElementById('passwordStrength').style.width='0';
+  registerFormWrap.hidden=false;registerSuccessWrap.hidden=true;scrollToTop();
+ });
+ document.querySelectorAll('[data-toggle]').forEach(function(toggleButton){
+  toggleButton.addEventListener('click',function(){
+   const target=document.getElementById(toggleButton.dataset.toggle);
+   const show=target.type==='password';target.type=show?'text':'password';
+   toggleButton.textContent=show?'隠す':'表示';toggleButton.setAttribute('aria-pressed',String(show));
+  });
+ });
+ registerPassword.addEventListener('input',function(){
+  const n=registerPassword.value.length;
+  document.getElementById('passwordStrength').style.width=(n===0?0:Math.min(100,n>=14?100:n>=10?75: n>=8?50:25))+'%';
+ });
+ registerForm.addEventListener('submit',function(event){
+  event.preventDefault();registerError.textContent='';
+  const name=document.getElementById('registerName').value.trim();
+  const mail=document.getElementById('registerEmail').value.trim();
+  const pass=registerPassword.value;const confirm=registerConfirm.value;
+  if(!name||!mail||!pass||!confirm){registerError.textContent='必須項目をすべて入力してください。';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){registerError.textContent='メールアドレスの形式を確認してください。';document.getElementById('registerEmail').focus();return;}
+  if(pass.length<8){registerError.textContent='パスワードは8文字以上で入力してください。';registerPassword.focus();return;}
+  if(pass!==confirm){registerError.textContent='パスワードが一致しません。確認欄を見直してください。';registerConfirm.focus();return;}
+  if(!document.getElementById('registerConsent').checked){registerError.textContent='デモ登録についての確認にチェックを入れてください。';document.getElementById('registerConsent').focus();return;}
+  document.getElementById('registerSummary').textContent='表示名：'+name+' ／ デモ用メールアドレス：'+mail;
+  registerFormWrap.hidden=true;registerSuccessWrap.hidden=false;scrollToTop();
+ });
+
  document.getElementById('fillDemo').addEventListener('click',fillDemo);
  document.getElementById('copyDemo').addEventListener('click',fillDemo);
  toggle.addEventListener('click',function(){
