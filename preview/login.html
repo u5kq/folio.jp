@@ -184,6 +184,14 @@ footer{background:#fff;border-top:1px solid #e4e3dd}
  .register-step-line{width:18px}
 }
 
+
+.register-review{max-width:700px;margin:12px 0 55px;padding:25px 28px;border-top:1px solid #c9c8c0;border-bottom:1px solid #c9c8c0}
+.register-review h2{font-size:21px;font-weight:450;margin:0 0 8px}
+.register-review>p{font-size:10px;line-height:1.9;color:#77766f;margin:0 0 18px}
+.review-line{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-top:1px solid #e5e4de;font-size:11px}
+.review-line span:first-child{color:#88877f}
+.review-line span:last-child{text-align:right;overflow-wrap:anywhere}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -254,6 +262,12 @@ footer{background:#fff;border-top:1px solid #e4e3dd}
     </section>
     <aside class="register-side"><p class="overline">MEMBER GUIDE</p><h3>登録前にご確認ください。</h3><p>現在はサービスの画面・操作を確認するための試作です。実際のアカウントは作成されません。</p><ul><li>入力内容はサーバーへ送信されません。</li><li>ページを閉じると入力内容は引き継がれません。</li><li>メール認証・本人確認は行いません。</li><li>本登録を開始する際は、安全な認証基盤を別途導入します。</li></ul></aside>
    </div>
+  </div>
+  <div class="register-review" id="registerReviewWrap" hidden>
+   <div class="register-steps" aria-label="登録手順"><span class="register-step"><b>1</b>情報入力</span><span class="register-step-line"></span><span class="register-step active"><b>2</b>内容確認</span><span class="register-step-line"></span><span class="register-step"><b>3</b>完了</span></div>
+   <p class="kicker">CHECK YOUR DETAILS</p><h2>入力内容をご確認ください。</h2><p>以下はこの画面内だけで表示する確認用情報です。確定してもサーバーへの送信や保存は行われません。</p>
+   <div class="review-line"><span>表示名</span><span id="reviewName"></span></div><div class="review-line"><span>デモ用メール</span><span id="reviewEmail"></span></div><div class="review-line"><span>パスワード</span><span>入力済み（非表示）</span></div>
+   <div class="success-actions"><button class="primary-button" style="width:auto;min-width:190px;padding:0 20px;margin:0" type="button" id="confirmRegister">この内容でデモ登録する</button><button class="outline-button" type="button" id="editRegister">入力内容を修正する</button></div>
   </div>
   <div class="register-success" id="registerSuccessWrap" hidden>
    <div class="success-mark" aria-hidden="true">✓</div><p class="kicker">DEMO REGISTRATION / COMPLETE</p><h2>登録フローを体験しました。</h2><p>入力内容の確認が完了しました。これは模擬登録のため、アカウント・メール認証・プロフィール情報は作成または保存されていません。</p><p id="registerSummary"></p><div class="success-actions"><button class="primary-button" style="width:auto;min-width:190px;padding:0 20px;margin:0" type="button" id="registerDone">ログイン画面へ戻る</button><button class="outline-button" type="button" id="registerAgain">もう一度試す</button></div>
@@ -366,7 +380,7 @@ footer{background:#fff;border-top:1px solid #e4e3dd}
  document.getElementById('registerDone').addEventListener('click',switchToLogin);
  document.getElementById('registerAgain').addEventListener('click',function(){
   registerForm.reset();registerError.textContent='';document.getElementById('passwordStrength').style.width='0';
-  registerFormWrap.hidden=false;registerSuccessWrap.hidden=true;scrollToTop();
+  registerFormWrap.hidden=false;document.getElementById('registerReviewWrap').hidden=true;registerSuccessWrap.hidden=true;scrollToTop();
  });
  document.querySelectorAll('[data-toggle]').forEach(function(toggleButton){
   toggleButton.addEventListener('click',function(){
@@ -389,8 +403,18 @@ footer{background:#fff;border-top:1px solid #e4e3dd}
   if(pass.length<8){registerError.textContent='パスワードは8文字以上で入力してください。';registerPassword.focus();return;}
   if(pass!==confirm){registerError.textContent='パスワードが一致しません。確認欄を見直してください。';registerConfirm.focus();return;}
   if(!document.getElementById('registerConsent').checked){registerError.textContent='デモ登録についての確認にチェックを入れてください。';document.getElementById('registerConsent').focus();return;}
+  document.getElementById('reviewName').textContent=name;
+  document.getElementById('reviewEmail').textContent=mail;
+  registerFormWrap.hidden=true;document.getElementById('registerReviewWrap').hidden=false;scrollToTop();
+ });
+ document.getElementById('editRegister').addEventListener('click',function(){
+  document.getElementById('registerReviewWrap').hidden=true;registerFormWrap.hidden=false;scrollToTop();
+ });
+ document.getElementById('confirmRegister').addEventListener('click',function(){
+  const name=document.getElementById('registerName').value.trim();
+  const mail=document.getElementById('registerEmail').value.trim();
   document.getElementById('registerSummary').textContent='表示名：'+name+' ／ デモ用メールアドレス：'+mail;
-  registerFormWrap.hidden=true;registerSuccessWrap.hidden=false;scrollToTop();
+  document.getElementById('registerReviewWrap').hidden=true;registerSuccessWrap.hidden=false;scrollToTop();
  });
 
  document.getElementById('fillDemo').addEventListener('click',fillDemo);
