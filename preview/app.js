@@ -20,7 +20,8 @@ const data=[
 {name:'DAYLINE',desc:'時刻をシンプルに表示する時計プロジェクト。',status:'公開中',stage:'live',url:'https://u5kq.github.io/clock/',purpose:'必要な時刻情報を、視線を移すだけで把握しやすくすること。',category:'UTILITY / TIME'},
 {name:'SEAT LABO',desc:'座席・配置を扱うツールプロジェクト。',status:'公開中',stage:'live',url:'https://u5kq.github.io/seat_labo/',purpose:'座席や配置に関する情報を整理し、扱いやすくすること。',category:'UTILITY / ORGANIZATION'},
 {name:'QR PAY',desc:'QRコードを使った決済体験・画面設計プロジェクト。',status:'企画中',stage:'project',url:'',purpose:'QRコードを利用する場面の画面構成や操作体験を検討すること。',category:'INTERACTION / CONCEPT'},
-{name:'HOME RECEPTION',desc:'受付体験をシンプルにするWebプロジェクト。',status:'公開中',stage:'live',url:'https://u5kq.github.io/home-receptio/',purpose:'来訪時の受付に必要な情報入力と案内を、わかりやすくすること。',category:'WEB / RECEPTION'}
+{name:'HOME RECEPTION',desc:'受付体験をシンプルにするWebプロジェクト。',status:'公開中',stage:'live',url:'https://u5kq.github.io/home-receptio/',purpose:'来訪時の受付に必要な情報入力と案内を、わかりやすくすること。',category:'WEB / RECEPTION'},
+ {name:'forio.teacher',desc:'教材・プリント制作、テスト制作、解答・解説制作、授業計画、デジタル黒板、クラス管理、校内共有などを支援する教師向け統合ツール。',status:'開発中',stage:'development',url:'https://u5kq.github.io/forio.teacher/',purpose:'教師の日常業務をひとつのワークスペースに整理し、授業準備からクラス運営、校内共有までを支えること。',category:'EDUCATION / TEACHER WORKSPACE'}
 ];
 const params=new URLSearchParams(location.search),item=Number(params.get('item'));
 if(location.pathname.endsWith('/project.html')&&Number.isInteger(item)&&data[item]){const p=data[item],title=document.getElementById('project-title'),desc=document.getElementById('project-desc'),statusEl=document.getElementById('project-status'),overview=document.getElementById('project-overview'),link=document.getElementById('project-link'),category=document.getElementById('project-category'),purpose=document.getElementById('project-purpose');if(title){const span=title.querySelector('span');title.textContent=p.name;if(span){title.appendChild(document.createElement('br'));title.appendChild(span);span.textContent='PROJECT FILE'}}if(desc)desc.textContent=p.desc;if(statusEl)statusEl.textContent=p.status;if(overview)overview.textContent=p.desc;if(purpose)purpose.textContent=p.purpose;if(category)category.textContent=p.category;if(link){link.replaceChildren();if(p.url){const a=document.createElement('a');a.className='text-link';a.href=p.url;a.target='_blank';a.rel='noopener';a.textContent='プロジェクトサイトを見る ↗';link.appendChild(a)}else link.textContent='外部公開リンクは現在掲載していません。'}document.title=p.name+' | folio. | アイデアを、使われる価値へ。'}
@@ -40,7 +41,8 @@ const projectInfo=[
 {name:'DAYLINE',category:'UTILITY / TIME',status:'公開中',summary:'時刻をシンプルに表示する時計プロジェクト。',purpose:'必要な時刻情報を、視線を移すだけで把握しやすくすること。',stage:'公開中のプロジェクトです。実際のサイトで現在の内容をご確認ください。',url:'https://u5kq.github.io/clock/',cover:'https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=1800&q=85',alt:'時刻を感じさせる時計'},
 {name:'SEAT LABO',category:'UTILITY / ORGANIZATION',status:'公開中',summary:'座席・配置に関する情報を扱うツールプロジェクト。',purpose:'座席や配置の情報を整理し、扱いやすくすること。',stage:'公開中のプロジェクトです。実際のサイトで現在の内容をご確認ください。',url:'https://u5kq.github.io/seat_labo/',cover:'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1800&q=85',alt:'整然とした空間'},
 {name:'QR PAY',category:'INTERACTION / CONCEPT',status:'企画中',summary:'QRコードを使った決済体験・画面設計のプロジェクト。',purpose:'QRコードを利用する場面の画面構成や操作体験を検討すること。',stage:'企画段階です。決済サービスとして提供中ではありません。',url:'',cover:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=85',alt:'スマートフォンを使った決済イメージ'},
-{name:'HOME RECEPTION',category:'WEB / RECEPTION',status:'公開中',summary:'来訪時の受付体験をシンプルにするWebプロジェクト。',purpose:'受付に必要な情報入力と案内を、わかりやすくすること。',stage:'公開中のプロジェクトです。実際のサイトで現在の内容をご確認ください。',url:'https://u5kq.github.io/home-receptio/',cover:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85',alt:'落ち着いた受付・ワークスペース'}
+{name:'HOME RECEPTION',category:'WEB / RECEPTION',status:'公開中',summary:'来訪時の受付体験をシンプルにするWebプロジェクト。',purpose:'受付に必要な情報入力と案内を、わかりやすくすること。',stage:'公開中のプロジェクトです。実際のサイトで現在の内容をご確認ください。',url:'https://u5kq.github.io/home-receptio/',cover:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85',alt:'落ち着いた受付・ワークスペース'},
+ {name:'forio.teacher',category:'EDUCATION / TEACHER WORKSPACE',status:'開発中',summary:'教材・プリント制作、テスト制作、解答・解説制作、授業計画、デジタル黒板、クラス管理、校内共有などを支援する教師向け統合ツール。',purpose:'教師の日常業務をひとつのワークスペースに整理し、授業準備からクラス運営、校内共有までを支えること。',stage:'開発中です。教師の日常業務を支援する統合ツールとして開発を進めています。掲載内容には構想・開発段階の機能が含まれ、すべての機能が提供済みという意味ではありません。',url:'https://u5kq.github.io/forio.teacher/',cover:'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=85',alt:'授業準備を行う教室'}
 ];
 const params=new URLSearchParams(location.search),idx=Number(params.get('item')),p=Number.isInteger(idx)?projectInfo[idx]:null;
 if(p&&document.getElementById('project-title')){
@@ -68,7 +70,7 @@ const addMessage=(text,who)=>{const el=document.createElement('div');el.classNam
 const answer=q=>{
 const s=q.toLowerCase();
 if(/folio\.について|folioとは|何のサイト|何をして/.test(s))return 'folio.（フォリオ）は、デジタルプロダクトや新しい体験を企画・設計する個人のスタジオプロジェクトです。「アイデアを、使われる価値へ。」を掲げ、目的・情報・使いやすさを大切にしています。詳しくは「folio.について」をご覧ください。';
-if(/プロジェクト|一覧|何がある|作品/.test(s)){return '掲載中のプロジェクトは11件です。学び、日常のツール、デジタル制作、受付や操作体験などの領域があります。「プロジェクト」ページで名前検索や進捗による絞り込みができます。';}
+if(/プロジェクト|一覧|何がある|作品/.test(s)){return '掲載中のプロジェクトは12件です。学び、日常のツール、デジタル制作、受付や操作体験などの領域があります。「プロジェクト」ページで名前検索や進捗による絞り込みができます。';}
 if(/公開|開発|企画|構想|状態|進捗/.test(s)){return '各プロジェクトは「公開中」「開発中」「企画中」「構想」に分けて掲載しています。開発中・企画中・構想の機能は、提供済みとは限りません。各プロジェクト詳細で状態をご確認ください。';}
 if(/問い合わせ|連絡|メール|相談/.test(s))return 'お問い合わせページはありますが、現在は送信窓口を準備中です。メッセージ送信機能はまだ利用できません。受付開始時にページ上でお知らせします。';
 if(/exam|受験|学習/.test(s))return 'folio.examは、受験に向けた情報を整理し、必要な情報を探しやすくする学習支援プロジェクトです。公開サイトは https://u5kq.github.io/exam/ です。';
@@ -114,7 +116,8 @@ const entries=[
  {title:'DAYLINE',desc:'時刻を見やすく表示するツール',url:'project.html?item=7',keys:'時計 time'},
  {title:'SEAT LABO',desc:'座席・配置を扱うツール',url:'project.html?item=8',keys:'座席 配置'},
  {title:'QR PAY',desc:'QRコードを使った体験設計',url:'project.html?item=9',keys:'QR 決済'},
- {title:'HOME RECEPTION',desc:'受付体験をシンプルにする',url:'project.html?item=10',keys:'受付 reception'}
+ {title:'HOME RECEPTION',desc:'受付体験をシンプルにする',url:'project.html?item=10',keys:'受付 reception'},
+ {title:'forio.teacher',desc:'教師の日常業務を支援する統合ワークスペース（開発中）',url:'project.html?item=11',keys:'教師 教材 プリント テスト 授業計画 デジタル黒板 クラス管理 校内共有'}
 ];
 const overlay=document.createElement('div');overlay.id='folio-search';overlay.className='folio-search';overlay.hidden=true;
 overlay.innerHTML='<div class="folio-search-backdrop" data-search-close></div><section class="folio-search-panel" role="dialog" aria-modal="true" aria-labelledby="folio-search-title"><div class="folio-search-head"><div><p>FOLIO. / SEARCH</p><h2 id="folio-search-title">サイト内検索</h2></div><button type="button" class="folio-search-close" data-search-close aria-label="検索を閉じる">×</button></div><label class="folio-search-field"><span aria-hidden="true">⌕</span><input id="folio-search-input" type="search" placeholder="キーワードで探す" autocomplete="off"><kbd>ESC</kbd></label><p class="folio-search-hint">ページ・プロジェクト名・内容から検索できます。</p><div class="folio-search-results" id="folio-search-results" role="listbox" aria-label="検索結果"></div><div class="folio-search-foot"><span>ページを選択して移動</span><span>ESC CLOSE</span></div></section>';
