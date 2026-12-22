@@ -33,6 +33,30 @@
 @media(max-width:800px){.header nav>a.nav-login,.header nav>a.nav-login:link,.header nav>a.nav-login:visited{width:100%!important;height:42px!important;min-height:42px!important;min-width:0!important;padding:0 13px!important;margin:0!important;justify-content:center!important;border:1px solid #292821!important;background:transparent!important;color:#292821!important}.header nav>a.nav-contact{height:auto!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important}}
 </style>
 
+<style id="folio-top-login-contrast">
+/* TOP only: outlined member button stays legible over the photographic hero */
+body#top .header nav>a.nav-login,
+body#top .header nav>a.nav-login:link,
+body#top .header nav>a.nav-login:visited{
+ color:#fff!important;border-color:rgba(255,255,255,.92)!important;
+ background:transparent!important;
+}
+body#top .header nav>a.nav-login b{color:#fff!important}
+body#top .header nav>a.nav-login:hover,
+body#top .header nav>a.nav-login:focus-visible{
+ color:#292821!important;background:#fff!important;border-color:#fff!important;
+}
+body#top .header nav>a.nav-login:hover b,
+body#top .header nav>a.nav-login:focus-visible b{color:#292821!important}
+@media(max-width:800px){
+ body#top .header nav>a.nav-login,
+ body#top .header nav>a.nav-login:link,
+ body#top .header nav>a.nav-login:visited{
+  color:#fff!important;border-color:rgba(255,255,255,.92)!important;background:transparent!important
+ }
+ body#top .header nav>a.nav-login b{color:#fff!important}
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">本文へ</a>
