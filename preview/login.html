@@ -193,6 +193,54 @@ footer{background:#fff;border-top:1px solid #e4e3dd}
 .review-line span:last-child{text-align:right;overflow-wrap:anywhere}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Login page layout refinement — clear hierarchy and responsive balance */
+#loginView .main-layout{
+  grid-template-columns:minmax(0,1.16fr) minmax(275px,.72fr);
+  gap:clamp(42px,7vw,92px);
+  align-items:start;
+  padding-top:17px;
+}
+#loginView [aria-labelledby="login-title"]{min-width:0;max-width:650px}
+#loginView .auth-panel{
+  margin-top:23px;
+  padding:25px 27px 23px;
+  border:1px solid #deddd6;
+  background:#fff;
+}
+#loginView .auth-panel-head{margin-bottom:18px}
+#loginView .field{margin-top:19px}
+#loginView .field input{height:52px}
+#loginView .primary-button{height:54px;margin-top:12px}
+#loginView .secondary-row{margin-top:19px}
+#loginView .demo-details{margin-top:18px}
+#loginView .auth-switch{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  margin-top:13px;padding:17px 18px;border:1px solid #deddd6;background:#f0f0eb;
+}
+#loginView .auth-switch p{font-size:10px;line-height:1.9;color:#66655e}
+#loginView .auth-switch .outline-button{min-height:42px;padding:0 15px}
+#loginView .side-column{padding-left:25px;margin-top:3px}
+#loginView .side-column .section-title{font-size:20px}
+#loginView .service-row{padding:19px 0}
+#loginView .side-note{margin-top:22px}
+#loginView .overline{margin-bottom:13px}
+@media(min-width:1100px){
+  #loginView .main-layout{padding-bottom:66px}
+  #loginView .side-column{position:relative;top:4px}
+}
+@media(max-width:760px){
+  #loginView .main-layout{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:5px}
+  #loginView .auth-panel{padding:21px 18px 19px;margin-top:19px}
+  #loginView .auth-switch{align-items:flex-start;flex-direction:column;padding:15px 16px}
+  #loginView .auth-switch .outline-button{width:100%}
+  #loginView .side-column{padding:24px 0 0;border-left:0;border-top:1px solid var(--line);margin-top:0}
+}
+@media(max-width:390px){
+  #loginView .auth-panel{padding-left:14px;padding-right:14px}
+  #loginView .secondary-row{align-items:flex-start;flex-direction:column;gap:12px}
+}
+
 </style>
 </head>
 <body>
