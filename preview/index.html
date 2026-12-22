@@ -9,10 +9,21 @@
 <style>
 .login-portal-entry{margin:0 auto 0;padding:42px 24px;background:#f7f7f7;border-top:1px solid #e8e8e8;text-align:center}.login-portal-entry .login-portal-inner{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:left}.login-portal-entry p{margin:0 0 8px;font-size:10px;letter-spacing:.16em;color:#777}.login-portal-entry h2{margin:0;font-size:clamp(21px,3vw,30px);font-weight:500;letter-spacing:-.04em}.login-portal-entry .login-portal-desc{margin:9px 0 0;font-size:12px;line-height:1.8;color:#777;letter-spacing:0}.login-portal-entry a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:#171717;color:#fff;text-decoration:none;font-size:11px;letter-spacing:.08em}.login-portal-entry a:hover{opacity:.78}@media(max-width:650px){.login-portal-entry{padding:34px 20px}.login-portal-entry .login-portal-inner{align-items:flex-start;flex-direction:column;gap:20px}.login-portal-entry a{width:100%}}
 </style>
-</head>
+<style>
+/* Header member login entry */
+.header nav .nav-login{display:inline-flex;align-items:center;justify-content:center;gap:15px;padding:12px 17px;border:1px solid #292821;background:#292821;color:#fff;font-size:11px;letter-spacing:.04em;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.header nav .nav-login:after{display:none}
+.header nav .nav-login b{font-size:14px;font-weight:400;color:#fff}
+.header nav .nav-login:hover{background:#fff;color:#292821;border-color:#292821}
+.header nav .nav-login:hover b{color:#292821}
+@media(max-width:800px){
+ .header nav .nav-login{display:flex;justify-content:space-between;margin-top:2px;padding:14px 16px;border:1px solid #292821;background:#292821;color:#fff}
+ .header nav .nav-login:hover{background:#fff;color:#292821}
+}
+</style></head>
 <body id="top">
 <a class="skip" href="#main">本文へ</a>
-<header class="header"><a class="brand" href="index.html" aria-label="folio. トップページ"><span class="brand-name">folio.</span></a><button class="menu" id="menu" aria-expanded="false" aria-controls="nav">メニュー <span>＋</span></button><nav id="nav"><a href="index.html" aria-current="page">トップ</a><a href="projects.html">プロジェクト</a><a href="about.html" class="nav-about">folio.について</a><a href="news.html">お知らせ</a><a class="nav-contact" href="contact.html">お問い合わせ <b>↗</b></a></nav><div class="folio-mega-menu" aria-label="folio. サイトメニュー"><div class="folio-mega-group"><p>ABOUT / folio.</p><a href="about.html">folio.について</a><a href="projects.html">プロジェクト一覧</a><a href="faq.html">よくある質問</a></div><div class="folio-mega-group"><p>PROJECTS / WORKS</p><a href="projects.html">プロダクトを見る</a><a href="about.html">制作の考え方</a><a href="contact.html">プロジェクトについて相談する</a></div><div class="folio-mega-group"><p>INFORMATION / JOURNAL</p><a href="news.html">お知らせ・更新情報</a><a href="policies.html">利用ポリシー</a><a href="contact.html">お問い合わせ</a></div></div></header>
+<header class="header"><a class="brand" href="index.html" aria-label="folio. トップページ"><span class="brand-name">folio.</span></a><button class="menu" id="menu" aria-expanded="false" aria-controls="nav">メニュー <span>＋</span></button><nav id="nav"><a href="index.html" aria-current="page">トップ</a><a href="projects.html">プロジェクト</a><a href="about.html" class="nav-about">folio.について</a><a href="news.html">お知らせ</a><a class="nav-contact" href="contact.html">お問い合わせ <b>↗</b></a><a class="nav-login" href="login.html">ログイン <b>↗</b></a></nav><div class="folio-mega-menu" aria-label="folio. サイトメニュー"><div class="folio-mega-group"><p>ABOUT / folio.</p><a href="about.html">folio.について</a><a href="projects.html">プロジェクト一覧</a><a href="faq.html">よくある質問</a></div><div class="folio-mega-group"><p>PROJECTS / WORKS</p><a href="projects.html">プロダクトを見る</a><a href="about.html">制作の考え方</a><a href="contact.html">プロジェクトについて相談する</a></div><div class="folio-mega-group"><p>INFORMATION / JOURNAL</p><a href="news.html">お知らせ・更新情報</a><a href="policies.html">利用ポリシー</a><a href="contact.html">お問い合わせ</a></div></div></header>
 <main id="main">
 <section class="hero-photo hero-photo--full folio-muji-hero" aria-labelledby="hero-title">
   <div class="folio-muji-visual">
