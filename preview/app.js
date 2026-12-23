@@ -8,7 +8,7 @@ const revealItems=document.querySelectorAll('.reveal,.feature-card,.viewpoint-ca
 if('IntersectionObserver'in window&&!reduce){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -36px 0px'});revealItems.forEach(el=>{el.classList.add('will-reveal');observer.observe(el)})}else revealItems.forEach(el=>el.classList.add('is-visible'));
 const search=document.getElementById('project-search'),rows=[...document.querySelectorAll('[data-project]')],filters=[...document.querySelectorAll('[data-filter]')],count=document.getElementById('project-count'),empty=document.getElementById('empty-state');let status='all';
 function updateProjects(){const q=(search?.value||'').trim().toLocaleLowerCase('ja');let shown=0;rows.forEach(row=>{const matchStatus=status==='all'||row.dataset.status===status;const matchText=!q||(row.dataset.search||row.textContent).toLocaleLowerCase('ja').includes(q);const visible=matchStatus&&matchText;row.hidden=!visible;if(visible)shown++});if(count)count.textContent=shown+' / '+rows.length+' PROJECTS';if(empty)empty.hidden=shown!==0}
-filters.forEach(btn=>btn.addEventListener('click',()=>{status=btn.dataset.filter;filters.forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});updateProjects()}));search?.addEventListener('input',updateProjects);if(rows.length)updateProjects();
+filters.forEach(btn=>btn.addEventListener('click',()=>{status=btn.dataset.filter;filters.forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});updateProjects()}));search?.addEventListener('input',updateProjects);const total=document.getElementById('projects-total');if(total)total.textContent=String(rows.length);if(rows.length)updateProjects();
 const data=[
 {name:'folio.exam',desc:'受験に向けた情報を整理し、必要な情報へアクセスしやすくする学習支援プロジェクト。',status:'公開中',stage:'live',url:'https://u5kq.github.io/exam/',purpose:'学習や受験に関する情報を、見つけやすく・扱いやすく整理すること。',category:'LEARNING / INFORMATION DESIGN'},
 {name:'folio.calendar',desc:'日々の予定やスケジュールを整理するカレンダープロジェクト。',status:'公開中',stage:'live',url:'https://u5kq.github.io/folio-calendar/',purpose:'日付と予定をひとつの場所で把握し、毎日の見通しを立てやすくすること。',category:'DAILY TOOLS / ORGANIZATION'},
@@ -80,7 +80,7 @@ const addMessage=(text,who)=>{const el=document.createElement('div');el.classNam
 const answer=q=>{
 const s=q.toLowerCase();
 if(/folio\.について|folioとは|何のサイト|何をして/.test(s))return 'folio.（フォリオ）は、デジタルプロダクトや新しい体験を企画・設計する個人のスタジオプロジェクトです。「アイデアを、使われる価値へ。」を掲げ、目的・情報・使いやすさを大切にしています。詳しくは「folio.について」をご覧ください。';
-if(/プロジェクト|一覧|何がある|作品/.test(s)){return '掲載中のプロジェクトは16件です。学び、日常のツール、デジタル制作、受付や操作体験などの領域があります。「プロジェクト」ページで名前検索や進捗による絞り込みができます。';}
+if(/プロジェクト|一覧|何がある|作品/.test(s)){return '掲載中のプロジェクトは17件です。学び、日常のツール、デジタル制作、受付や操作体験などの領域があります。「プロジェクト」ページで名前検索や進捗による絞り込みができます。';}
 if(/公開|開発|企画|構想|状態|進捗/.test(s)){return '各プロジェクトは「公開中」「開発中」「企画中」「構想」に分けて掲載しています。開発中・企画中・構想の機能は、提供済みとは限りません。各プロジェクト詳細で状態をご確認ください。';}
 if(/問い合わせ|連絡|メール|相談/.test(s))return 'お問い合わせページはありますが、現在は送信窓口を準備中です。メッセージ送信機能はまだ利用できません。受付開始時にページ上でお知らせします。';
 if(/exam|受験|学習/.test(s))return 'folio.examは、受験に向けた情報を整理し、必要な情報を探しやすくする学習支援プロジェクトです。公開サイトは https://u5kq.github.io/exam/ です。';
