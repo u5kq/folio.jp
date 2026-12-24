@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="folio. — アイデアを、使われる価値へ。デジタルプロダクトを企画・開発するプロダクトスタジオ。">
+<title>folio. — Ideas into meaningful experiences.</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f7f5;--white:#fff;--ink:#171715;--muted:#777772;--line:#deded8;--soft:#eeeee9;--serif:Georgia,"Times New Roman",serif;--sans:"DM Sans","Noto Sans JP",-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit}button{font:inherit}.wrap{width:min(100% - 64px,1280px);margin:auto}.topline{height:32px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:.13em;text-transform:uppercase}.topline span:last-child{font-variant-numeric:tabular-nums}.header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:30px;font-weight:700;letter-spacing:-.095em;text-decoration:none}.brand small{font-size:9px;letter-spacing:.14em;font-weight:500;margin-left:12px;color:var(--muted)}.nav{display:flex;align-items:center;gap:34px}.nav a{font-size:11px;text-decoration:none;color:#5e5e59;transition:color .2s}.nav a:hover{color:#000}.nav .contact{border:1px solid var(--ink);padding:11px 16px;color:var(--ink)}.menu{display:none;border:0;background:none;font-size:11px;letter-spacing:.1em}.hero{padding:clamp(76px,12vw,158px) 0 94px;border-bottom:1px solid var(--line)}.eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.17em;color:var(--muted);text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:1px;background:currentColor}.hero h1{max-width:1040px;margin:32px 0 30px;font-size:clamp(56px,10.3vw,142px);line-height:.94;letter-spacing:-.085em;font-weight:500}.hero h1 em{font-family:var(--serif);font-weight:400;letter-spacing:-.075em}.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}.hero-copy{max-width:470px;margin:0;color:#65655f;font-size:14px;line-height:2.1}.hero-index{font-family:var(--serif);font-size:13px;color:var(--muted);white-space:nowrap}.statement{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;padding:76px 0 90px;border-bottom:1px solid var(--line)}.section-label{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}.statement h2{margin:0;max-width:760px;font-size:clamp(27px,4vw,48px);line-height:1.55;letter-spacing:-.055em;font-weight:500}.statement h2 span{color:#999}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}.section-head h2{margin:10px 0 0;font-size:clamp(38px,6vw,68px);font-weight:500;letter-spacing:-.075em;line-height:1}.section-no{font-family:var(--serif);font-size:13px;color:var(--muted)}.selected{padding:92px 0 100px;border-bottom:1px solid var(--line)}.feature-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.feature{position:relative;min-height:440px;background:#e8e8e2;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;padding:30px;transition:transform .35s}.feature:hover{transform:translateY(-4px)}.feature.dark{background:#20201e;color:#f6f6f1}.feature.light{background:#e9e9e4}.feature-art{position:absolute;inset:0;pointer-events:none;overflow:hidden}.orb{position:absolute;width:390px;height:390px;border:1px solid rgba(30,30,25,.2);border-radius:50%;right:-42px;top:50px}.orb:before,.orb:after{content:"";position:absolute;border:1px solid rgba(30,30,25,.17);border-radius:50%;inset:35px}.orb:after{inset:85px}.dark .orb{border-color:rgba(255,255,255,.2)}.dark .orb:before,.dark .orb:after{border-color:rgba(255,255,255,.16)}.feature-top,.feature-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:20px;align-items:center}.tag{font-size:9px;letter-spacing:.14em;text-transform:uppercase}.arrow{width:38px;height:38px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:16px;transition:transform .25s}.feature:hover .arrow{transform:rotate(45deg)}.feature-name{position:relative;z-index:1;font-size:clamp(40px,6vw,76px);font-weight:600;letter-spacing:-.08em;line-height:1}.feature-desc{position:relative;z-index:1;max-width:310px;margin:12px 0 0;font-size:12px;line-height:1.9;opacity:.72}.feature-stack{display:grid;grid-template-rows:1fr 1fr;gap:16px}.feature-stack .feature{min-height:212px}.feature-stack .feature-name{font-size:clamp(34px,4vw,52px)}.feature-stack .orb{width:230px;height:230px;right:-50px;top:20px}.all-projects{padding:94px 0 100px;border-bottom:1px solid var(--line)}.project-list{border-top:1px solid var(--line)}.project-row{display:grid;grid-template-columns:70px 1fr 1.1fr 40px;align-items:center;gap:20px;padding:22px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,background .25s}.project-row:hover{padding-left:14px;padding-right:14px;background:rgba(255,255,255,.55)}.project-num{font-family:var(--serif);font-size:13px;color:#999}.project-title{font-size:clamp(19px,2.4vw,27px);font-weight:500;letter-spacing:-.055em}.project-type{font-size:10px;letter-spacing:.11em;color:var(--muted);text-transform:uppercase}.project-arrow{font-size:18px;text-align:right}.about{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;padding:92px 0 100px;border-bottom:1px solid var(--line)}.about-copy{max-width:650px}.about-copy p{margin:0 0 18px;color:#66665f;font-size:14px;line-height:2.1}.about-copy .big{font-size:clamp(24px,3vw,36px);line-height:1.6;color:var(--ink);letter-spacing:-.045em}.journal{padding:90px 0 100px;border-bottom:1px solid var(--line)}.journal-card{display:grid;grid-template-columns:140px 1fr 40px;gap:24px;align-items:center;padding:25px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none}.journal-date{font-family:var(--serif);font-size:13px;color:var(--muted)}.journal-title{font-size:clamp(17px,2.2vw,25px);letter-spacing:-.035em}.journal-desc{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.8}.footer{padding:48px 0 28px}.footer-top{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;padding-bottom:52px}.footer-brand{font-size:42px;font-weight:700;letter-spacing:-.1em}.footer-line{margin-top:14px;color:var(--muted);font-size:11px}.footer-nav{display:flex;gap:26px;flex-wrap:wrap}.footer-nav a{font-size:10px;color:#666;text-decoration:none}.footer-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:18px;color:#999;font-size:9px;letter-spacing:.08em}.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.wrap{width:min(100% - 40px,1280px)}.topline{font-size:8px}.header{height:70px}.brand{font-size:27px}.brand small{display:none}.nav{display:none;position:absolute;z-index:5;top:102px;left:0;right:0;padding:22px 20px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:22px}.nav.open{display:flex}.menu{display:block}.hero{padding:78px 0 68px}.hero h1{font-size:clamp(54px,13vw,94px)}.hero-bottom{align-items:flex-start;flex-direction:column}.statement,.about{grid-template-columns:1fr;gap:25px;padding:60px 0 68px}.selected,.all-projects,.journal{padding:65px 0 72px}.feature-grid{grid-template-columns:1fr}.feature{min-height:350px}.feature-stack{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.feature-stack .feature{min-height:210px;padding:18px}.feature-stack .feature-name{font-size:34px}.feature-stack .feature-desc{font-size:10px}.project-row{grid-template-columns:34px 1fr 30px;gap:10px;padding:19px 0}.project-type{display:none}.journal-card{grid-template-columns:90px 1fr 20px;gap:12px}.footer-top{flex-direction:column}.footer-nav{gap:18px}.footer-bottom{font-size:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+
+/* Preview refinement — editorial minimal system */
+:root{--paper:#f8f8f6;--ink:#191918;--muted:#777771;--line:#e2e2dc;--soft:#efefe9;--serif:"Times New Roman",Georgia,serif}
+html{scroll-padding-top:92px}
+body{background:var(--paper)}
+.wrap{width:min(100% - 72px,1240px)}
+.topline{height:30px;font-size:8px;letter-spacing:.16em}
+.header{position:sticky;top:0;z-index:30;height:76px;background:rgba(248,248,246,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand{font-size:32px;letter-spacing:-.105em}
+.nav{gap:28px}
+.nav a{font-size:10px;letter-spacing:.09em}
+.nav .contact{padding:10px 15px}
+.command-trigger{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 10px;font:9px var(--sans);letter-spacing:.06em;cursor:pointer}
+.command-trigger:hover{border-color:var(--ink);color:var(--ink)}
+.hero{padding:clamp(86px,11vw,142px) 0 64px}
+.hero h1{font-size:clamp(54px,8.7vw,112px);line-height:1.13;letter-spacing:-.075em;font-weight:500;margin:30px 0 28px}
+.hero h1 em{font-family:var(--sans);font-weight:500;color:#85857d;letter-spacing:-.08em}
+.hero-bottom{align-items:flex-end}
+.hero-copy{font-size:13px;line-height:2.15;max-width:510px}
+.hero-actions{display:flex;gap:9px;flex-wrap:wrap}
+.hero-primary,.hero-secondary{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:0 17px;text-decoration:none;font-size:10px;letter-spacing:.04em;transition:background .2s,color .2s,transform .2s}
+.hero-primary{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+.hero-primary:hover{background:#444;color:#fff;transform:translateY(-2px)}
+.hero-secondary{border:1px solid var(--line);color:var(--ink)}
+.hero-secondary:hover{border-color:var(--ink);transform:translateY(-2px)}
+.hero-art{margin-top:clamp(54px,7vw,84px);padding:22px 26px 17px;background:#e9e9e3;border:1px solid #deded7;overflow:hidden;position:relative;min-height:350px}
+.hero-art-top,.hero-art-bottom{display:flex;justify-content:space-between;gap:12px;color:#77776f;font:8px var(--sans);letter-spacing:.16em}
+.hero-art-main{min-height:270px;display:flex;align-items:center;justify-content:space-between;position:relative}
+.hero-art-copy{position:relative;z-index:2;padding:30px 0}
+.hero-art-kicker{display:block;font-size:8px;letter-spacing:.18em;color:#73736b;margin-bottom:18px}
+.hero-art-copy strong{display:block;font-size:clamp(38px,6.5vw,76px);line-height:.94;letter-spacing:-.075em;font-weight:500}
+.hero-art-copy strong i{font-family:var(--serif);font-weight:400;color:#85857b}
+.hero-art-caption{display:block;margin-top:20px;color:#77776f;font-size:11px}
+.hero-orbit{position:absolute;width:min(38vw,390px);height:min(38vw,390px);min-width:235px;min-height:235px;right:5%;top:50%;transform:translateY(-50%);border:1px solid rgba(48,48,42,.2);border-radius:50%;display:grid;place-items:center}
+.hero-orbit i{position:absolute;border:1px solid rgba(48,48,42,.18);border-radius:50%;inset:12%}
+.hero-orbit i:nth-child(2){inset:25%}.hero-orbit i:nth-child(3){inset:38%}
+.hero-orbit b{font-size:clamp(70px,12vw,140px);font-weight:500;letter-spacing:-.12em;color:#272722}
+.hero-art-bottom{padding-top:14px;border-top:1px solid rgba(50,50,45,.15)}
+.statement{padding:82px 0 92px}
+.statement h2{font-size:clamp(27px,4vw,46px);line-height:1.6;letter-spacing:-.06em}
+.selected,.all-projects,.journal{padding-top:88px;padding-bottom:94px}
+.feature{border-radius:0;min-height:450px}
+.feature-stack .feature{min-height:217px}
+.feature-name{font-weight:500}
+.feature-grid{gap:13px}
+.feature-stack{gap:13px}
+.orb{opacity:.8}
+.project-row{padding:24px 6px;grid-template-columns:58px 1fr 1fr 32px}
+.project-title{font-weight:500}
+.project-row:hover{background:rgba(255,255,255,.65)}
+.about{padding:88px 0 96px}
+.about-copy .big{font-size:clamp(27px,3.5vw,42px)}
+.about-copy p{font-size:13px}
+.journal-card{padding:26px 0}
+.footer{padding-top:42px}
+.footer-brand{font-size:46px}
+a:focus-visible,button:focus-visible{outline:2px solid #777;outline-offset:4px}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:#191918;color:#fff;padding:12px 16px}
+.skip-link:focus{top:10px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.command-backdrop{position:fixed;inset:0;z-index:80;display:none;align-items:flex-start;justify-content:center;padding:16vh 20px 20px;background:rgba(20,20,18,.38);backdrop-filter:blur(5px)}
+.command-backdrop.open{display:flex}
+.command-box{width:min(100%,520px);background:var(--paper);border:1px solid var(--line);box-shadow:0 24px 80px rgba(0,0,0,.18)}
+.command-box input{width:100%;height:58px;padding:0 20px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;outline:none}
+.command-list{padding:8px}
+.command-list a{display:flex;justify-content:space-between;padding:13px 12px;text-decoration:none;font-size:12px;color:var(--ink)}
+.command-list a:hover,.command-list a:focus{background:var(--soft)}
+.command-list small{color:var(--muted);font-size:9px;letter-spacing:.1em}
+@media(max-width:760px){
+ .wrap{width:min(100% - 40px,1240px)}
+ .header{height:70px}
+ .nav{top:100px}
+ .hero{padding:68px 0 50px}
+ .hero h1{font-size:clamp(48px,12.4vw,76px);line-height:1.18}
+ .hero-bottom{gap:20px}
+ .hero-actions{width:100%}
+ .hero-primary,.hero-secondary{flex:1}
+ .hero-art{margin-top:42px;padding:17px 17px 13px;min-height:280px}
+ .hero-art-main{min-height:220px}
+ .hero-art-copy strong{font-size:clamp(38px,10vw,58px)}
+ .hero-orbit{right:-8%;opacity:.7}
+ .hero-art-bottom{font-size:7px;letter-spacing:.08em}
+ .statement,.about{padding:58px 0 66px}
+ .selected,.all-projects,.journal{padding:64px 0 72px}
+ .feature{min-height:330px}
+ .feature-stack .feature{min-height:205px}
+ .project-row{grid-template-columns:32px 1fr 24px;gap:10px;padding:20px 2px}
+ .project-type{display:none}
+ .journal-card{grid-template-columns:82px 1fr 18px;gap:10px}
+ .command-trigger{display:none}
+}
+@media(max-width:420px){.hero-art-bottom span:last-child{display:none}.hero-art-copy strong{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.hero-primary,.hero-secondary,.feature,.project-row{transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="skip-link" href="#main-content">本文へ移動</a><div class="topline"><span>FOLIO. / DIGITAL PRODUCT STUDIO</span><span>IDEAS → PRODUCTS → EXPERIENCE</span></div>
+<header class="header">
+<a class="brand" href="#top" aria-label="folio. home">folio.<small>PRODUCT STUDIO</small></a>
+<nav class="nav" id="nav" aria-label="メインナビゲーション"><a href="#projects">PROJECTS</a><a href="#about">ABOUT</a><a href="#journal">NEWS</a><button class="command-trigger" type="button" data-command-open>⌘ K</button><a class="contact" href="#footer">CONTACT ↗</a></nav>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav">MENU +</button>
+</header>
+<main id="top"><span id="main-content" class="visually-hidden">folio. 公式サイト</span>
+<section class="hero">
+<div class="eyebrow">A DIGITAL PRODUCT STUDIO</div>
+<h1>アイデアを、<br><em>使われる価値へ。</em></h1>
+<div class="hero-bottom"><p class="hero-copy">folio.は、日常の小さな気づきから、デジタルプロダクトを企画・設計・開発するスタジオです。見た目だけでなく、使う人の毎日に残る体験を考えます。</p><div class="hero-actions"><a class="hero-primary" href="#projects">プロダクトを見る <span>↗</span></a><a class="hero-secondary" href="#about">folio.について</a></div></div>
+<div class="hero-art" aria-label="folio.のプロダクトを表すビジュアル">
+  <div class="hero-art-top"><span>FOLIO. / SELECTED UNIVERSE</span><span>01 — 03</span></div>
+  <div class="hero-art-main"><div class="hero-art-copy"><span class="hero-art-kicker">THOUGHTFULLY MADE, USEFULLY USED.</span><strong>Make<br>room for<br><i>better ideas.</i></strong><span class="hero-art-caption">小さなアイデアから、日々を変えるプロダクトへ。</span></div><div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i><b>f.</b></div></div>
+  <div class="hero-art-bottom"><span>EDUCATION</span><span>PRODUCTIVITY</span><span>CREATIVE TOOLS</span><span>JAPAN / DIGITAL</span></div>
+</div>
+</section>
+<section class="statement reveal"><div class="section-label">OUR PHILOSOPHY<br>01 / THINKING</div><h2>つくることが、目的ではない。<br><span>誰かの毎日に届き、使われ、役に立つ。</span><br>その先まで、丁寧に考える。</h2></section>
+<section class="selected reveal" id="projects">
+<div class="section-head"><div><div class="section-label">SELECTED WORKS</div><h2>Selected projects.</h2></div><span class="section-no">02 / SELECTED</span></div>
+<div class="feature-grid">
+<a class="feature dark" href="https://u5kq.github.io/forma/" target="_blank" rel="noopener noreferrer"><div class="feature-art"><div class="orb"></div></div><div class="feature-top"><span class="tag">01 — Learning platform</span><span class="arrow">↗</span></div><div><div class="feature-name">FORMA.</div><p class="feature-desc">学びを、形にする。教材制作と学習体験を支えるプラットフォーム。</p></div></a>
+<div class="feature-stack">
+<a class="feature light" href="https://u5kq.github.io/exam/" target="_blank" rel="noopener noreferrer"><div class="feature-art"><div class="orb"></div></div><div class="feature-top"><span class="tag">02 — Education</span><span class="arrow">↗</span></div><div><div class="feature-name">folio.exam</div><p class="feature-desc">受験準備を、もっと見通しよく。</p></div></a>
+<a class="feature light" href="https://u5kq.github.io/folio-calendar/" target="_blank" rel="noopener noreferrer"><div class="feature-art"><div class="orb"></div></div><div class="feature-top"><span class="tag">03 — Productivity</span><span class="arrow">↗</span></div><div><div class="feature-name">folio.calendar</div><p class="feature-desc">日々の予定を、シンプルに整える。</p></div></a>
+</div>
+</div>
+</section>
+<section class="all-projects reveal">
+<div class="section-head"><div><div class="section-label">THE ECOSYSTEM</div><h2>All projects.</h2></div><span class="section-no">03 / ECOSYSTEM</span></div>
+<div class="project-list">
+<a class="project-row" href="https://u5kq.github.io/folio-studio/" target="_blank" rel="noopener noreferrer"><span class="project-num">04</span><span class="project-title">folio.STUDIO</span><span class="project-type">Creative / Visual</span><span class="project-arrow">↗</span></a>
+<a class="project-row" href="https://u5kq.github.io/f-music-labo/" target="_blank" rel="noopener noreferrer"><span class="project-num">05</span><span class="project-title">F.music labo</span><span class="project-type">Music / Learning</span><span class="project-arrow">↗</span></a>
+<a class="project-row" href="https://u5kq.github.io/social_quiz/" target="_blank" rel="noopener noreferrer"><span class="project-num">06</span><span class="project-title">Social Quiz</span><span class="project-type">Education / Quiz</span><span class="project-arrow">↗</span></a>
+<a class="project-row" href="https://u5kq.github.io/subject_quiz/" target="_blank" rel="noopener noreferrer"><span class="project-num">07</span><span class="project-title">9科テスト対策</span><span class="project-type">Education / Study</span><span class="project-arrow">↗</span></a>
+<a class="project-row" href="https://u5kq.github.io/clock/" target="_blank" rel="noopener noreferrer"><span class="project-num">08</span><span class="project-title">DAYLINE</span><span class="project-type">Utility / Time</span><span class="project-arrow">↗</span></a>
+<a class="project-row" href="https://u5kq.github.io/seat_labo/" target="_blank" rel="noopener noreferrer"><span class="project-num">09</span><span class="project-title">SEAT LABO</span><span class="project-type">Management</span><span class="project-arrow">↗</span></a>
+<a class="project-row" href="https://u5kq.github.io/QR-pay/index.html" target="_blank" rel="noopener noreferrer"><span class="project-num">10</span><span class="project-title">QR PAY</span><span class="project-type">Utility / Payment UI</span><span class="project-arrow">↗</span></a>
+<a class="project-row" href="https://u5kq.github.io/home-receptio/" target="_blank" rel="noopener noreferrer"><span class="project-num">11</span><span class="project-title">HOME RECEPTION</span><span class="project-type">Management</span><span class="project-arrow">↗</span></a>
+<div class="project-row"><span class="project-num">12</span><span class="project-title">folio.AI</span><span class="project-type">Research / In planning</span><span class="project-arrow">—</span></div>
+<a class="project-row" href="#journal"><span class="project-num">13</span><span class="project-title">ROLLO</span><span class="project-type">Photography / Concept</span><span class="project-arrow">↓</span></a>
+<a class="project-row" href="#journal"><span class="project-num">14</span><span class="project-title">folio.Arbeit</span><span class="project-type">Work / Income planning</span><span class="project-arrow">↓</span></a>
+</div>
+</section>
+<section class="about reveal" id="about"><div class="section-label">ABOUT FOLIO.<br>04 / STUDIO</div><div class="about-copy"><p class="big">Useful by design.<br>Thoughtful by nature.</p><p>folio.は、ソフトウェアやデジタルサービスの企画・設計・開発に取り組むプロダクトスタジオです。</p><p>見た目の美しさだけでなく、わかりやすさ、使いやすさ、そして使い続けられること。ひとつひとつの体験を丁寧に考え、アイデアを実際に役立つプロダクトへと育てていきます。</p></div></section>
+<section class="journal reveal" id="journal"><div class="section-head"><div><div class="section-label">NOTES & UPDATES</div><h2>Journal.</h2></div><span class="section-no">05 / JOURNAL</span></div><div class="journal-card"><span class="journal-date">2026.12.17</span><div><div class="journal-title">forio.hub — 新しいワークスペース構想</div><p class="journal-desc">複数の専門AIと人の判断をつなぐ、統合型ワークスペースの構想を公開しました。</p></div><span class="project-arrow">↗</span></div>
+<div class="journal-card"><span class="journal-date">2026.12.24</span><div><div class="journal-title">ROLLO — 使い捨てカメラアプリ構想</div><p class="journal-desc">フィルム写真の懐かしさと、現像を待つ時間を楽しむデジタルカメラ体験。現在は名称候補・企画検討段階です。</p></div><span class="project-arrow">↗</span></div>
+<div class="journal-card"><span class="journal-date">2026.12.24</span><div><div class="journal-title">folio.Arbeit — 収入・勤務計画プロダクト構想</div><p class="journal-desc">日・週・月・年単位で勤務時間や収入、貯金計画を試算。税金・扶養などの確認支援も検討しています。</p></div><span class="project-arrow">↗</span></div></section>
+</main>
+
+<div class="command-backdrop" id="command-backdrop" role="dialog" aria-modal="true" aria-label="サイト内検索">
+  <div class="command-box"><input id="command-search" type="search" placeholder="ページ・セクションを検索…" aria-label="ページを検索"><div class="command-list" id="command-list">
+    <a href="#projects"><span>Projects</span><small>プロダクトを見る ↗</small></a>
+    <a href="#about"><span>About folio.</span><small>スタジオについて ↗</small></a>
+    <a href="#journal"><span>News</span><small>最新情報 ↗</small></a>
+    <a href="#footer"><span>Contact</span><small>お問い合わせ ↗</small></a>
+  </div></div>
+</div>
+<footer class="footer" id="footer"><div class="footer-top"><div><div class="footer-brand">folio.</div><div class="footer-line">Ideas into meaningful experiences.</div></div><div class="footer-nav"><a href="#top">BACK TO TOP ↑</a><a href="#projects">PROJECTS</a><a href="#about">ABOUT</a><a href="#journal">NEWS</a></div></div><div class="footer-bottom"><span>© 2026 folio. All rights reserved.</span><span>IDEAS INTO MEANINGFUL PRODUCTS.</span></div></footer>
+</div>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE −':'MENU +';});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +';}));
+const items=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});items.forEach(item=>observer.observe(item));}else{items.forEach(item=>item.classList.add('visible'));}
+
+const commandBackdrop=document.getElementById('command-backdrop');
+const commandSearch=document.getElementById('command-search');
+const commandOpeners=document.querySelectorAll('[data-command-open]');
+const openCommand=()=>{commandBackdrop.classList.add('open');commandSearch.value='';commandSearch.focus();};
+const closeCommand=()=>commandBackdrop.classList.remove('open');
+commandOpeners.forEach(button=>button.addEventListener('click',openCommand));
+commandBackdrop.addEventListener('click',event=>{if(event.target===commandBackdrop)closeCommand();});
+commandBackdrop.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeCommand));
+commandSearch.addEventListener('input',()=>{const q=commandSearch.value.trim().toLowerCase();commandBackdrop.querySelectorAll('.command-list a').forEach(link=>{link.hidden=!link.textContent.toLowerCase().includes(q);});});
+document.addEventListener('keydown',event=>{
+ if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();openCommand();}
+ if(event.key==='Escape')closeCommand();
+});
+
+</script>
+</body>
+</html>
