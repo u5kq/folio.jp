@@ -109,6 +109,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #777;outline-offset:4px}
 @media(max-width:420px){.hero-art-bottom span:last-child{display:none}.hero-art-copy strong{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.hero-primary,.hero-secondary,.feature,.project-row{transition:none!important}}
 
+
+/* Featured New Year journal story */
+.journal-featured{grid-template-columns:190px 1fr 40px;gap:26px;padding:24px 0;text-decoration:none;transition:padding .25s,background .25s}
+.journal-featured:hover{padding-left:12px;padding-right:12px;background:rgba(255,255,255,.62)}
+.journal-featured>img{display:block;width:190px;height:124px;object-fit:cover;background:#e8e8e1}
+.journal-featured-copy{min-width:0}
+.journal-featured .journal-date span{margin-left:8px;color:#999;font:9px var(--sans);letter-spacing:.12em}
+.journal-read{display:inline-block;margin-top:12px;color:#666;font-size:9px;letter-spacing:.13em}
+@media(max-width:760px){.journal-featured{grid-template-columns:104px minmax(0,1fr) 18px;gap:13px;padding:18px 0}.journal-featured>img{width:104px;height:100px}.journal-featured .journal-title{font-size:16px;line-height:1.55}.journal-featured .journal-desc{font-size:10px}.journal-read{font-size:8px;margin-top:8px}}
+
 </style>
 </head>
 <body>
@@ -158,7 +168,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #777;outline-offset:4px}
 </div>
 </section>
 <section class="about reveal" id="about"><div class="section-label">ABOUT FOLIO.<br>04 / STUDIO</div><div class="about-copy"><p class="big">Useful by design.<br>Thoughtful by nature.</p><p>folio.は、ソフトウェアやデジタルサービスの企画・設計・開発に取り組むプロダクトスタジオです。</p><p>見た目の美しさだけでなく、わかりやすさ、使いやすさ、そして使い続けられること。ひとつひとつの体験を丁寧に考え、アイデアを実際に役立つプロダクトへと育てていきます。</p></div></section>
-<section class="journal reveal" id="journal"><div class="section-head"><div><div class="section-label">NOTES & UPDATES</div><h2>Journal.</h2></div><span class="section-no">05 / JOURNAL</span></div><div class="journal-card"><span class="journal-date">2026.12.17</span><div><div class="journal-title">forio.hub — 新しいワークスペース構想</div><p class="journal-desc">複数の専門AIと人の判断をつなぐ、統合型ワークスペースの構想を公開しました。</p></div><span class="project-arrow">↗</span></div>
+<section class="journal reveal" id="journal"><div class="section-head"><div><div class="section-label">NOTES & UPDATES</div><h2>Journal.</h2></div><span class="section-no">05 / JOURNAL</span></div><a class="journal-card journal-featured" href="./news-20270101.html"><img src="./assets/new-year-2027.svg" alt="2027年の新春ビジュアル"><div class="journal-featured-copy"><div class="journal-date">2027.01.01 <span>· MESSAGE</span></div><div class="journal-title">あけましておめでとうございます。</div><p class="journal-desc">新しい一年も、アイデアをかたちに。小さな気づきを、誰かの日常に役立つ価値へ。</p><span class="journal-read">READ ARTICLE ↗</span></div><span class="project-arrow">↗</span></a>
+<div class="journal-card"><span class="journal-date">2026.12.17</span><div><div class="journal-title">forio.hub — 新しいワークスペース構想</div><p class="journal-desc">複数の専門AIと人の判断をつなぐ、統合型ワークスペースの構想を公開しました。</p></div><span class="project-arrow">↗</span></div>
 <div class="journal-card"><span class="journal-date">2026.12.24</span><div><div class="journal-title">ROLLO — 使い捨てカメラアプリ構想</div><p class="journal-desc">フィルム写真の懐かしさと、現像を待つ時間を楽しむデジタルカメラ体験。現在は名称候補・企画検討段階です。</p></div><span class="project-arrow">↗</span></div>
 <div class="journal-card"><span class="journal-date">2026.12.24</span><div><div class="journal-title">folio.Arbeit — 収入・勤務計画プロダクト構想</div><p class="journal-desc">日・週・月・年単位で勤務時間や収入、貯金計画を試算。税金・扶養などの確認支援も検討しています。</p></div><span class="project-arrow">↗</span></div></section>
 </main>
